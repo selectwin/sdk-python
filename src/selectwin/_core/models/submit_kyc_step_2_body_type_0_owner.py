@@ -34,6 +34,7 @@ class SubmitKycStep2BodyType0Owner:
         position (str | Unset): Role of the representative in the company (e.g. managing partner).
         nacionality (str | Unset): Nationality of the representative (default `BR`). The name keeps its historical
             spelling.
+        is_politically_exposed (bool | Unset): Whether the legal representative is a politically exposed person (PEP).
     """
 
     first_name: str
@@ -44,6 +45,7 @@ class SubmitKycStep2BodyType0Owner:
     address: SubmitKycStep2BodyType0OwnerAddress | Unset = UNSET
     position: str | Unset = UNSET
     nacionality: str | Unset = UNSET
+    is_politically_exposed: bool | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -65,6 +67,8 @@ class SubmitKycStep2BodyType0Owner:
 
         nacionality = self.nacionality
 
+        is_politically_exposed = self.is_politically_exposed
+
         field_dict: dict[str, Any] = {}
         field_dict.update(self.additional_properties)
         field_dict.update(
@@ -82,6 +86,8 @@ class SubmitKycStep2BodyType0Owner:
             field_dict["position"] = position
         if nacionality is not UNSET:
             field_dict["nacionality"] = nacionality
+        if is_politically_exposed is not UNSET:
+            field_dict["isPoliticallyExposed"] = is_politically_exposed
 
         return field_dict
 
@@ -116,6 +122,8 @@ class SubmitKycStep2BodyType0Owner:
 
         nacionality = d.pop("nacionality", UNSET)
 
+        is_politically_exposed = d.pop("isPoliticallyExposed", UNSET)
+
         submit_kyc_step_2_body_type_0_owner = cls(
             first_name=first_name,
             last_name=last_name,
@@ -125,6 +133,7 @@ class SubmitKycStep2BodyType0Owner:
             address=address,
             position=position,
             nacionality=nacionality,
+            is_politically_exposed=is_politically_exposed,
         )
 
         submit_kyc_step_2_body_type_0_owner.additional_properties = d

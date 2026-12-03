@@ -44,6 +44,9 @@ if TYPE_CHECKING:
     from ..models.create_subscription_response_201_metadata_type_0 import (
         CreateSubscriptionResponse201MetadataType0,
     )
+    from ..models.create_subscription_response_201_pause_type_0 import (
+        CreateSubscriptionResponse201PauseType0,
+    )
     from ..models.create_subscription_response_201_renewal_terms_type_0 import (
         CreateSubscriptionResponse201RenewalTermsType0,
     )
@@ -76,6 +79,8 @@ class CreateSubscriptionResponse201:
         canceled_at (None | str): When the subscription was terminated; `null` while it is alive.
         cancellation (CreateSubscriptionResponse201CancellationType0 | None): Why it was canceled; `null` while nobody
             asked to cancel it.
+        pause (CreateSubscriptionResponse201PauseType0 | None): Who paused the subscription and why; `null` while it is
+            not paused.
         discount (CreateSubscriptionResponse201DiscountType0 | None): Discount applied; `null` when none.
         discounts (list[Any] | None): The coupons applied; `null` when none.
         renewal_terms (CreateSubscriptionResponse201RenewalTermsType0 | None): What each renewal charges besides the
@@ -110,6 +115,7 @@ class CreateSubscriptionResponse201:
     billing: CreateSubscriptionResponse201Billing
     canceled_at: None | str
     cancellation: CreateSubscriptionResponse201CancellationType0 | None
+    pause: CreateSubscriptionResponse201PauseType0 | None
     discount: CreateSubscriptionResponse201DiscountType0 | None
     discounts: list[Any] | None
     renewal_terms: CreateSubscriptionResponse201RenewalTermsType0 | None
@@ -145,6 +151,9 @@ class CreateSubscriptionResponse201:
         )
         from ..models.create_subscription_response_201_metadata_type_0 import (
             CreateSubscriptionResponse201MetadataType0,
+        )
+        from ..models.create_subscription_response_201_pause_type_0 import (
+            CreateSubscriptionResponse201PauseType0,
         )
         from ..models.create_subscription_response_201_renewal_terms_type_0 import (
             CreateSubscriptionResponse201RenewalTermsType0,
@@ -188,6 +197,12 @@ class CreateSubscriptionResponse201:
             cancellation = self.cancellation.to_dict()
         else:
             cancellation = self.cancellation
+
+        pause: dict[str, Any] | None
+        if isinstance(self.pause, CreateSubscriptionResponse201PauseType0):
+            pause = self.pause.to_dict()
+        else:
+            pause = self.pause
 
         discount: dict[str, Any] | None
         if isinstance(self.discount, CreateSubscriptionResponse201DiscountType0):
@@ -282,6 +297,7 @@ class CreateSubscriptionResponse201:
                 "billing": billing,
                 "canceledAt": canceled_at,
                 "cancellation": cancellation,
+                "pause": pause,
                 "discount": discount,
                 "discounts": discounts,
                 "renewalTerms": renewal_terms,
@@ -339,6 +355,9 @@ class CreateSubscriptionResponse201:
         )
         from ..models.create_subscription_response_201_metadata_type_0 import (
             CreateSubscriptionResponse201MetadataType0,
+        )
+        from ..models.create_subscription_response_201_pause_type_0 import (
+            CreateSubscriptionResponse201PauseType0,
         )
         from ..models.create_subscription_response_201_renewal_terms_type_0 import (
             CreateSubscriptionResponse201RenewalTermsType0,
@@ -424,6 +443,23 @@ class CreateSubscriptionResponse201:
             return cast(CreateSubscriptionResponse201CancellationType0 | None, data)
 
         cancellation = _parse_cancellation(d.pop("cancellation"))
+
+        def _parse_pause(
+            data: object,
+        ) -> CreateSubscriptionResponse201PauseType0 | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                pause_type_0 = CreateSubscriptionResponse201PauseType0.from_dict(data)
+
+                return pause_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(CreateSubscriptionResponse201PauseType0 | None, data)
+
+        pause = _parse_pause(d.pop("pause"))
 
         def _parse_discount(
             data: object,
@@ -629,6 +665,7 @@ class CreateSubscriptionResponse201:
             billing=billing,
             canceled_at=canceled_at,
             cancellation=cancellation,
+            pause=pause,
             discount=discount,
             discounts=discounts,
             renewal_terms=renewal_terms,

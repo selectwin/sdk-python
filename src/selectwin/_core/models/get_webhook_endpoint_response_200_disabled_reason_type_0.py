@@ -2,6 +2,7 @@ from enum import Enum
 
 
 class GetWebhookEndpointResponse200DisabledReasonType0(str, Enum):
+    APP = "app"
     APPREVOKED = "appRevoked"
     CIRCUITBREAKER = "circuitBreaker"
     SELLER = "seller"

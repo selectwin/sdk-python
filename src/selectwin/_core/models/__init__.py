@@ -146,6 +146,15 @@ from .cancel_subscription_response_200_merchant import (
 from .cancel_subscription_response_200_metadata_type_0 import (
     CancelSubscriptionResponse200MetadataType0,
 )
+from .cancel_subscription_response_200_pause_type_0 import (
+    CancelSubscriptionResponse200PauseType0,
+)
+from .cancel_subscription_response_200_pause_type_0_paused_by_type_0 import (
+    CancelSubscriptionResponse200PauseType0PausedByType0,
+)
+from .cancel_subscription_response_200_pause_type_0_reason_code_type_0 import (
+    CancelSubscriptionResponse200PauseType0ReasonCodeType0,
+)
 from .cancel_subscription_response_200_renewal_terms_type_0 import (
     CancelSubscriptionResponse200RenewalTermsType0,
 )
@@ -669,6 +678,15 @@ from .create_subscription_response_201_merchant import (
 from .create_subscription_response_201_metadata_type_0 import (
     CreateSubscriptionResponse201MetadataType0,
 )
+from .create_subscription_response_201_pause_type_0 import (
+    CreateSubscriptionResponse201PauseType0,
+)
+from .create_subscription_response_201_pause_type_0_paused_by_type_0 import (
+    CreateSubscriptionResponse201PauseType0PausedByType0,
+)
+from .create_subscription_response_201_pause_type_0_reason_code_type_0 import (
+    CreateSubscriptionResponse201PauseType0ReasonCodeType0,
+)
 from .create_subscription_response_201_renewal_terms_type_0 import (
     CreateSubscriptionResponse201RenewalTermsType0,
 )
@@ -1167,6 +1185,15 @@ from .get_customer_response_200_subscriptions_item_merchant import (
 from .get_customer_response_200_subscriptions_item_metadata_type_0 import (
     GetCustomerResponse200SubscriptionsItemMetadataType0,
 )
+from .get_customer_response_200_subscriptions_item_pause_type_0 import (
+    GetCustomerResponse200SubscriptionsItemPauseType0,
+)
+from .get_customer_response_200_subscriptions_item_pause_type_0_paused_by_type_0 import (
+    GetCustomerResponse200SubscriptionsItemPauseType0PausedByType0,
+)
+from .get_customer_response_200_subscriptions_item_pause_type_0_reason_code_type_0 import (
+    GetCustomerResponse200SubscriptionsItemPauseType0ReasonCodeType0,
+)
 from .get_customer_response_200_subscriptions_item_renewal_terms_type_0 import (
     GetCustomerResponse200SubscriptionsItemRenewalTermsType0,
 )
@@ -1538,6 +1565,15 @@ from .get_subscription_response_200_links_additional_property import (
 from .get_subscription_response_200_merchant import GetSubscriptionResponse200Merchant
 from .get_subscription_response_200_metadata_type_0 import (
     GetSubscriptionResponse200MetadataType0,
+)
+from .get_subscription_response_200_pause_type_0 import (
+    GetSubscriptionResponse200PauseType0,
+)
+from .get_subscription_response_200_pause_type_0_paused_by_type_0 import (
+    GetSubscriptionResponse200PauseType0PausedByType0,
+)
+from .get_subscription_response_200_pause_type_0_reason_code_type_0 import (
+    GetSubscriptionResponse200PauseType0ReasonCodeType0,
 )
 from .get_subscription_response_200_renewal_terms_type_0 import (
     GetSubscriptionResponse200RenewalTermsType0,
@@ -2311,6 +2347,15 @@ from .list_subscriptions_response_200_data_item_merchant import (
 from .list_subscriptions_response_200_data_item_metadata_type_0 import (
     ListSubscriptionsResponse200DataItemMetadataType0,
 )
+from .list_subscriptions_response_200_data_item_pause_type_0 import (
+    ListSubscriptionsResponse200DataItemPauseType0,
+)
+from .list_subscriptions_response_200_data_item_pause_type_0_paused_by_type_0 import (
+    ListSubscriptionsResponse200DataItemPauseType0PausedByType0,
+)
+from .list_subscriptions_response_200_data_item_pause_type_0_reason_code_type_0 import (
+    ListSubscriptionsResponse200DataItemPauseType0ReasonCodeType0,
+)
 from .list_subscriptions_response_200_data_item_renewal_terms_type_0 import (
     ListSubscriptionsResponse200DataItemRenewalTermsType0,
 )
@@ -2568,6 +2613,15 @@ from .pause_subscription_response_200_merchant import (
 from .pause_subscription_response_200_metadata_type_0 import (
     PauseSubscriptionResponse200MetadataType0,
 )
+from .pause_subscription_response_200_pause_type_0 import (
+    PauseSubscriptionResponse200PauseType0,
+)
+from .pause_subscription_response_200_pause_type_0_paused_by_type_0 import (
+    PauseSubscriptionResponse200PauseType0PausedByType0,
+)
+from .pause_subscription_response_200_pause_type_0_reason_code_type_0 import (
+    PauseSubscriptionResponse200PauseType0ReasonCodeType0,
+)
 from .pause_subscription_response_200_renewal_terms_type_0 import (
     PauseSubscriptionResponse200RenewalTermsType0,
 )
@@ -2737,6 +2791,15 @@ from .resume_subscription_response_200_merchant import (
 )
 from .resume_subscription_response_200_metadata_type_0 import (
     ResumeSubscriptionResponse200MetadataType0,
+)
+from .resume_subscription_response_200_pause_type_0 import (
+    ResumeSubscriptionResponse200PauseType0,
+)
+from .resume_subscription_response_200_pause_type_0_paused_by_type_0 import (
+    ResumeSubscriptionResponse200PauseType0PausedByType0,
+)
+from .resume_subscription_response_200_pause_type_0_reason_code_type_0 import (
+    ResumeSubscriptionResponse200PauseType0ReasonCodeType0,
 )
 from .resume_subscription_response_200_renewal_terms_type_0 import (
     ResumeSubscriptionResponse200RenewalTermsType0,
@@ -3977,6 +4040,9 @@ __all__ = (
     "CancelSubscriptionResponse200LinksAdditionalProperty",
     "CancelSubscriptionResponse200Merchant",
     "CancelSubscriptionResponse200MetadataType0",
+    "CancelSubscriptionResponse200PauseType0",
+    "CancelSubscriptionResponse200PauseType0PausedByType0",
+    "CancelSubscriptionResponse200PauseType0ReasonCodeType0",
     "CancelSubscriptionResponse200RenewalTermsType0",
     "CancelSubscriptionResponse200RenewalTermsType0DiscountMethodType0",
     "CancelSubscriptionResponse200ShippingType0",
@@ -4208,6 +4274,9 @@ __all__ = (
     "CreateSubscriptionResponse201LinksAdditionalProperty",
     "CreateSubscriptionResponse201Merchant",
     "CreateSubscriptionResponse201MetadataType0",
+    "CreateSubscriptionResponse201PauseType0",
+    "CreateSubscriptionResponse201PauseType0PausedByType0",
+    "CreateSubscriptionResponse201PauseType0ReasonCodeType0",
     "CreateSubscriptionResponse201RenewalTermsType0",
     "CreateSubscriptionResponse201RenewalTermsType0DiscountMethodType0",
     "CreateSubscriptionResponse201ShippingType0",
@@ -4426,6 +4495,9 @@ __all__ = (
     "GetCustomerResponse200SubscriptionsItemLinksAdditionalProperty",
     "GetCustomerResponse200SubscriptionsItemMerchant",
     "GetCustomerResponse200SubscriptionsItemMetadataType0",
+    "GetCustomerResponse200SubscriptionsItemPauseType0",
+    "GetCustomerResponse200SubscriptionsItemPauseType0PausedByType0",
+    "GetCustomerResponse200SubscriptionsItemPauseType0ReasonCodeType0",
     "GetCustomerResponse200SubscriptionsItemRenewalTermsType0",
     "GetCustomerResponse200SubscriptionsItemRenewalTermsType0DiscountMethodType0",
     "GetCustomerResponse200SubscriptionsItemShippingType0",
@@ -4570,6 +4642,9 @@ __all__ = (
     "GetSubscriptionResponse200LinksAdditionalProperty",
     "GetSubscriptionResponse200Merchant",
     "GetSubscriptionResponse200MetadataType0",
+    "GetSubscriptionResponse200PauseType0",
+    "GetSubscriptionResponse200PauseType0PausedByType0",
+    "GetSubscriptionResponse200PauseType0ReasonCodeType0",
     "GetSubscriptionResponse200RenewalTermsType0",
     "GetSubscriptionResponse200RenewalTermsType0DiscountMethodType0",
     "GetSubscriptionResponse200ShippingType0",
@@ -4881,6 +4956,9 @@ __all__ = (
     "ListSubscriptionsResponse200DataItemLinksAdditionalProperty",
     "ListSubscriptionsResponse200DataItemMerchant",
     "ListSubscriptionsResponse200DataItemMetadataType0",
+    "ListSubscriptionsResponse200DataItemPauseType0",
+    "ListSubscriptionsResponse200DataItemPauseType0PausedByType0",
+    "ListSubscriptionsResponse200DataItemPauseType0ReasonCodeType0",
     "ListSubscriptionsResponse200DataItemRenewalTermsType0",
     "ListSubscriptionsResponse200DataItemRenewalTermsType0DiscountMethodType0",
     "ListSubscriptionsResponse200DataItemShippingType0",
@@ -5007,6 +5085,9 @@ __all__ = (
     "PauseSubscriptionResponse200LinksAdditionalProperty",
     "PauseSubscriptionResponse200Merchant",
     "PauseSubscriptionResponse200MetadataType0",
+    "PauseSubscriptionResponse200PauseType0",
+    "PauseSubscriptionResponse200PauseType0PausedByType0",
+    "PauseSubscriptionResponse200PauseType0ReasonCodeType0",
     "PauseSubscriptionResponse200RenewalTermsType0",
     "PauseSubscriptionResponse200RenewalTermsType0DiscountMethodType0",
     "PauseSubscriptionResponse200ShippingType0",
@@ -5077,6 +5158,9 @@ __all__ = (
     "ResumeSubscriptionResponse200LinksAdditionalProperty",
     "ResumeSubscriptionResponse200Merchant",
     "ResumeSubscriptionResponse200MetadataType0",
+    "ResumeSubscriptionResponse200PauseType0",
+    "ResumeSubscriptionResponse200PauseType0PausedByType0",
+    "ResumeSubscriptionResponse200PauseType0ReasonCodeType0",
     "ResumeSubscriptionResponse200RenewalTermsType0",
     "ResumeSubscriptionResponse200RenewalTermsType0DiscountMethodType0",
     "ResumeSubscriptionResponse200ShippingType0",

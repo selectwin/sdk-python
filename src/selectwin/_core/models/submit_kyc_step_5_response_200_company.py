@@ -57,8 +57,9 @@ class SubmitKycStep5Response200Company:
         updated_at (str): When the resource was last updated (ISO 8601, UTC).
         onboarding (SubmitKycStep5Response200CompanyOnboarding): Progress of the onboarding.
         field_links (SubmitKycStep5Response200CompanyLinks): Links to this company and its onboarding.
-        review_due_at (None | str | Unset): When the KYC review is due to answer (ISO 8601); `null` when the account is
-            not under review or has no deadline. Only on reads.
+        review_due_at (None | str | Unset): When the KYC review is due to answer (ISO 8601). Under review, it counts
+            from the entry into review and restarts when a refused document is sent again; `null` when the account is not
+            under review or has no deadline. Only on reads.
         status_reason (None | SubmitKycStep5Response200CompanyStatusReasonType0 | Unset): Why the account was stopped
             (refused, blocked or disabled), when the platform gave a reason. `null` when it is not stopped or no reason was
             given. Only on reads.

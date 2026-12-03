@@ -44,6 +44,9 @@ if TYPE_CHECKING:
     from ..models.list_subscriptions_response_200_data_item_metadata_type_0 import (
         ListSubscriptionsResponse200DataItemMetadataType0,
     )
+    from ..models.list_subscriptions_response_200_data_item_pause_type_0 import (
+        ListSubscriptionsResponse200DataItemPauseType0,
+    )
     from ..models.list_subscriptions_response_200_data_item_renewal_terms_type_0 import (
         ListSubscriptionsResponse200DataItemRenewalTermsType0,
     )
@@ -76,6 +79,8 @@ class ListSubscriptionsResponse200DataItem:
         canceled_at (None | str): When the subscription was terminated; `null` while it is alive.
         cancellation (ListSubscriptionsResponse200DataItemCancellationType0 | None): Why it was canceled; `null` while
             nobody asked to cancel it.
+        pause (ListSubscriptionsResponse200DataItemPauseType0 | None): Who paused the subscription and why; `null` while
+            it is not paused.
         discount (ListSubscriptionsResponse200DataItemDiscountType0 | None): Discount applied; `null` when none.
         discounts (list[Any] | None): The coupons applied; `null` when none.
         renewal_terms (ListSubscriptionsResponse200DataItemRenewalTermsType0 | None): What each renewal charges besides
@@ -111,6 +116,7 @@ class ListSubscriptionsResponse200DataItem:
     billing: ListSubscriptionsResponse200DataItemBilling
     canceled_at: None | str
     cancellation: ListSubscriptionsResponse200DataItemCancellationType0 | None
+    pause: ListSubscriptionsResponse200DataItemPauseType0 | None
     discount: ListSubscriptionsResponse200DataItemDiscountType0 | None
     discounts: list[Any] | None
     renewal_terms: ListSubscriptionsResponse200DataItemRenewalTermsType0 | None
@@ -146,6 +152,9 @@ class ListSubscriptionsResponse200DataItem:
         )
         from ..models.list_subscriptions_response_200_data_item_metadata_type_0 import (
             ListSubscriptionsResponse200DataItemMetadataType0,
+        )
+        from ..models.list_subscriptions_response_200_data_item_pause_type_0 import (
+            ListSubscriptionsResponse200DataItemPauseType0,
         )
         from ..models.list_subscriptions_response_200_data_item_renewal_terms_type_0 import (
             ListSubscriptionsResponse200DataItemRenewalTermsType0,
@@ -189,6 +198,12 @@ class ListSubscriptionsResponse200DataItem:
             cancellation = self.cancellation.to_dict()
         else:
             cancellation = self.cancellation
+
+        pause: dict[str, Any] | None
+        if isinstance(self.pause, ListSubscriptionsResponse200DataItemPauseType0):
+            pause = self.pause.to_dict()
+        else:
+            pause = self.pause
 
         discount: dict[str, Any] | None
         if isinstance(self.discount, ListSubscriptionsResponse200DataItemDiscountType0):
@@ -285,6 +300,7 @@ class ListSubscriptionsResponse200DataItem:
                 "billing": billing,
                 "canceledAt": canceled_at,
                 "cancellation": cancellation,
+                "pause": pause,
                 "discount": discount,
                 "discounts": discounts,
                 "renewalTerms": renewal_terms,
@@ -342,6 +358,9 @@ class ListSubscriptionsResponse200DataItem:
         )
         from ..models.list_subscriptions_response_200_data_item_metadata_type_0 import (
             ListSubscriptionsResponse200DataItemMetadataType0,
+        )
+        from ..models.list_subscriptions_response_200_data_item_pause_type_0 import (
+            ListSubscriptionsResponse200DataItemPauseType0,
         )
         from ..models.list_subscriptions_response_200_data_item_renewal_terms_type_0 import (
             ListSubscriptionsResponse200DataItemRenewalTermsType0,
@@ -439,6 +458,25 @@ class ListSubscriptionsResponse200DataItem:
             )
 
         cancellation = _parse_cancellation(d.pop("cancellation"))
+
+        def _parse_pause(
+            data: object,
+        ) -> ListSubscriptionsResponse200DataItemPauseType0 | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                pause_type_0 = ListSubscriptionsResponse200DataItemPauseType0.from_dict(
+                    data
+                )
+
+                return pause_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(ListSubscriptionsResponse200DataItemPauseType0 | None, data)
+
+        pause = _parse_pause(d.pop("pause"))
 
         def _parse_discount(
             data: object,
@@ -654,6 +692,7 @@ class ListSubscriptionsResponse200DataItem:
             billing=billing,
             canceled_at=canceled_at,
             cancellation=cancellation,
+            pause=pause,
             discount=discount,
             discounts=discounts,
             renewal_terms=renewal_terms,

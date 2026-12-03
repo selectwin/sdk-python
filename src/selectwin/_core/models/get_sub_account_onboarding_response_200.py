@@ -26,7 +26,8 @@ class GetSubAccountOnboardingResponse200:
     Attributes:
         id (str): Public identifier (bus_…)
         status (None | str): Registration status: `pending`, `analyzing`, `awaiting-documents`, `active`, `disabled`…
-        review_due_at (None | str): Until when the review answers; `null` outside a review.
+        review_due_at (None | str): Until when the review answers; under review, it restarts when a refused document is
+            sent again; `null` outside a review.
         onboarding (GetSubAccountOnboardingResponse200Onboarding): Progress of the registration steps.
         documents (GetSubAccountOnboardingResponse200Documents): The KYC documents of the sub-account.
         last_status_change (GetSubAccountOnboardingResponse200LastStatusChangeType0 | None): The last status change;

@@ -39,8 +39,9 @@ class RotateWebhookSecretResponse200:
         created_by_app (None | RotateWebhookSecretResponse200CreatedByAppType0): The connected app that created this
             endpoint with its access; `null` when you created it.
         disabled_reason (None | RotateWebhookSecretResponse200DisabledReasonType0): Who disabled it: `seller` (you),
-            `circuitBreaker` (the automatic protection, after repeated failures), `staff`, or `appRevoked` (you revoked the
-            access of the app that created it); `null` while enabled.
+            `app` (the app that created it, through its own token), `circuitBreaker` (the automatic protection, after
+            repeated failures), `staff`, or `appRevoked` (you revoked the access of the app that created it); `null` while
+            enabled.
         disabled_at (None | str): When it was disabled; `null` while enabled.
         disabled_canceled_dispatches (int | None): How many pending deliveries the disabling canceled; `null` when you
             disabled it yourself.
