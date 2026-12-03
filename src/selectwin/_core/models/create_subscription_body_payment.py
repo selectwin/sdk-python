@@ -4,6 +4,7 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
+from attrs import field as _attrs_field
 
 from ..models.create_subscription_body_payment_method import (
     CreateSubscriptionBodyPaymentMethod,
@@ -27,15 +28,20 @@ T = TypeVar("T", bound="CreateSubscriptionBodyPayment")
 
 @_attrs_define
 class CreateSubscriptionBodyPayment:
-    """**Regra:** Com `method=credit`, `card` é **obrigatório** (`card.id` de um cartão salvo, ou cartão completo inline:
+    """How each cycle is charged.
+
+    **Rule:** With `method=credit`, `card` is **required** (`card.id` of a saved card, or the full inline card:
     holderName, expirationMonth, expirationYear, numbering, securityCode).
 
         Attributes:
-            method (CreateSubscriptionBodyPaymentMethod | Unset):  Default: CreateSubscriptionBodyPaymentMethod.CREDIT.
-            card (CreateSubscriptionBodyPaymentCard | Unset):
-            installments (int | Unset):  Default: 1.
-            pix (CreateSubscriptionBodyPaymentPix | Unset):
-            billet (CreateSubscriptionBodyPaymentBillet | Unset):
+            method (CreateSubscriptionBodyPaymentMethod | Unset): `credit` charges the saved card every cycle; `pix` and
+                `billet` issue a fresh QR code / boleto every cycle for the buyer to pay. Default:
+                CreateSubscriptionBodyPaymentMethod.CREDIT.
+            card (CreateSubscriptionBodyPaymentCard | Unset): The card of a credit charge: a saved card (`id`), a token
+                minted in the buyer browser (`token`), or the full card inline. The inline card is tokenized before the charge.
+            installments (int | Unset): Installments of each cycle charge (credit only). Default: 1.
+            pix (CreateSubscriptionBodyPaymentPix | Unset): Pix options.
+            billet (CreateSubscriptionBodyPaymentBillet | Unset): Boleto options.
     """
 
     method: CreateSubscriptionBodyPaymentMethod | Unset = (
@@ -45,6 +51,7 @@ class CreateSubscriptionBodyPayment:
     installments: int | Unset = 1
     pix: CreateSubscriptionBodyPaymentPix | Unset = UNSET
     billet: CreateSubscriptionBodyPaymentBillet | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         method: str | Unset = UNSET
@@ -66,7 +73,7 @@ class CreateSubscriptionBodyPayment:
             billet = self.billet.to_dict()
 
         field_dict: dict[str, Any] = {}
-
+        field_dict.update(self.additional_properties)
         field_dict.update({})
         if method is not UNSET:
             field_dict["method"] = method
@@ -132,4 +139,21 @@ class CreateSubscriptionBodyPayment:
             billet=billet,
         )
 
+        create_subscription_body_payment.additional_properties = d
         return create_subscription_body_payment
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

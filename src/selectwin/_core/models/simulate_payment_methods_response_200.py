@@ -35,14 +35,15 @@ T = TypeVar("T", bound="SimulatePaymentMethodsResponse200")
 class SimulatePaymentMethodsResponse200:
     """
     Attributes:
-        plan_id (None | str):
-        resource (SimulatePaymentMethodsResponse200Resource):
-        is_custom (bool):
-        amount (SimulatePaymentMethodsResponse200Amount):
-        original (SimulatePaymentMethodsResponse200Original):
-        total_fees (SimulatePaymentMethodsResponse200TotalFees):
-        field_links (SimulatePaymentMethodsResponse200Links):
-        merchant (SimulatePaymentMethodsResponse200Merchant | Unset):
+        plan_id (None | str): The fee plan used; `null` when the account has none.
+        resource (SimulatePaymentMethodsResponse200Resource): The method simulated.
+        is_custom (bool): Whether a custom `fee` was used instead of the account configuration.
+        amount (SimulatePaymentMethodsResponse200Amount): What the buyer pays.
+        original (SimulatePaymentMethodsResponse200Original): The amount simulated.
+        total_fees (SimulatePaymentMethodsResponse200TotalFees): The fees on top of the amount.
+        field_links (SimulatePaymentMethodsResponse200Links): Links to the other simulators.
+        merchant (SimulatePaymentMethodsResponse200Merchant | Unset): The account that owns the resource (the merchant
+            of record).
     """
 
     plan_id: None | str

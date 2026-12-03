@@ -29,14 +29,16 @@ T = TypeVar("T", bound="ListBalanceHistoryResponse200")
 class ListBalanceHistoryResponse200:
     """
     Attributes:
-        offset (int):
-        limit (int):
-        total (int):
-        page (ListBalanceHistoryResponse200Page):
-        has_more (bool):
-        data (list[ListBalanceHistoryResponse200DataItem]):
-        merchant (ListBalanceHistoryResponse200Merchant | Unset):
-        field_links (ListBalanceHistoryResponse200Links | Unset):
+        offset (int): Offset of the first item of this page, as requested.
+        limit (int): Page size, as requested.
+        total (int): Total number of items that match the filters.
+        page (ListBalanceHistoryResponse200Page): Paging cursors of the list.
+        has_more (bool): `true` when there are more items after this page.
+        data (list[ListBalanceHistoryResponse200DataItem]): The items of this page.
+        merchant (ListBalanceHistoryResponse200Merchant | Unset): The account that owns the resource (the merchant of
+            record).
+        field_links (ListBalanceHistoryResponse200Links | Unset): Links to related operations, keyed by action (`self`,
+            `create`, `update`, `delete`, `list`…).
     """
 
     offset: int

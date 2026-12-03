@@ -23,11 +23,13 @@ T = TypeVar("T", bound="RemoveSubscriptionItemResponse200")
 class RemoveSubscriptionItemResponse200:
     """
     Attributes:
-        id (str):
-        resource (str):
-        deleted (bool):
-        merchant (RemoveSubscriptionItemResponse200Merchant | Unset):
-        field_links (RemoveSubscriptionItemResponse200Links | Unset):
+        id (str): Public id of the deleted resource.
+        resource (str): Name of the resource that was deleted.
+        deleted (bool): Always `true`: the deletion was done.
+        merchant (RemoveSubscriptionItemResponse200Merchant | Unset): The account that owns the resource (the merchant
+            of record).
+        field_links (RemoveSubscriptionItemResponse200Links | Unset): Links to related operations, keyed by action
+            (`self`, `create`, `update`, `delete`, `list`…).
     """
 
     id: str

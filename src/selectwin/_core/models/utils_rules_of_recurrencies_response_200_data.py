@@ -16,14 +16,15 @@ T = TypeVar("T", bound="UtilsRulesOfRecurrenciesResponse200Data")
 
 @_attrs_define
 class UtilsRulesOfRecurrenciesResponse200Data:
-    """
+    """The recurrence rules the catalog and the subscriptions accept.
+
     Attributes:
-        frequencies (list[str]):
-        frequency_count (UtilsRulesOfRecurrenciesResponse200DataFrequencyCount):
-        pricing_types (list[str]):
-        pricing_schemas (list[str]):
-        billing_types (list[str]):
-        trial_intervals (list[str]):
+        frequencies (list[str]): Billing interval units (`daily`, `weekly`, `monthly`, `yearly`).
+        frequency_count (UtilsRulesOfRecurrenciesResponse200DataFrequencyCount): Allowed range of units per cycle.
+        pricing_types (list[str]): Pricing types (`oneTime`, `recurring`).
+        pricing_schemas (list[str]): Pricing schemas (`unit`, `tiered`, `package`).
+        billing_types (list[str]): Billing types (`prepaid`, `postpaid`, `exactday`).
+        trial_intervals (list[str]): Trial interval units.
     """
 
     frequencies: list[str]

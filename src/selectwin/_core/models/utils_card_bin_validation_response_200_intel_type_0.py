@@ -10,13 +10,14 @@ T = TypeVar("T", bound="UtilsCardBinValidationResponse200IntelType0")
 
 @_attrs_define
 class UtilsCardBinValidationResponse200IntelType0:
-    """
+    """What the issuer registry says about the BIN.
+
     Attributes:
-        scheme (None | str):
-        type_ (None | str):
-        category (None | str):
-        bank (None | str):
-        country (None | str):
+        scheme (None | str): Card scheme (e.g. `visa`).
+        type_ (None | str): `credit`, `debit` or `prepaid`.
+        category (None | str): Card category (e.g. `classic`, `platinum`).
+        bank (None | str): Issuing bank.
+        country (None | str): Country of the issuer.
     """
 
     scheme: None | str

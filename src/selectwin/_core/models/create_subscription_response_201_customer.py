@@ -22,21 +22,22 @@ T = TypeVar("T", bound="CreateSubscriptionResponse201Customer")
 
 @_attrs_define
 class CreateSubscriptionResponse201Customer:
-    """
+    """The buyer.
+
     Attributes:
-        id (None | str):
-        first_name (None | str):
-        last_name (None | str):
-        email (None | str):
-        birthdate (None | str):
-        gender (None | str):
-        document (CreateSubscriptionResponse201CustomerDocumentType0 | None):
-        telephone (CreateSubscriptionResponse201CustomerTelephoneType0 | None):
-        available (bool | None):
-        delinquent (bool | None):
-        external_reference (None | str):
-        additional_emails (list[str] | None):
-        metadata (CreateSubscriptionResponse201CustomerMetadataType0 | None):
+        id (None | str): Customer id (`cus_…`).
+        first_name (None | str): First name.
+        last_name (None | str): Last name.
+        email (None | str): E-mail address.
+        birthdate (None | str): Birth date (`YYYY-MM-DD`); `null` when unknown.
+        gender (None | str): Gender; `null` when unknown.
+        document (CreateSubscriptionResponse201CustomerDocumentType0 | None): Buyer document; `null` when none.
+        telephone (CreateSubscriptionResponse201CustomerTelephoneType0 | None): Buyer phone, in parts; `null` when none.
+        available (bool | None): Whether the customer is active and can be charged.
+        delinquent (bool | None): Whether the customer has overdue payments.
+        external_reference (None | str): Your own identifier for the customer.
+        additional_emails (list[str] | None): Other e-mail addresses; `null` when none.
+        metadata (CreateSubscriptionResponse201CustomerMetadataType0 | None): Your key-value metadata; `null` when none.
         updated_at (None | str):
         created_at (None | str):
     """

@@ -16,11 +16,13 @@ T = TypeVar("T", bound="ListProductVariantsResponse200Page")
 
 @_attrs_define
 class ListProductVariantsResponse200Page:
-    """
+    """Paging cursors of the list.
+
     Attributes:
-        offset (ListProductVariantsResponse200PageOffset):
-        current (int):
-        total (int):
+        offset (ListProductVariantsResponse200PageOffset): The `offset` to request the first, previous, next and last
+            pages.
+        current (int): Current page number (1-based).
+        total (int): Total number of pages.
     """
 
     offset: ListProductVariantsResponse200PageOffset

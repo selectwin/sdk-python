@@ -12,9 +12,9 @@ T = TypeVar("T", bound="GetCheckoutSessionResponse200CouponsItem")
 class GetCheckoutSessionResponse200CouponsItem:
     """
     Attributes:
-        code (None | str):
-        type_ (None | str):
-        value (float | None):
+        code (None | str): Coupon code.
+        type_ (None | str): `flat` or `percentage`.
+        value (float | None): The discount value.
     """
 
     code: None | str

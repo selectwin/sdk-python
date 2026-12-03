@@ -12,7 +12,7 @@ T = TypeVar("T", bound="CreateCheckoutSessionResponse201PaymentSelectionType0")
 class CreateCheckoutSessionResponse201PaymentSelectionType0:
     """
     Attributes:
-        method (str):
+        method (str): The method chosen.
     """
 
     method: str

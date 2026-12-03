@@ -11,7 +11,10 @@ T = TypeVar("T", bound="UpdateCustomerBodyMetadata")
 
 @_attrs_define
 class UpdateCustomerBodyMetadata:
-    """ """
+    """Free JSON object — at most 50 keys, keys up to 40 characters, each value up to 500 characters (its JSON, when not a
+    string), the whole object up to 8192 bytes as JSON.
+
+    """
 
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

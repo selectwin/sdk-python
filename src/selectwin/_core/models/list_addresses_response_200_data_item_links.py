@@ -17,7 +17,7 @@ T = TypeVar("T", bound="ListAddressesResponse200DataItemLinks")
 
 @_attrs_define
 class ListAddressesResponse200DataItemLinks:
-    """ """
+    """Links to related operations, keyed by action (`self`, `create`, `update`, `delete`, `list`…)."""
 
     additional_properties: dict[
         str, ListAddressesResponse200DataItemLinksAdditionalProperty

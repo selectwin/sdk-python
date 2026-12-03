@@ -4,6 +4,7 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
+from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
@@ -18,11 +19,16 @@ T = TypeVar("T", bound="CreateTransactionBodyPaymentPix")
 
 @_attrs_define
 class CreateTransactionBodyPaymentPix:
-    """
+    """Pix options.
+
     Attributes:
-        expires_in_minutes (int | Unset):
-        expires_in_days (int | Unset):
-        billing_instructions (CreateTransactionBodyPaymentPixBillingInstructions | Unset):
+        expires_in_minutes (int | Unset): How long the QR code stays payable, in minutes (default from your account
+            settings).
+        expires_in_days (int | Unset): Present = a dated Pix (due in this many days, like a boleto) instead of the
+            immediate QR code.
+        billing_instructions (CreateTransactionBodyPaymentPixBillingInstructions | Unset): Not available on a dated Pix:
+            early-payment discounts are refused (422 billingDiscountNotAvailable). Late fee and interest are not supported
+            on Pix.
     """
 
     expires_in_minutes: int | Unset = UNSET
@@ -30,6 +36,7 @@ class CreateTransactionBodyPaymentPix:
     billing_instructions: CreateTransactionBodyPaymentPixBillingInstructions | Unset = (
         UNSET
     )
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         expires_in_minutes = self.expires_in_minutes
@@ -41,7 +48,7 @@ class CreateTransactionBodyPaymentPix:
             billing_instructions = self.billing_instructions.to_dict()
 
         field_dict: dict[str, Any] = {}
-
+        field_dict.update(self.additional_properties)
         field_dict.update({})
         if expires_in_minutes is not UNSET:
             field_dict["expiresInMinutes"] = expires_in_minutes
@@ -80,4 +87,21 @@ class CreateTransactionBodyPaymentPix:
             billing_instructions=billing_instructions,
         )
 
+        create_transaction_body_payment_pix.additional_properties = d
         return create_transaction_body_payment_pix
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

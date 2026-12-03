@@ -27,25 +27,36 @@ T = TypeVar("T", bound="UpdateCheckoutPaymentLinkBody")
 class UpdateCheckoutPaymentLinkBody:
     """
     Attributes:
-        name (str | Unset):
-        items (list[UpdateCheckoutPaymentLinkBodyItemsItem] | Unset):
-        discounts (list[str] | Unset):
-        custom_inputs (list[UpdateCheckoutPaymentLinkBodyCustomInputsItem] | Unset):
-        expires_at (datetime.datetime | Unset):
-        available_at (datetime.datetime | Unset):
-        editable (bool | Unset):
-        template_id (str | Unset): Public identifier (tmpl_/ckt_…)
-        metadata (UpdateCheckoutPaymentLinkBodyMetadata | Unset):
+        name (str | Unset): Link name, for your reference.
+        items (list[UpdateCheckoutPaymentLinkBodyItemsItem] | Unset): The fixed cart of the link (1–100 lines).
+        discounts (list[str] | Unset): Coupon codes applied when the link opens (validated at charge time).
+        custom_inputs (list[UpdateCheckoutPaymentLinkBodyCustomInputsItem] | Unset): Extra fields the checkout asks the
+            buyer (free JSON, up to 50).
+        expires_at (datetime.datetime | None | Unset): When the link stops opening; `null` clears it.
+        available_at (datetime.datetime | None | Unset): When the link starts opening; `null` clears it.
+        editable (bool | Unset): Whether the buyer can change the quantities.
+        template_id (None | str | Unset): A checkout template of yours; `null` = back to the default checkout.
+        enabled (bool | Unset): Turn the link on or off without changing its URL.
+        domain_id (None | str | Unset): Move the link to another host (rewrites `accessFullUrl`, not `accessId`); `null`
+            = back to the automatic choice.
+        integration_id (str | Unset): The integration a sale through this link belongs to (`app_…`): the checkout
+            session is stamped with it.
+        metadata (UpdateCheckoutPaymentLinkBodyMetadata | Unset): Free JSON object — at most 50 keys, keys up to 40
+            characters, each value up to 500 characters (its JSON, when not a string), the whole object up to 8192 bytes as
+            JSON.
     """
 
     name: str | Unset = UNSET
     items: list[UpdateCheckoutPaymentLinkBodyItemsItem] | Unset = UNSET
     discounts: list[str] | Unset = UNSET
     custom_inputs: list[UpdateCheckoutPaymentLinkBodyCustomInputsItem] | Unset = UNSET
-    expires_at: datetime.datetime | Unset = UNSET
-    available_at: datetime.datetime | Unset = UNSET
+    expires_at: datetime.datetime | None | Unset = UNSET
+    available_at: datetime.datetime | None | Unset = UNSET
     editable: bool | Unset = UNSET
-    template_id: str | Unset = UNSET
+    template_id: None | str | Unset = UNSET
+    enabled: bool | Unset = UNSET
+    domain_id: None | str | Unset = UNSET
+    integration_id: str | Unset = UNSET
     metadata: UpdateCheckoutPaymentLinkBodyMetadata | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
@@ -69,17 +80,39 @@ class UpdateCheckoutPaymentLinkBody:
                 custom_inputs_item = custom_inputs_item_data.to_dict()
                 custom_inputs.append(custom_inputs_item)
 
-        expires_at: str | Unset = UNSET
-        if not isinstance(self.expires_at, Unset):
+        expires_at: None | str | Unset
+        if isinstance(self.expires_at, Unset):
+            expires_at = UNSET
+        elif isinstance(self.expires_at, datetime.datetime):
             expires_at = self.expires_at.isoformat()
+        else:
+            expires_at = self.expires_at
 
-        available_at: str | Unset = UNSET
-        if not isinstance(self.available_at, Unset):
+        available_at: None | str | Unset
+        if isinstance(self.available_at, Unset):
+            available_at = UNSET
+        elif isinstance(self.available_at, datetime.datetime):
             available_at = self.available_at.isoformat()
+        else:
+            available_at = self.available_at
 
         editable = self.editable
 
-        template_id = self.template_id
+        template_id: None | str | Unset
+        if isinstance(self.template_id, Unset):
+            template_id = UNSET
+        else:
+            template_id = self.template_id
+
+        enabled = self.enabled
+
+        domain_id: None | str | Unset
+        if isinstance(self.domain_id, Unset):
+            domain_id = UNSET
+        else:
+            domain_id = self.domain_id
+
+        integration_id = self.integration_id
 
         metadata: dict[str, Any] | Unset = UNSET
         if not isinstance(self.metadata, Unset):
@@ -104,6 +137,12 @@ class UpdateCheckoutPaymentLinkBody:
             field_dict["editable"] = editable
         if template_id is not UNSET:
             field_dict["templateId"] = template_id
+        if enabled is not UNSET:
+            field_dict["enabled"] = enabled
+        if domain_id is not UNSET:
+            field_dict["domainId"] = domain_id
+        if integration_id is not UNSET:
+            field_dict["integrationId"] = integration_id
         if metadata is not UNSET:
             field_dict["metadata"] = metadata
 
@@ -152,23 +191,63 @@ class UpdateCheckoutPaymentLinkBody:
 
                 custom_inputs.append(custom_inputs_item)
 
-        _expires_at = d.pop("expiresAt", UNSET)
-        expires_at: datetime.datetime | Unset
-        if isinstance(_expires_at, Unset):
-            expires_at = UNSET
-        else:
-            expires_at = datetime.datetime.fromisoformat(_expires_at)
+        def _parse_expires_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                expires_at_type_0 = datetime.datetime.fromisoformat(data)
 
-        _available_at = d.pop("availableAt", UNSET)
-        available_at: datetime.datetime | Unset
-        if isinstance(_available_at, Unset):
-            available_at = UNSET
-        else:
-            available_at = datetime.datetime.fromisoformat(_available_at)
+                return expires_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        expires_at = _parse_expires_at(d.pop("expiresAt", UNSET))
+
+        def _parse_available_at(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                available_at_type_0 = datetime.datetime.fromisoformat(data)
+
+                return available_at_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        available_at = _parse_available_at(d.pop("availableAt", UNSET))
 
         editable = d.pop("editable", UNSET)
 
-        template_id = d.pop("templateId", UNSET)
+        def _parse_template_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        template_id = _parse_template_id(d.pop("templateId", UNSET))
+
+        enabled = d.pop("enabled", UNSET)
+
+        def _parse_domain_id(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        domain_id = _parse_domain_id(d.pop("domainId", UNSET))
+
+        integration_id = d.pop("integrationId", UNSET)
 
         _metadata = d.pop("metadata", UNSET)
         metadata: UpdateCheckoutPaymentLinkBodyMetadata | Unset
@@ -186,6 +265,9 @@ class UpdateCheckoutPaymentLinkBody:
             available_at=available_at,
             editable=editable,
             template_id=template_id,
+            enabled=enabled,
+            domain_id=domain_id,
+            integration_id=integration_id,
             metadata=metadata,
         )
 

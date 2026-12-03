@@ -5,8 +5,8 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 
-from ..models.utils_corporate_document_check_response_200_type import (
-    UtilsCorporateDocumentCheckResponse200Type,
+from ..models.utils_corporate_document_check_response_200_type_type_0 import (
+    UtilsCorporateDocumentCheckResponse200TypeType0,
 )
 from ..types import UNSET, Unset
 
@@ -32,33 +32,38 @@ T = TypeVar("T", bound="UtilsCorporateDocumentCheckResponse200")
 class UtilsCorporateDocumentCheckResponse200:
     """
     Attributes:
-        valid (bool):
-        document (str):
-        type_ (UtilsCorporateDocumentCheckResponse200Type):
-        name (None | str):
-        fantasy_name (None | str):
-        email (None | str):
-        telephone (None | str):
-        cnae (None | str):
-        cnae_description (None | str):
-        legal_nature (None | str):
-        opening_date (None | str):
-        registration_status (None | str):
-        registration_status_date (None | str):
-        active (bool | None):
-        share_capital (float | None):
-        size (None | str):
-        simples_optant (bool | None):
-        mei_optant (bool | None):
-        address (None | UtilsCorporateDocumentCheckResponse200AddressType0):
-        secondary_cnaes (list[UtilsCorporateDocumentCheckResponse200SecondaryCnaesItem]):
-        partners (list[UtilsCorporateDocumentCheckResponse200PartnersItem]):
-        merchant (UtilsCorporateDocumentCheckResponse200Merchant | Unset):
+        valid (bool): Whether the document passes the check-digit validation.
+        document (str): The document, digits only.
+        type_ (None | UtilsCorporateDocumentCheckResponse200TypeType0): `cpf` or `cnpj`; `null` when invalid.
+        name (None | str): Legal name of the company (CNPJ only).
+        fantasy_name (None | str): Trade name (CNPJ only).
+        email (None | str): Registered e-mail (CNPJ only).
+        telephone (None | str): Registered phone (CNPJ only).
+        cnae (None | str): Main activity code (CNAE).
+        cnae_description (None | str): Description of the main activity.
+        legal_nature (None | str): Legal nature of the company.
+        opening_date (None | str): When the company was opened.
+        registration_status (None | str): Status at the registry (e.g. `ATIVA`).
+        registration_status_date (None | str): When that status was set.
+        active (bool | None): Whether the company is active at the registry.
+        share_capital (float | None): Share capital, in reais.
+        size (None | str): Company size (e.g. `ME`, `EPP`).
+        simples_optant (bool | None): Whether it opted into the Simples Nacional tax regime.
+        mei_optant (bool | None): Whether it is registered as MEI.
+        address (None | UtilsCorporateDocumentCheckResponse200AddressType0): Registered address; `null` when not
+            available.
+        secondary_cnaes (list[UtilsCorporateDocumentCheckResponse200SecondaryCnaesItem]): Secondary activities.
+        partners (list[UtilsCorporateDocumentCheckResponse200PartnersItem]): Partners of the company.
+        suggested_category_id (int | None): The company category (`categoryId` of `GET /v1/utils/types-of-company`) that
+            matches the main activity (`cnae`). A suggestion the seller can change; `null` when no category matches, or for
+            a CPF.
+        merchant (UtilsCorporateDocumentCheckResponse200Merchant | Unset): The account that owns the resource (the
+            merchant of record).
     """
 
     valid: bool
     document: str
-    type_: UtilsCorporateDocumentCheckResponse200Type
+    type_: None | UtilsCorporateDocumentCheckResponse200TypeType0
     name: None | str
     fantasy_name: None | str
     email: None | str
@@ -77,6 +82,7 @@ class UtilsCorporateDocumentCheckResponse200:
     address: None | UtilsCorporateDocumentCheckResponse200AddressType0
     secondary_cnaes: list[UtilsCorporateDocumentCheckResponse200SecondaryCnaesItem]
     partners: list[UtilsCorporateDocumentCheckResponse200PartnersItem]
+    suggested_category_id: int | None
     merchant: UtilsCorporateDocumentCheckResponse200Merchant | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
@@ -88,7 +94,11 @@ class UtilsCorporateDocumentCheckResponse200:
 
         document = self.document
 
-        type_ = self.type_.value
+        type_: None | str
+        if isinstance(self.type_, UtilsCorporateDocumentCheckResponse200TypeType0):
+            type_ = self.type_.value
+        else:
+            type_ = self.type_
 
         name: None | str
         name = self.name
@@ -151,6 +161,9 @@ class UtilsCorporateDocumentCheckResponse200:
             partners_item = partners_item_data.to_dict()
             partners.append(partners_item)
 
+        suggested_category_id: int | None
+        suggested_category_id = self.suggested_category_id
+
         merchant: dict[str, Any] | Unset = UNSET
         if not isinstance(self.merchant, Unset):
             merchant = self.merchant.to_dict()
@@ -180,6 +193,7 @@ class UtilsCorporateDocumentCheckResponse200:
                 "address": address,
                 "secondaryCnaes": secondary_cnaes,
                 "partners": partners,
+                "suggestedCategoryId": suggested_category_id,
             }
         )
         if merchant is not UNSET:
@@ -207,7 +221,22 @@ class UtilsCorporateDocumentCheckResponse200:
 
         document = d.pop("document")
 
-        type_ = UtilsCorporateDocumentCheckResponse200Type(d.pop("type"))
+        def _parse_type_(
+            data: object,
+        ) -> None | UtilsCorporateDocumentCheckResponse200TypeType0:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                type_type_0 = UtilsCorporateDocumentCheckResponse200TypeType0(data)
+
+                return type_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | UtilsCorporateDocumentCheckResponse200TypeType0, data)
+
+        type_ = _parse_type_(d.pop("type"))
 
         def _parse_name(data: object) -> None | str:
             if data is None:
@@ -357,6 +386,15 @@ class UtilsCorporateDocumentCheckResponse200:
 
             partners.append(partners_item)
 
+        def _parse_suggested_category_id(data: object) -> int | None:
+            if data is None:
+                return data
+            return cast(int | None, data)
+
+        suggested_category_id = _parse_suggested_category_id(
+            d.pop("suggestedCategoryId")
+        )
+
         _merchant = d.pop("merchant", UNSET)
         merchant: UtilsCorporateDocumentCheckResponse200Merchant | Unset
         if isinstance(_merchant, Unset):
@@ -388,6 +426,7 @@ class UtilsCorporateDocumentCheckResponse200:
             address=address,
             secondary_cnaes=secondary_cnaes,
             partners=partners,
+            suggested_category_id=suggested_category_id,
             merchant=merchant,
         )
 

@@ -24,7 +24,11 @@ def _get_kwargs(
     daterangegte: datetime.datetime | Unset = UNSET,
     daterangelt: datetime.datetime | Unset = UNSET,
     daterangelte: datetime.datetime | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
+    if not isinstance(x_selectwin_account, Unset):
+        headers["X-Selectwin-Account"] = x_selectwin_account
 
     params: dict[str, Any] = {}
 
@@ -66,6 +70,7 @@ def _get_kwargs(
         "params": params,
     }
 
+    _kwargs["headers"] = headers
     return _kwargs
 
 
@@ -106,6 +111,7 @@ def sync_detailed(
     daterangegte: datetime.datetime | Unset = UNSET,
     daterangelt: datetime.datetime | Unset = UNSET,
     daterangelte: datetime.datetime | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[ListSubscriptionUsageResponse200]:
     """List metered usage records
 
@@ -119,6 +125,7 @@ def sync_detailed(
         daterangegte (datetime.datetime | Unset):
         daterangelt (datetime.datetime | Unset):
         daterangelte (datetime.datetime | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -138,6 +145,7 @@ def sync_detailed(
         daterangegte=daterangegte,
         daterangelt=daterangelt,
         daterangelte=daterangelte,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = client.get_httpx_client().request(
@@ -159,6 +167,7 @@ def sync(
     daterangegte: datetime.datetime | Unset = UNSET,
     daterangelt: datetime.datetime | Unset = UNSET,
     daterangelte: datetime.datetime | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> ListSubscriptionUsageResponse200 | None:
     """List metered usage records
 
@@ -172,6 +181,7 @@ def sync(
         daterangegte (datetime.datetime | Unset):
         daterangelt (datetime.datetime | Unset):
         daterangelte (datetime.datetime | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -192,6 +202,7 @@ def sync(
         daterangegte=daterangegte,
         daterangelt=daterangelt,
         daterangelte=daterangelte,
+        x_selectwin_account=x_selectwin_account,
     ).parsed
 
 
@@ -207,6 +218,7 @@ async def asyncio_detailed(
     daterangegte: datetime.datetime | Unset = UNSET,
     daterangelt: datetime.datetime | Unset = UNSET,
     daterangelte: datetime.datetime | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[ListSubscriptionUsageResponse200]:
     """List metered usage records
 
@@ -220,6 +232,7 @@ async def asyncio_detailed(
         daterangegte (datetime.datetime | Unset):
         daterangelt (datetime.datetime | Unset):
         daterangelte (datetime.datetime | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -239,6 +252,7 @@ async def asyncio_detailed(
         daterangegte=daterangegte,
         daterangelt=daterangelt,
         daterangelte=daterangelte,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -258,6 +272,7 @@ async def asyncio(
     daterangegte: datetime.datetime | Unset = UNSET,
     daterangelt: datetime.datetime | Unset = UNSET,
     daterangelte: datetime.datetime | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> ListSubscriptionUsageResponse200 | None:
     """List metered usage records
 
@@ -271,6 +286,7 @@ async def asyncio(
         daterangegte (datetime.datetime | Unset):
         daterangelt (datetime.datetime | Unset):
         daterangelte (datetime.datetime | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -292,5 +308,6 @@ async def asyncio(
             daterangegte=daterangegte,
             daterangelt=daterangelt,
             daterangelte=daterangelte,
+            x_selectwin_account=x_selectwin_account,
         )
     ).parsed

@@ -12,8 +12,8 @@ T = TypeVar("T", bound="GetSubscriptionResponse200CustomerDocumentType0")
 class GetSubscriptionResponse200CustomerDocumentType0:
     """
     Attributes:
-        type_ (None | str):
-        number (None | str):
+        type_ (None | str): Document type.
+        number (None | str): Document number.
     """
 
     type_: None | str

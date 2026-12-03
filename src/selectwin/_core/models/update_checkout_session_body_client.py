@@ -11,7 +11,7 @@ T = TypeVar("T", bound="UpdateCheckoutSessionBodyClient")
 
 @_attrs_define
 class UpdateCheckoutSessionBodyClient:
-    """ """
+    """Client data, including the UTM of the first visit (free JSON; immutable after the first initialization)."""
 
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

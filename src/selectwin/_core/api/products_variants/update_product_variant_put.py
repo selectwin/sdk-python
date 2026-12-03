@@ -10,7 +10,7 @@ from ...models.update_product_variant_put_body import UpdateProductVariantPutBod
 from ...models.update_product_variant_put_response_200 import (
     UpdateProductVariantPutResponse200,
 )
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
@@ -18,8 +18,11 @@ def _get_kwargs(
     variant_id: str,
     *,
     body: UpdateProductVariantPutBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+    if not isinstance(x_selectwin_account, Unset):
+        headers["X-Selectwin-Account"] = x_selectwin_account
 
     _kwargs: dict[str, Any] = {
         "method": "put",
@@ -68,12 +71,14 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: UpdateProductVariantPutBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[UpdateProductVariantPutResponse200]:
     """Update a product variant
 
     Args:
         product_id (str):
         variant_id (str):
+        x_selectwin_account (str | Unset):
         body (UpdateProductVariantPutBody):
 
     Raises:
@@ -88,6 +93,7 @@ def sync_detailed(
         product_id=product_id,
         variant_id=variant_id,
         body=body,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = client.get_httpx_client().request(
@@ -103,12 +109,14 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: UpdateProductVariantPutBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> UpdateProductVariantPutResponse200 | None:
     """Update a product variant
 
     Args:
         product_id (str):
         variant_id (str):
+        x_selectwin_account (str | Unset):
         body (UpdateProductVariantPutBody):
 
     Raises:
@@ -124,6 +132,7 @@ def sync(
         variant_id=variant_id,
         client=client,
         body=body,
+        x_selectwin_account=x_selectwin_account,
     ).parsed
 
 
@@ -133,12 +142,14 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: UpdateProductVariantPutBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[UpdateProductVariantPutResponse200]:
     """Update a product variant
 
     Args:
         product_id (str):
         variant_id (str):
+        x_selectwin_account (str | Unset):
         body (UpdateProductVariantPutBody):
 
     Raises:
@@ -153,6 +164,7 @@ async def asyncio_detailed(
         product_id=product_id,
         variant_id=variant_id,
         body=body,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -166,12 +178,14 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: UpdateProductVariantPutBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> UpdateProductVariantPutResponse200 | None:
     """Update a product variant
 
     Args:
         product_id (str):
         variant_id (str):
+        x_selectwin_account (str | Unset):
         body (UpdateProductVariantPutBody):
 
     Raises:
@@ -188,5 +202,6 @@ async def asyncio(
             variant_id=variant_id,
             client=client,
             body=body,
+            x_selectwin_account=x_selectwin_account,
         )
     ).parsed

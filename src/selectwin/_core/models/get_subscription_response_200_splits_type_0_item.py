@@ -13,13 +13,13 @@ class GetSubscriptionResponse200SplitsType0Item:
     """
     Attributes:
         id (str): Public identifier (ssp_/split_…)
-        recipient (None | str):
-        type_ (str):
-        value (float):
-        charge_processing_fee (bool):
-        liable (bool):
-        updated_at (str):
-        created_at (str):
+        recipient (None | str): The account that receives the share.
+        type_ (str): `percentage` or `flat`.
+        value (float): The percentage (0–100) or the flat amount, per `type`.
+        charge_processing_fee (bool): Whether the recipient pays the processing fee of the share.
+        liable (bool): Whether the recipient bears the chargebacks of the share.
+        updated_at (str): When the resource was last updated (ISO 8601, UTC).
+        created_at (str): When the resource was created (ISO 8601, UTC).
     """
 
     id: str

@@ -18,7 +18,7 @@ T = TypeVar("T", bound="UtilsCompanyTypesResponse200")
 class UtilsCompanyTypesResponse200:
     """
     Attributes:
-        data (list[UtilsCompanyTypesResponse200DataItem]):
+        data (list[UtilsCompanyTypesResponse200DataItem]): The business categories a company can register with.
     """
 
     data: list[UtilsCompanyTypesResponse200DataItem]

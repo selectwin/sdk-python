@@ -4,8 +4,8 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
+from attrs import field as _attrs_field
 
-from ..models.create_subscription_body_frequency import CreateSubscriptionBodyFrequency
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
@@ -18,9 +18,6 @@ if TYPE_CHECKING:
     )
     from ..models.create_subscription_body_discounts_item import (
         CreateSubscriptionBodyDiscountsItem,
-    )
-    from ..models.create_subscription_body_free_trial import (
-        CreateSubscriptionBodyFreeTrial,
     )
     from ..models.create_subscription_body_geolocation import (
         CreateSubscriptionBodyGeolocation,
@@ -47,32 +44,47 @@ T = TypeVar("T", bound="CreateSubscriptionBody")
 class CreateSubscriptionBody:
     """
     Attributes:
-        customer (CreateSubscriptionBodyCustomer): **Regra:** Obrigatório informar `id` (cliente salvo) **OU** os dados
-            inline `firstName` + `lastName` + `email` (a API faz find-or-create). Enviar `customer: {}` é rejeitado.
-        items (list[CreateSubscriptionBodyItemsItem]):
-        payment (CreateSubscriptionBodyPayment): **Regra:** Com `method=credit`, `card` é **obrigatório** (`card.id` de
-            um cartão salvo, ou cartão completo inline: holderName, expirationMonth, expirationYear, numbering,
-            securityCode).
-        name (str | Unset):
-        description (str | Unset):
-        billing (CreateSubscriptionBodyBilling | Unset):
-        frequency (CreateSubscriptionBodyFrequency | Unset):  Default: CreateSubscriptionBodyFrequency.MONTHLY.
-        frequency_count (int | Unset):  Default: 1.
-        exact_day (int | Unset):
-        free_trial (CreateSubscriptionBodyFreeTrial | Unset):
-        start_date (str | Unset):
-        end_date (str | Unset):
-        auto_renew (bool | Unset):
-        external_reference (str | Unset):
-        metadata (CreateSubscriptionBodyMetadata | Unset):
-        discounts (list[CreateSubscriptionBodyDiscountsItem] | Unset):
-        splits (list[CreateSubscriptionBodySplitsItem] | Unset):
-        shipping (CreateSubscriptionBodyShipping | Unset):
-        callback (CreateSubscriptionBodyCallback | Unset):
-        geolocation (CreateSubscriptionBodyGeolocation | Unset):
-        session_id (str | Unset):
-        integration_id (str | Unset):
-        on_behalf_of (str | Unset): Public identifier (prefix_value)
+        customer (CreateSubscriptionBodyCustomer): The buyer: a saved customer (`id`), or inline data (`firstName`,
+            `lastName` and `email`) that is found or created.
+
+            **Rule:** Provide either `id` (a saved customer) **OR** the inline data `firstName` + `lastName` + `email` (the
+            API does find-or-create). Sending `customer: {}` is rejected.
+        items (list[CreateSubscriptionBodyItemsItem]): The line items (1–20), each from a recurring variant.
+        payment (CreateSubscriptionBodyPayment): How each cycle is charged.
+
+            **Rule:** With `method=credit`, `card` is **required** (`card.id` of a saved card, or the full inline card:
+            holderName, expirationMonth, expirationYear, numbering, securityCode).
+        name (str | Unset): Subscription name, for your reference.
+        description (str | Unset): Description.
+        billing (CreateSubscriptionBodyBilling | Unset): Billing schedule and payer address. The recurring amount is
+            never here: it comes from the catalog variants.
+        frequency (Any | Unset): Not accepted at the root any more: send it inside the `billing` block (a request with
+            it here is rejected).
+        frequency_count (Any | Unset): Not accepted at the root any more: send it inside the `billing` block (a request
+            with it here is rejected).
+        exact_day (Any | Unset): Not accepted at the root any more: send it inside the `billing` block (a request with
+            it here is rejected).
+        start_date (Any | Unset): Not accepted at the root any more: send it inside the `billing` block (a request with
+            it here is rejected).
+        end_date (Any | Unset): Not accepted at the root any more: send it inside the `billing` block (a request with it
+            here is rejected).
+        free_trial (Any | Unset): Not accepted at the root any more: send it inside the `billing` block (a request with
+            it here is rejected).
+        auto_renew (bool | Unset): Whether the subscription renews itself at the end of each period (default `true`).
+        external_reference (str | Unset): Your own identifier for the subscription, echoed back.
+        metadata (CreateSubscriptionBodyMetadata | Unset): Free JSON object — at most 50 keys, keys up to 40 characters,
+            each value up to 500 characters (its JSON, when not a string), the whole object up to 8192 bytes as JSON.
+        discounts (list[CreateSubscriptionBodyDiscountsItem] | Unset): Coupon codes (up to 20): a `recurring` coupon is
+            re-applied every cycle, a `firstCharge` one only on the first.
+        splits (list[CreateSubscriptionBodySplitsItem] | Unset): Revenue shares of every cycle charge (up to 20).
+        shipping (CreateSubscriptionBodyShipping | Unset): Shipping snapshot (free JSON), stored and echoed back.
+        callback (CreateSubscriptionBodyCallback | Unset): Webhook override for this subscription.
+        geolocation (CreateSubscriptionBodyGeolocation | Unset): Device and location signals of the buyer (free JSON),
+            for the fraud analysis.
+        session_id (str | Unset): The checkout session the subscription came from, if any.
+        integration_id (str | Unset): The integration the subscription came from, if any.
+        on_behalf_of (str | Unset): Marketplace: create the subscription ON this sub-account of yours — it becomes the
+            merchant of record and your platform fee is taken on every cycle.
     """
 
     customer: CreateSubscriptionBodyCustomer
@@ -81,14 +93,12 @@ class CreateSubscriptionBody:
     name: str | Unset = UNSET
     description: str | Unset = UNSET
     billing: CreateSubscriptionBodyBilling | Unset = UNSET
-    frequency: CreateSubscriptionBodyFrequency | Unset = (
-        CreateSubscriptionBodyFrequency.MONTHLY
-    )
-    frequency_count: int | Unset = 1
-    exact_day: int | Unset = UNSET
-    free_trial: CreateSubscriptionBodyFreeTrial | Unset = UNSET
-    start_date: str | Unset = UNSET
-    end_date: str | Unset = UNSET
+    frequency: Any | Unset = UNSET
+    frequency_count: Any | Unset = UNSET
+    exact_day: Any | Unset = UNSET
+    start_date: Any | Unset = UNSET
+    end_date: Any | Unset = UNSET
+    free_trial: Any | Unset = UNSET
     auto_renew: bool | Unset = UNSET
     external_reference: str | Unset = UNSET
     metadata: CreateSubscriptionBodyMetadata | Unset = UNSET
@@ -100,6 +110,7 @@ class CreateSubscriptionBody:
     session_id: str | Unset = UNSET
     integration_id: str | Unset = UNSET
     on_behalf_of: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         customer = self.customer.to_dict()
@@ -119,21 +130,17 @@ class CreateSubscriptionBody:
         if not isinstance(self.billing, Unset):
             billing = self.billing.to_dict()
 
-        frequency: str | Unset = UNSET
-        if not isinstance(self.frequency, Unset):
-            frequency = self.frequency.value
+        frequency = self.frequency
 
         frequency_count = self.frequency_count
 
         exact_day = self.exact_day
 
-        free_trial: dict[str, Any] | Unset = UNSET
-        if not isinstance(self.free_trial, Unset):
-            free_trial = self.free_trial.to_dict()
-
         start_date = self.start_date
 
         end_date = self.end_date
+
+        free_trial = self.free_trial
 
         auto_renew = self.auto_renew
 
@@ -176,7 +183,7 @@ class CreateSubscriptionBody:
         on_behalf_of = self.on_behalf_of
 
         field_dict: dict[str, Any] = {}
-
+        field_dict.update(self.additional_properties)
         field_dict.update(
             {
                 "customer": customer,
@@ -196,12 +203,12 @@ class CreateSubscriptionBody:
             field_dict["frequencyCount"] = frequency_count
         if exact_day is not UNSET:
             field_dict["exactDay"] = exact_day
-        if free_trial is not UNSET:
-            field_dict["freeTrial"] = free_trial
         if start_date is not UNSET:
             field_dict["startDate"] = start_date
         if end_date is not UNSET:
             field_dict["endDate"] = end_date
+        if free_trial is not UNSET:
+            field_dict["freeTrial"] = free_trial
         if auto_renew is not UNSET:
             field_dict["autoRenew"] = auto_renew
         if external_reference is not UNSET:
@@ -240,9 +247,6 @@ class CreateSubscriptionBody:
         )
         from ..models.create_subscription_body_discounts_item import (
             CreateSubscriptionBodyDiscountsItem,
-        )
-        from ..models.create_subscription_body_free_trial import (
-            CreateSubscriptionBodyFreeTrial,
         )
         from ..models.create_subscription_body_geolocation import (
             CreateSubscriptionBodyGeolocation,
@@ -286,27 +290,17 @@ class CreateSubscriptionBody:
         else:
             billing = CreateSubscriptionBodyBilling.from_dict(_billing)
 
-        _frequency = d.pop("frequency", UNSET)
-        frequency: CreateSubscriptionBodyFrequency | Unset
-        if isinstance(_frequency, Unset):
-            frequency = UNSET
-        else:
-            frequency = CreateSubscriptionBodyFrequency(_frequency)
+        frequency = d.pop("frequency", UNSET)
 
         frequency_count = d.pop("frequencyCount", UNSET)
 
         exact_day = d.pop("exactDay", UNSET)
 
-        _free_trial = d.pop("freeTrial", UNSET)
-        free_trial: CreateSubscriptionBodyFreeTrial | Unset
-        if isinstance(_free_trial, Unset):
-            free_trial = UNSET
-        else:
-            free_trial = CreateSubscriptionBodyFreeTrial.from_dict(_free_trial)
-
         start_date = d.pop("startDate", UNSET)
 
         end_date = d.pop("endDate", UNSET)
+
+        free_trial = d.pop("freeTrial", UNSET)
 
         auto_renew = d.pop("autoRenew", UNSET)
 
@@ -378,9 +372,9 @@ class CreateSubscriptionBody:
             frequency=frequency,
             frequency_count=frequency_count,
             exact_day=exact_day,
-            free_trial=free_trial,
             start_date=start_date,
             end_date=end_date,
+            free_trial=free_trial,
             auto_renew=auto_renew,
             external_reference=external_reference,
             metadata=metadata,
@@ -394,4 +388,21 @@ class CreateSubscriptionBody:
             on_behalf_of=on_behalf_of,
         )
 
+        create_subscription_body.additional_properties = d
         return create_subscription_body
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

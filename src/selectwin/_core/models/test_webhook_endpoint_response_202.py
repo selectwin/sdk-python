@@ -12,8 +12,8 @@ T = TypeVar("T", bound="TestWebhookEndpointResponse202")
 class TestWebhookEndpointResponse202:
     """
     Attributes:
-        accepted (bool):
-        id (str):
+        accepted (bool): Always `true`: the request was accepted; the delivery happens in the background.
+        id (str): Public id of the event or delivery that will be sent.
     """
 
     accepted: bool

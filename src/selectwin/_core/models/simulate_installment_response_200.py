@@ -35,13 +35,14 @@ T = TypeVar("T", bound="SimulateInstallmentResponse200")
 class SimulateInstallmentResponse200:
     """
     Attributes:
-        resource (SimulateInstallmentResponse200Resource):
-        is_custom (bool):
-        amount (SimulateInstallmentResponse200Amount):
-        original (SimulateInstallmentResponse200Original):
-        total_fees (SimulateInstallmentResponse200TotalFees):
-        field_links (SimulateInstallmentResponse200Links):
-        merchant (SimulateInstallmentResponse200Merchant | Unset):
+        resource (SimulateInstallmentResponse200Resource): The method simulated.
+        is_custom (bool): Whether a custom `fee` was used instead of the account configuration.
+        amount (SimulateInstallmentResponse200Amount): What the buyer pays.
+        original (SimulateInstallmentResponse200Original): The amount simulated.
+        total_fees (SimulateInstallmentResponse200TotalFees): The fees on top of the amount.
+        field_links (SimulateInstallmentResponse200Links): Links to the other simulators.
+        merchant (SimulateInstallmentResponse200Merchant | Unset): The account that owns the resource (the merchant of
+            record).
     """
 
     resource: SimulateInstallmentResponse200Resource

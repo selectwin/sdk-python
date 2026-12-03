@@ -4,6 +4,7 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
+from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
@@ -20,18 +21,19 @@ T = TypeVar("T", bound="UpdateAddressPatchBody")
 class UpdateAddressPatchBody:
     """
     Attributes:
-        street (str | Unset):
-        number (str | Unset):
-        complement (str | Unset):
-        district (str | Unset):
-        city (str | Unset):
-        state (str | Unset):
-        country (str | Unset):
-        postcode (str | Unset):
-        latitude (str | Unset):
-        longitude (str | Unset):
-        metadata (UpdateAddressPatchBodyMetadata | Unset):
-        primary (bool | Unset):
+        street (str | Unset): Street name.
+        number (str | Unset): Street number.
+        complement (str | Unset): Address line 2 (apartment, suite, block…).
+        district (str | Unset): District / neighbourhood.
+        city (str | Unset): City.
+        state (str | Unset): State (two-letter code, e.g. `SP`).
+        country (str | Unset): Country code (ISO 3166-1, e.g. `BR`).
+        postcode (str | Unset): Brazilian postal code (CEP), 8 digits — the hyphen is accepted.
+        latitude (str | Unset): Latitude, decimal degrees as text.
+        longitude (str | Unset): Longitude, decimal degrees as text.
+        metadata (UpdateAddressPatchBodyMetadata | Unset): Free JSON object — at most 50 keys, keys up to 40 characters,
+            each value up to 500 characters (its JSON, when not a string), the whole object up to 8192 bytes as JSON.
+        primary (bool | Unset): Make this the primary address of the customer.
     """
 
     street: str | Unset = UNSET
@@ -46,6 +48,7 @@ class UpdateAddressPatchBody:
     longitude: str | Unset = UNSET
     metadata: UpdateAddressPatchBodyMetadata | Unset = UNSET
     primary: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         street = self.street
@@ -75,7 +78,7 @@ class UpdateAddressPatchBody:
         primary = self.primary
 
         field_dict: dict[str, Any] = {}
-
+        field_dict.update(self.additional_properties)
         field_dict.update({})
         if street is not UNSET:
             field_dict["street"] = street
@@ -155,4 +158,21 @@ class UpdateAddressPatchBody:
             primary=primary,
         )
 
+        update_address_patch_body.additional_properties = d
         return update_address_patch_body
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

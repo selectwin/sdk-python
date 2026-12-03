@@ -10,21 +10,22 @@ T = TypeVar("T", bound="PauseSubscriptionResponse200BillingAddress")
 
 @_attrs_define
 class PauseSubscriptionResponse200BillingAddress:
-    """
+    """The payer address (used for the boleto of each cycle). All fields `null` when none.
+
     Attributes:
-        street (None | str):
-        number (None | str):
-        complement (None | str):
-        district (None | str):
-        city (None | str):
-        state (None | str):
-        country (None | str):
-        postcode (None | str):
-        line (None | str):
-        fingerprint (None | str):
-        line1 (None | str):
-        line2 (None | str):
-        line3 (None | str):
+        street (None | str): Street name.
+        number (None | str): Street number.
+        complement (None | str): Address line 2 (apartment, suite, block…).
+        district (None | str): District / neighbourhood.
+        city (None | str): City.
+        state (None | str): State (two-letter code).
+        country (None | str): Country code (ISO 3166-1).
+        postcode (None | str): Postal code (CEP), digits only.
+        line (None | str): The whole address in one line.
+        fingerprint (None | str): Fingerprint of the address (deduplication).
+        line1 (None | str): First line: street and number.
+        line2 (None | str): Second line: district.
+        line3 (None | str): Third line: city, state and postal code.
     """
 
     street: None | str

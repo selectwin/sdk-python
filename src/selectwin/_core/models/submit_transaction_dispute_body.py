@@ -4,6 +4,7 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
+from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
@@ -20,14 +21,16 @@ T = TypeVar("T", bound="SubmitTransactionDisputeBody")
 class SubmitTransactionDisputeBody:
     """
     Attributes:
-        documents (list[SubmitTransactionDisputeBodyDocumentsItem]):
-        description (str | Unset):
-        return_email (str | Unset):
+        documents (list[SubmitTransactionDisputeBodyDocumentsItem]): The evidence (1–50 documents). Each submission
+            REPLACES the previous set.
+        description (str | Unset): Your defense, in text.
+        return_email (str | Unset): E-mail that receives the outcome of the dispute.
     """
 
     documents: list[SubmitTransactionDisputeBodyDocumentsItem]
     description: str | Unset = UNSET
     return_email: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         documents = []
@@ -40,7 +43,7 @@ class SubmitTransactionDisputeBody:
         return_email = self.return_email
 
         field_dict: dict[str, Any] = {}
-
+        field_dict.update(self.additional_properties)
         field_dict.update(
             {
                 "documents": documents,
@@ -79,4 +82,21 @@ class SubmitTransactionDisputeBody:
             return_email=return_email,
         )
 
+        submit_transaction_dispute_body.additional_properties = d
         return submit_transaction_dispute_body
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

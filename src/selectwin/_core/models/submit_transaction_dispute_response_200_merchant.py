@@ -10,11 +10,12 @@ T = TypeVar("T", bound="SubmitTransactionDisputeResponse200Merchant")
 
 @_attrs_define
 class SubmitTransactionDisputeResponse200Merchant:
-    """
+    """The account that owns the resource (the merchant of record).
+
     Attributes:
-        name (None | str):
-        merchant_id (None | str):
-        is_sub_account (bool):
+        name (None | str): Trading name of the account that owns the resource.
+        merchant_id (None | str): Public id of the account that owns the resource (`bus_…`).
+        is_sub_account (bool): `true` when the resource belongs to a sub-account operated by a marketplace platform.
     """
 
     name: None | str

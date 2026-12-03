@@ -13,7 +13,7 @@ from ...types import UNSET, Response, Unset
 
 def _get_kwargs(
     *,
-    limit: int | Unset = 999999,
+    limit: int | Unset = 2000,
     offset: int | Unset = 0,
     sort: ListAllVariantsSort | Unset = ListAllVariantsSort.ASCENDING,
     daterange: datetime.datetime | str | Unset = UNSET,
@@ -26,7 +26,11 @@ def _get_kwargs(
     currency: str | Unset = UNSET,
     enabled: bool | Unset = UNSET,
     product_id: str | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
+    if not isinstance(x_selectwin_account, Unset):
+        headers["X-Selectwin-Account"] = x_selectwin_account
 
     params: dict[str, Any] = {}
 
@@ -87,6 +91,7 @@ def _get_kwargs(
         "params": params,
     }
 
+    _kwargs["headers"] = headers
     return _kwargs
 
 
@@ -125,7 +130,7 @@ def _build_response(
 def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
-    limit: int | Unset = 999999,
+    limit: int | Unset = 2000,
     offset: int | Unset = 0,
     sort: ListAllVariantsSort | Unset = ListAllVariantsSort.ASCENDING,
     daterange: datetime.datetime | str | Unset = UNSET,
@@ -138,11 +143,12 @@ def sync_detailed(
     currency: str | Unset = UNSET,
     enabled: bool | Unset = UNSET,
     product_id: str | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[list[ListAllVariantsResponse200Item]]:
     """List all product variants
 
     Args:
-        limit (int | Unset):  Default: 999999.
+        limit (int | Unset):  Default: 2000.
         offset (int | Unset):  Default: 0.
         sort (ListAllVariantsSort | Unset):  Default: ListAllVariantsSort.ASCENDING.
         daterange (datetime.datetime | str | Unset):
@@ -155,6 +161,7 @@ def sync_detailed(
         currency (str | Unset):
         enabled (bool | Unset):
         product_id (str | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -178,6 +185,7 @@ def sync_detailed(
         currency=currency,
         enabled=enabled,
         product_id=product_id,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = client.get_httpx_client().request(
@@ -190,7 +198,7 @@ def sync_detailed(
 def sync(
     *,
     client: AuthenticatedClient | Client,
-    limit: int | Unset = 999999,
+    limit: int | Unset = 2000,
     offset: int | Unset = 0,
     sort: ListAllVariantsSort | Unset = ListAllVariantsSort.ASCENDING,
     daterange: datetime.datetime | str | Unset = UNSET,
@@ -203,11 +211,12 @@ def sync(
     currency: str | Unset = UNSET,
     enabled: bool | Unset = UNSET,
     product_id: str | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> list[ListAllVariantsResponse200Item] | None:
     """List all product variants
 
     Args:
-        limit (int | Unset):  Default: 999999.
+        limit (int | Unset):  Default: 2000.
         offset (int | Unset):  Default: 0.
         sort (ListAllVariantsSort | Unset):  Default: ListAllVariantsSort.ASCENDING.
         daterange (datetime.datetime | str | Unset):
@@ -220,6 +229,7 @@ def sync(
         currency (str | Unset):
         enabled (bool | Unset):
         product_id (str | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -244,13 +254,14 @@ def sync(
         currency=currency,
         enabled=enabled,
         product_id=product_id,
+        x_selectwin_account=x_selectwin_account,
     ).parsed
 
 
 async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
-    limit: int | Unset = 999999,
+    limit: int | Unset = 2000,
     offset: int | Unset = 0,
     sort: ListAllVariantsSort | Unset = ListAllVariantsSort.ASCENDING,
     daterange: datetime.datetime | str | Unset = UNSET,
@@ -263,11 +274,12 @@ async def asyncio_detailed(
     currency: str | Unset = UNSET,
     enabled: bool | Unset = UNSET,
     product_id: str | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[list[ListAllVariantsResponse200Item]]:
     """List all product variants
 
     Args:
-        limit (int | Unset):  Default: 999999.
+        limit (int | Unset):  Default: 2000.
         offset (int | Unset):  Default: 0.
         sort (ListAllVariantsSort | Unset):  Default: ListAllVariantsSort.ASCENDING.
         daterange (datetime.datetime | str | Unset):
@@ -280,6 +292,7 @@ async def asyncio_detailed(
         currency (str | Unset):
         enabled (bool | Unset):
         product_id (str | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -303,6 +316,7 @@ async def asyncio_detailed(
         currency=currency,
         enabled=enabled,
         product_id=product_id,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -313,7 +327,7 @@ async def asyncio_detailed(
 async def asyncio(
     *,
     client: AuthenticatedClient | Client,
-    limit: int | Unset = 999999,
+    limit: int | Unset = 2000,
     offset: int | Unset = 0,
     sort: ListAllVariantsSort | Unset = ListAllVariantsSort.ASCENDING,
     daterange: datetime.datetime | str | Unset = UNSET,
@@ -326,11 +340,12 @@ async def asyncio(
     currency: str | Unset = UNSET,
     enabled: bool | Unset = UNSET,
     product_id: str | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> list[ListAllVariantsResponse200Item] | None:
     """List all product variants
 
     Args:
-        limit (int | Unset):  Default: 999999.
+        limit (int | Unset):  Default: 2000.
         offset (int | Unset):  Default: 0.
         sort (ListAllVariantsSort | Unset):  Default: ListAllVariantsSort.ASCENDING.
         daterange (datetime.datetime | str | Unset):
@@ -343,6 +358,7 @@ async def asyncio(
         currency (str | Unset):
         enabled (bool | Unset):
         product_id (str | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -368,5 +384,6 @@ async def asyncio(
             currency=currency,
             enabled=enabled,
             product_id=product_id,
+            x_selectwin_account=x_selectwin_account,
         )
     ).parsed

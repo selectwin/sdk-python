@@ -12,9 +12,9 @@ T = TypeVar("T", bound="GetTransactionResponse200DiscountType0")
 class GetTransactionResponse200DiscountType0:
     """
     Attributes:
-        value (int):
-        type_ (str):
-        percentage_of_amount (float | None):
+        value (int): The discount, in cents.
+        type_ (str): `flat` or `percentage`.
+        percentage_of_amount (float | None): The discount as a percentage of the amount.
     """
 
     value: int

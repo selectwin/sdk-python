@@ -18,14 +18,14 @@ T = TypeVar("T", bound="GetBalanceResponse200")
 class GetBalanceResponse200:
     """
     Attributes:
-        available_balance (int):
-        pending_balance (int):
-        blocked_balance (int):
-        refunded_balance (int):
-        currency (str):
-        warranty_balance (int):
-        updated_at (str):
-        merchant (GetBalanceResponse200Merchant | Unset):
+        available_balance (int): What you can withdraw now, in cents.
+        pending_balance (int): What is waiting for its release date, in cents.
+        blocked_balance (int): What is held (disputes, fraud review, staff hold), in cents.
+        refunded_balance (int): What was refunded to buyers, in cents.
+        currency (str): Currency (ISO 4217).
+        warranty_balance (int): What is held as warranty (released after the warranty period of each sale), in cents.
+        updated_at (str): When the resource was last updated (ISO 8601, UTC).
+        merchant (GetBalanceResponse200Merchant | Unset): The account that owns the resource (the merchant of record).
     """
 
     available_balance: int

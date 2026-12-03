@@ -29,14 +29,16 @@ T = TypeVar("T", bound="ListSubscriptionSplitsResponse200")
 class ListSubscriptionSplitsResponse200:
     """
     Attributes:
-        offset (int):
-        limit (int):
-        total (int):
-        page (ListSubscriptionSplitsResponse200Page):
-        has_more (bool):
-        data (list[ListSubscriptionSplitsResponse200DataItem]):
-        merchant (ListSubscriptionSplitsResponse200Merchant | Unset):
-        field_links (ListSubscriptionSplitsResponse200Links | Unset):
+        offset (int): Offset of the first item of this page, as requested.
+        limit (int): Page size, as requested.
+        total (int): Total number of items that match the filters.
+        page (ListSubscriptionSplitsResponse200Page): Paging cursors of the list.
+        has_more (bool): `true` when there are more items after this page.
+        data (list[ListSubscriptionSplitsResponse200DataItem]): The items of this page.
+        merchant (ListSubscriptionSplitsResponse200Merchant | Unset): The account that owns the resource (the merchant
+            of record).
+        field_links (ListSubscriptionSplitsResponse200Links | Unset): Links to related operations, keyed by action
+            (`self`, `create`, `update`, `delete`, `list`…).
     """
 
     offset: int

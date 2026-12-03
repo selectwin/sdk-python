@@ -10,7 +10,7 @@ from ...models.update_subscription_item_body import UpdateSubscriptionItemBody
 from ...models.update_subscription_item_response_200 import (
     UpdateSubscriptionItemResponse200,
 )
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
@@ -18,8 +18,11 @@ def _get_kwargs(
     item_id: str,
     *,
     body: UpdateSubscriptionItemBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+    if not isinstance(x_selectwin_account, Unset):
+        headers["X-Selectwin-Account"] = x_selectwin_account
 
     _kwargs: dict[str, Any] = {
         "method": "patch",
@@ -68,12 +71,14 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: UpdateSubscriptionItemBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[UpdateSubscriptionItemResponse200]:
     """Update a line item quantity
 
     Args:
         subscription_id (str):
         item_id (str):
+        x_selectwin_account (str | Unset):
         body (UpdateSubscriptionItemBody):
 
     Raises:
@@ -88,6 +93,7 @@ def sync_detailed(
         subscription_id=subscription_id,
         item_id=item_id,
         body=body,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = client.get_httpx_client().request(
@@ -103,12 +109,14 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: UpdateSubscriptionItemBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> UpdateSubscriptionItemResponse200 | None:
     """Update a line item quantity
 
     Args:
         subscription_id (str):
         item_id (str):
+        x_selectwin_account (str | Unset):
         body (UpdateSubscriptionItemBody):
 
     Raises:
@@ -124,6 +132,7 @@ def sync(
         item_id=item_id,
         client=client,
         body=body,
+        x_selectwin_account=x_selectwin_account,
     ).parsed
 
 
@@ -133,12 +142,14 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: UpdateSubscriptionItemBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[UpdateSubscriptionItemResponse200]:
     """Update a line item quantity
 
     Args:
         subscription_id (str):
         item_id (str):
+        x_selectwin_account (str | Unset):
         body (UpdateSubscriptionItemBody):
 
     Raises:
@@ -153,6 +164,7 @@ async def asyncio_detailed(
         subscription_id=subscription_id,
         item_id=item_id,
         body=body,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -166,12 +178,14 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: UpdateSubscriptionItemBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> UpdateSubscriptionItemResponse200 | None:
     """Update a line item quantity
 
     Args:
         subscription_id (str):
         item_id (str):
+        x_selectwin_account (str | Unset):
         body (UpdateSubscriptionItemBody):
 
     Raises:
@@ -188,5 +202,6 @@ async def asyncio(
             item_id=item_id,
             client=client,
             body=body,
+            x_selectwin_account=x_selectwin_account,
         )
     ).parsed

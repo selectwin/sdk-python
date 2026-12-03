@@ -18,7 +18,7 @@ T = TypeVar("T", bound="UtilsTypesOfRefundResponse200")
 class UtilsTypesOfRefundResponse200:
     """
     Attributes:
-        data (list[UtilsTypesOfRefundResponse200DataItem]):
+        data (list[UtilsTypesOfRefundResponse200DataItem]): The refund categories.
     """
 
     data: list[UtilsTypesOfRefundResponse200DataItem]

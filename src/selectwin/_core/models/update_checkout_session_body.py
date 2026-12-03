@@ -5,6 +5,7 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
+from attrs import field as _attrs_field
 
 from ..models.update_checkout_session_body_ambient import (
     UpdateCheckoutSessionBodyAmbient,
@@ -56,32 +57,42 @@ T = TypeVar("T", bound="UpdateCheckoutSessionBody")
 class UpdateCheckoutSessionBody:
     """
     Attributes:
-        items (list[UpdateCheckoutSessionBodyItemsItem] | Unset):
-        line_items (list[UpdateCheckoutSessionBodyLineItemsItem] | Unset):
-        expires_at (datetime.datetime | Unset):
-        customer (UpdateCheckoutSessionBodyCustomer | Unset):
-        address (UpdateCheckoutSessionBodyAddress | Unset):
-        client (UpdateCheckoutSessionBodyClient | Unset):
-        cookies (UpdateCheckoutSessionBodyCookies | Unset):
-        coupons (list[str | UpdateCheckoutSessionBodyCouponsItemType1] | Unset):
-        payment_methods (list[str | UpdateCheckoutSessionBodyPaymentMethodsItemType1] | Unset):
-        redirect_urls (UpdateCheckoutSessionBodyRedirectUrls | Unset):
-        shipping_delivery (UpdateCheckoutSessionBodyShippingDelivery | Unset):
-        source (str | Unset):
-        language (str | Unset):
-        timezone (str | Unset):
-        total_amount (int | Unset):
-        total_discount (int | Unset):
-        total_shipping (int | Unset):
-        total_tax (int | Unset):
-        utm (UpdateCheckoutSessionBodyUtm | Unset):
-        metadata (UpdateCheckoutSessionBodyMetadata | Unset):
-        integration_type (str | Unset):
-        integration_id (str | Unset):
-        external_transaction_id (str | Unset):
-        on_behalf_of (str | Unset): Public identifier (prefix_value)
-        ambient (UpdateCheckoutSessionBodyAmbient | Unset):
-        status (UpdateCheckoutSessionBodyStatus | Unset):
+        items (list[UpdateCheckoutSessionBodyItemsItem] | Unset): The cart: one object per line (`id` of the variant,
+            `quantity`…). Validated against your catalog when the session is submitted for payment.
+        line_items (list[UpdateCheckoutSessionBodyLineItemsItem] | Unset): Alias of `items`.
+        expires_at (datetime.datetime | Unset): When the session expires; derived from your settings when omitted.
+        customer (UpdateCheckoutSessionBodyCustomer | Unset): The buyer, as filled in so far (free JSON).
+        address (UpdateCheckoutSessionBodyAddress | Unset): The address, as filled in so far (free JSON).
+        client (UpdateCheckoutSessionBodyClient | Unset): Client data, including the UTM of the first visit (free JSON;
+            immutable after the first initialization).
+        cookies (UpdateCheckoutSessionBodyCookies | Unset): Tracking cookies of the buyer, keyed by cookie name (`_fbp`,
+            `_fbc`, `_ga`, `gclid`…), for pixel attribution.
+        coupons (list[str | UpdateCheckoutSessionBodyCouponsItemType1] | Unset): Coupons applied: codes, or objects with
+            `code`.
+        payment_methods (list[str | UpdateCheckoutSessionBodyPaymentMethodsItemType1] | Unset): Payment methods offered
+            in this session.
+        redirect_urls (UpdateCheckoutSessionBodyRedirectUrls | Unset): Where the buyer is sent after the payment, by
+            outcome (`paid`, `refused`, `pending`): `https://` URLs; empty or `null` = not set.
+        shipping_delivery (UpdateCheckoutSessionBodyShippingDelivery | Unset): The shipping option chosen (free JSON).
+        source (str | Unset): Where the session came from (free text, up to 20 characters). `platform-billing`,
+            `subscription` and `upsell` are reserved.
+        language (str | Unset): Language of the buyer (e.g. `pt-BR`).
+        timezone (str | Unset): Time zone of the buyer (e.g. `America/Sao_Paulo`).
+        total_amount (int | Unset): Cart total, in cents.
+        total_discount (int | Unset): Total discount, in cents.
+        total_shipping (int | Unset): Shipping total, in cents.
+        total_tax (int | Unset): Tax total, in cents.
+        utm (UpdateCheckoutSessionBodyUtm | Unset): Marketing attribution (`source`, `medium`, `campaign`, `content`,
+            `term`). Captured once; immutable on update.
+        metadata (UpdateCheckoutSessionBodyMetadata | Unset): Your key-value metadata.
+        integration_type (str | Unset): Type of the integration the session belongs to (e.g. `woocommerce`).
+        integration_id (str | Unset): Public id of that integration.
+        external_transaction_id (str | Unset): Your own order id for this session.
+        on_behalf_of (str | Unset): Marketplace: the charge this session settles is made ON this sub-account of yours
+            (it becomes the merchant of record); your platform fee is collected as a split.
+        ambient (UpdateCheckoutSessionBodyAmbient | Unset): Accepted for compatibility; the environment always comes
+            from your credential.
+        status (UpdateCheckoutSessionBodyStatus | Unset): Mark the session `abandoned`, or back to `active`.
     """
 
     items: list[UpdateCheckoutSessionBodyItemsItem] | Unset = UNSET
@@ -112,6 +123,7 @@ class UpdateCheckoutSessionBody:
     on_behalf_of: str | Unset = UNSET
     ambient: UpdateCheckoutSessionBodyAmbient | Unset = UNSET
     status: UpdateCheckoutSessionBodyStatus | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.update_checkout_session_body_coupons_item_type_1 import (
@@ -229,7 +241,7 @@ class UpdateCheckoutSessionBody:
             status = self.status.value
 
         field_dict: dict[str, Any] = {}
-
+        field_dict.update(self.additional_properties)
         field_dict.update({})
         if items is not UNSET:
             field_dict["items"] = items
@@ -538,4 +550,21 @@ class UpdateCheckoutSessionBody:
             status=status,
         )
 
+        update_checkout_session_body.additional_properties = d
         return update_checkout_session_body
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

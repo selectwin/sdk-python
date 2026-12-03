@@ -33,22 +33,24 @@ class UpdateCustomerResponse200:
     """
     Attributes:
         id (str): Public identifier (cus_…)
-        first_name (str):
-        last_name (str):
-        email (None | str):
-        document (None | UpdateCustomerResponse200DocumentType0):
-        telephone (None | UpdateCustomerResponse200TelephoneType0):
-        birthdate (None | str):
-        gender (None | str):
-        available (bool):
-        delinquent (bool):
-        external_reference (None | str):
-        additional_emails (list[str] | None):
-        metadata (None | UpdateCustomerResponse200MetadataType0):
-        created_at (str):
-        updated_at (str):
-        merchant (UpdateCustomerResponse200Merchant | Unset):
-        field_links (UpdateCustomerResponse200Links | Unset):
+        first_name (str): First name.
+        last_name (str): Last name.
+        email (None | str): E-mail address; `null` when none.
+        document (None | UpdateCustomerResponse200DocumentType0): Buyer document; `null` when none.
+        telephone (None | UpdateCustomerResponse200TelephoneType0): Buyer phone, in parts; `null` when none.
+        birthdate (None | str): Birth date (`YYYY-MM-DD`); `null` when unknown.
+        gender (None | str): Gender (`male`, `female`, `other`); `null` when unknown.
+        available (bool): Whether the customer is active and can be charged.
+        delinquent (bool): Whether the customer has overdue payments.
+        external_reference (None | str): Your own identifier for this customer; `null` when none.
+        additional_emails (list[str] | None): Other e-mail addresses of the buyer; `null` when none.
+        metadata (None | UpdateCustomerResponse200MetadataType0): Your key-value metadata; `null` when none.
+        created_at (str): When the resource was created (ISO 8601, UTC).
+        updated_at (str): When the resource was last updated (ISO 8601, UTC).
+        merchant (UpdateCustomerResponse200Merchant | Unset): The account that owns the resource (the merchant of
+            record).
+        field_links (UpdateCustomerResponse200Links | Unset): Links to related operations, keyed by action (`self`,
+            `create`, `update`, `delete`, `list`…).
     """
 
     id: str

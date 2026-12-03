@@ -11,7 +11,7 @@ T = TypeVar("T", bound="CreateSubscriptionBodyGeolocation")
 
 @_attrs_define
 class CreateSubscriptionBodyGeolocation:
-    """ """
+    """Device and location signals of the buyer (free JSON), for the fraud analysis."""
 
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

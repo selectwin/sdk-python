@@ -10,16 +10,17 @@ T = TypeVar("T", bound="UtilsCorporateDocumentCheckResponse200AddressType0")
 
 @_attrs_define
 class UtilsCorporateDocumentCheckResponse200AddressType0:
-    """
+    """The registered address of the company.
+
     Attributes:
-        postcode (None | str):
-        street (None | str):
-        number (None | str):
-        complement (None | str):
-        district (None | str):
-        city (None | str):
-        state (None | str):
-        country (str):
+        postcode (None | str): Postal code.
+        street (None | str): Street name.
+        number (None | str): Street number.
+        complement (None | str): Address line 2.
+        district (None | str): District / neighbourhood.
+        city (None | str): City.
+        state (None | str): State (two-letter code).
+        country (str): Country code.
     """
 
     postcode: None | str

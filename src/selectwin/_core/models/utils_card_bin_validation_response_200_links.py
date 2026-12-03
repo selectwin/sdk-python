@@ -17,7 +17,7 @@ T = TypeVar("T", bound="UtilsCardBinValidationResponse200Links")
 
 @_attrs_define
 class UtilsCardBinValidationResponse200Links:
-    """ """
+    """Links to related operations, keyed by action (`self`, `create`, `update`, `delete`, `list`…)."""
 
     additional_properties: dict[
         str, UtilsCardBinValidationResponse200LinksAdditionalProperty

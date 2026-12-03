@@ -27,20 +27,26 @@ class ListWithdrawalsResponse200DataItem:
     """
     Attributes:
         id (str): Public identifier (cash_…)
-        wallet_id (None | str): Public identifier (wall_…)
-        amount (int):
-        fee (int):
-        status (str):
-        method (None | str):
-        currency (str):
-        transfer_code (None | str):
-        paid_at (None | str):
-        approved_at (None | str):
-        created_at (str):
-        updated_at (str):
-        receiving_bank_account (ListWithdrawalsResponse200DataItemReceivingBankAccountType0 | None | Unset):
-        merchant (ListWithdrawalsResponse200DataItemMerchant | Unset):
-        field_links (ListWithdrawalsResponse200DataItemLinks | Unset):
+        wallet_id (None | str): The bank account it is paid to.
+        amount (int): Amount withdrawn, in cents.
+        fee (int): Withdrawal fee, in cents.
+        status (str): Status: `pending`, `processing`, `paid`, `canceled`, `failed`…
+        method (None | str): How it is paid out (e.g. `pix`, `ted`).
+        currency (str): Currency (ISO 4217).
+        transfer_code (None | str): Transfer identifier at the bank; `null` until paid.
+        paid_at (None | str): When it was paid; `null` until then.
+        approved_at (None | str): When it was approved for payment; `null` until then.
+        created_at (str): When the resource was created (ISO 8601, UTC).
+        updated_at (str): When the resource was last updated (ISO 8601, UTC).
+        receiving_bank_account (ListWithdrawalsResponse200DataItemReceivingBankAccountType0 | None | Unset): Snapshot of
+            the destination bank account, taken when the withdrawal was requested.
+        scheduled_for (None | str | Unset): When the payout is scheduled to go out, for a TED requested outside the
+            banking window (weekend, bank holiday, or after the daily cutoff) — TED runs on bank clearing, which does not.
+            `null` when it is not waiting for the window.
+        merchant (ListWithdrawalsResponse200DataItemMerchant | Unset): The account that owns the resource (the merchant
+            of record).
+        field_links (ListWithdrawalsResponse200DataItemLinks | Unset): Links to related operations, keyed by action
+            (`self`, `create`, `update`, `delete`, `list`…).
     """
 
     id: str
@@ -58,6 +64,7 @@ class ListWithdrawalsResponse200DataItem:
     receiving_bank_account: (
         ListWithdrawalsResponse200DataItemReceivingBankAccountType0 | None | Unset
     ) = UNSET
+    scheduled_for: None | str | Unset = UNSET
     merchant: ListWithdrawalsResponse200DataItemMerchant | Unset = UNSET
     field_links: ListWithdrawalsResponse200DataItemLinks | Unset = UNSET
 
@@ -106,6 +113,12 @@ class ListWithdrawalsResponse200DataItem:
         else:
             receiving_bank_account = self.receiving_bank_account
 
+        scheduled_for: None | str | Unset
+        if isinstance(self.scheduled_for, Unset):
+            scheduled_for = UNSET
+        else:
+            scheduled_for = self.scheduled_for
+
         merchant: dict[str, Any] | Unset = UNSET
         if not isinstance(self.merchant, Unset):
             merchant = self.merchant.to_dict()
@@ -134,6 +147,8 @@ class ListWithdrawalsResponse200DataItem:
         )
         if receiving_bank_account is not UNSET:
             field_dict["receivingBankAccount"] = receiving_bank_account
+        if scheduled_for is not UNSET:
+            field_dict["scheduledFor"] = scheduled_for
         if merchant is not UNSET:
             field_dict["merchant"] = merchant
         if field_links is not UNSET:
@@ -231,6 +246,15 @@ class ListWithdrawalsResponse200DataItem:
             d.pop("receivingBankAccount", UNSET)
         )
 
+        def _parse_scheduled_for(data: object) -> None | str | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(None | str | Unset, data)
+
+        scheduled_for = _parse_scheduled_for(d.pop("scheduledFor", UNSET))
+
         _merchant = d.pop("merchant", UNSET)
         merchant: ListWithdrawalsResponse200DataItemMerchant | Unset
         if isinstance(_merchant, Unset):
@@ -261,6 +285,7 @@ class ListWithdrawalsResponse200DataItem:
             created_at=created_at,
             updated_at=updated_at,
             receiving_bank_account=receiving_bank_account,
+            scheduled_for=scheduled_for,
             merchant=merchant,
             field_links=field_links,
         )

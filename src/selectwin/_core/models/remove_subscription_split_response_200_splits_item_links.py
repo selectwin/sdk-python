@@ -17,7 +17,7 @@ T = TypeVar("T", bound="RemoveSubscriptionSplitResponse200SplitsItemLinks")
 
 @_attrs_define
 class RemoveSubscriptionSplitResponse200SplitsItemLinks:
-    """ """
+    """Links to related operations, keyed by action (`self`, `create`, `update`, `delete`, `list`…)."""
 
     additional_properties: dict[
         str, RemoveSubscriptionSplitResponse200SplitsItemLinksAdditionalProperty

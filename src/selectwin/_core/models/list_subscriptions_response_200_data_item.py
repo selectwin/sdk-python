@@ -17,6 +17,9 @@ if TYPE_CHECKING:
     from ..models.list_subscriptions_response_200_data_item_callback_type_0 import (
         ListSubscriptionsResponse200DataItemCallbackType0,
     )
+    from ..models.list_subscriptions_response_200_data_item_cancellation_type_0 import (
+        ListSubscriptionsResponse200DataItemCancellationType0,
+    )
     from ..models.list_subscriptions_response_200_data_item_current_cycle_type_0 import (
         ListSubscriptionsResponse200DataItemCurrentCycleType0,
     )
@@ -41,6 +44,9 @@ if TYPE_CHECKING:
     from ..models.list_subscriptions_response_200_data_item_metadata_type_0 import (
         ListSubscriptionsResponse200DataItemMetadataType0,
     )
+    from ..models.list_subscriptions_response_200_data_item_renewal_terms_type_0 import (
+        ListSubscriptionsResponse200DataItemRenewalTermsType0,
+    )
     from ..models.list_subscriptions_response_200_data_item_shipping_type_0 import (
         ListSubscriptionsResponse200DataItemShippingType0,
     )
@@ -57,28 +63,42 @@ class ListSubscriptionsResponse200DataItem:
     """
     Attributes:
         id (str): Public identifier (subs_/sub_…)
-        status (ListSubscriptionsResponse200DataItemStatus):
-        currency (None | str):
-        method (None | str):
-        type_ (None | str):
-        current_cycle (ListSubscriptionsResponse200DataItemCurrentCycleType0 | None):
-        customer (ListSubscriptionsResponse200DataItemCustomer):
-        billing (ListSubscriptionsResponse200DataItemBilling):
-        discount (ListSubscriptionsResponse200DataItemDiscountType0 | None):
-        discounts (list[Any] | None):
-        shippable (bool):
-        shipping (ListSubscriptionsResponse200DataItemShippingType0 | None):
-        spplited (bool):
-        splits (list[ListSubscriptionsResponse200DataItemSplitsType0Item] | None):
-        items (list[ListSubscriptionsResponse200DataItemItemsItem]):
-        callback (ListSubscriptionsResponse200DataItemCallbackType0 | None):
-        geolocation (ListSubscriptionsResponse200DataItemGeolocationType0 | None):
-        external_reference (None | str):
-        metadata (ListSubscriptionsResponse200DataItemMetadataType0 | None):
-        updated_at (str):
-        created_at (str):
-        merchant (ListSubscriptionsResponse200DataItemMerchant | Unset):
-        field_links (ListSubscriptionsResponse200DataItemLinks | Unset):
+        status (ListSubscriptionsResponse200DataItemStatus): Status: `active`, `trialing`, `pending`, `paused`,
+            `pastdue`, `unpaid` or `canceled`.
+        currency (None | str): Currency (ISO 4217).
+        method (None | str): How the cycles are charged: `credit`, `pix` or `billet`.
+        type_ (None | str): Subscription type: `prepaid` (each period is charged at its start) or `postpaid` (each
+            period is charged at its end); old subscriptions may show `exactday`.
+        current_cycle (ListSubscriptionsResponse200DataItemCurrentCycleType0 | None): The current billing cycle; `null`
+            when there is none.
+        customer (ListSubscriptionsResponse200DataItemCustomer): The buyer.
+        billing (ListSubscriptionsResponse200DataItemBilling): Billing schedule and payer address.
+        canceled_at (None | str): When the subscription was terminated; `null` while it is alive.
+        cancellation (ListSubscriptionsResponse200DataItemCancellationType0 | None): Why it was canceled; `null` while
+            nobody asked to cancel it.
+        discount (ListSubscriptionsResponse200DataItemDiscountType0 | None): Discount applied; `null` when none.
+        discounts (list[Any] | None): The coupons applied; `null` when none.
+        renewal_terms (ListSubscriptionsResponse200DataItemRenewalTermsType0 | None): What each renewal charges besides
+            the items, frozen at creation; `null` = nothing frozen (renewals charge items minus coupons).
+        shippable (bool): Whether the subscription has physical items to ship.
+        shipping (ListSubscriptionsResponse200DataItemShippingType0 | None): Shipping snapshot, as sent; `null` when
+            none.
+        spplited (bool): Whether the cycle charges are split with other accounts (see `splits`). The name keeps its
+            historical spelling.
+        splits (list[ListSubscriptionsResponse200DataItemSplitsType0Item] | None): Revenue shares of every cycle charge;
+            `null` when none.
+        items (list[ListSubscriptionsResponse200DataItemItemsItem]): The line items.
+        callback (ListSubscriptionsResponse200DataItemCallbackType0 | None): Webhook override; `null` when none.
+        geolocation (ListSubscriptionsResponse200DataItemGeolocationType0 | None): Device and location signals of the
+            buyer, as sent; `null` when none.
+        external_reference (None | str): Your own identifier for the subscription; `null` when none.
+        metadata (ListSubscriptionsResponse200DataItemMetadataType0 | None): Your key-value metadata; `null` when none.
+        updated_at (str): When the resource was last updated (ISO 8601, UTC).
+        created_at (str): When the resource was created (ISO 8601, UTC).
+        merchant (ListSubscriptionsResponse200DataItemMerchant | Unset): The account that owns the resource (the
+            merchant of record).
+        field_links (ListSubscriptionsResponse200DataItemLinks | Unset): Links to related operations, keyed by action
+            (`self`, `create`, `update`, `delete`, `list`…).
     """
 
     id: str
@@ -89,8 +109,11 @@ class ListSubscriptionsResponse200DataItem:
     current_cycle: ListSubscriptionsResponse200DataItemCurrentCycleType0 | None
     customer: ListSubscriptionsResponse200DataItemCustomer
     billing: ListSubscriptionsResponse200DataItemBilling
+    canceled_at: None | str
+    cancellation: ListSubscriptionsResponse200DataItemCancellationType0 | None
     discount: ListSubscriptionsResponse200DataItemDiscountType0 | None
     discounts: list[Any] | None
+    renewal_terms: ListSubscriptionsResponse200DataItemRenewalTermsType0 | None
     shippable: bool
     shipping: ListSubscriptionsResponse200DataItemShippingType0 | None
     spplited: bool
@@ -109,6 +132,9 @@ class ListSubscriptionsResponse200DataItem:
         from ..models.list_subscriptions_response_200_data_item_callback_type_0 import (
             ListSubscriptionsResponse200DataItemCallbackType0,
         )
+        from ..models.list_subscriptions_response_200_data_item_cancellation_type_0 import (
+            ListSubscriptionsResponse200DataItemCancellationType0,
+        )
         from ..models.list_subscriptions_response_200_data_item_current_cycle_type_0 import (
             ListSubscriptionsResponse200DataItemCurrentCycleType0,
         )
@@ -120,6 +146,9 @@ class ListSubscriptionsResponse200DataItem:
         )
         from ..models.list_subscriptions_response_200_data_item_metadata_type_0 import (
             ListSubscriptionsResponse200DataItemMetadataType0,
+        )
+        from ..models.list_subscriptions_response_200_data_item_renewal_terms_type_0 import (
+            ListSubscriptionsResponse200DataItemRenewalTermsType0,
         )
         from ..models.list_subscriptions_response_200_data_item_shipping_type_0 import (
             ListSubscriptionsResponse200DataItemShippingType0,
@@ -150,6 +179,17 @@ class ListSubscriptionsResponse200DataItem:
 
         billing = self.billing.to_dict()
 
+        canceled_at: None | str
+        canceled_at = self.canceled_at
+
+        cancellation: dict[str, Any] | None
+        if isinstance(
+            self.cancellation, ListSubscriptionsResponse200DataItemCancellationType0
+        ):
+            cancellation = self.cancellation.to_dict()
+        else:
+            cancellation = self.cancellation
+
         discount: dict[str, Any] | None
         if isinstance(self.discount, ListSubscriptionsResponse200DataItemDiscountType0):
             discount = self.discount.to_dict()
@@ -162,6 +202,14 @@ class ListSubscriptionsResponse200DataItem:
 
         else:
             discounts = self.discounts
+
+        renewal_terms: dict[str, Any] | None
+        if isinstance(
+            self.renewal_terms, ListSubscriptionsResponse200DataItemRenewalTermsType0
+        ):
+            renewal_terms = self.renewal_terms.to_dict()
+        else:
+            renewal_terms = self.renewal_terms
 
         shippable = self.shippable
 
@@ -235,8 +283,11 @@ class ListSubscriptionsResponse200DataItem:
                 "currentCycle": current_cycle,
                 "customer": customer,
                 "billing": billing,
+                "canceledAt": canceled_at,
+                "cancellation": cancellation,
                 "discount": discount,
                 "discounts": discounts,
+                "renewalTerms": renewal_terms,
                 "shippable": shippable,
                 "shipping": shipping,
                 "spplited": spplited,
@@ -265,6 +316,9 @@ class ListSubscriptionsResponse200DataItem:
         from ..models.list_subscriptions_response_200_data_item_callback_type_0 import (
             ListSubscriptionsResponse200DataItemCallbackType0,
         )
+        from ..models.list_subscriptions_response_200_data_item_cancellation_type_0 import (
+            ListSubscriptionsResponse200DataItemCancellationType0,
+        )
         from ..models.list_subscriptions_response_200_data_item_current_cycle_type_0 import (
             ListSubscriptionsResponse200DataItemCurrentCycleType0,
         )
@@ -288,6 +342,9 @@ class ListSubscriptionsResponse200DataItem:
         )
         from ..models.list_subscriptions_response_200_data_item_metadata_type_0 import (
             ListSubscriptionsResponse200DataItemMetadataType0,
+        )
+        from ..models.list_subscriptions_response_200_data_item_renewal_terms_type_0 import (
+            ListSubscriptionsResponse200DataItemRenewalTermsType0,
         )
         from ..models.list_subscriptions_response_200_data_item_shipping_type_0 import (
             ListSubscriptionsResponse200DataItemShippingType0,
@@ -353,6 +410,36 @@ class ListSubscriptionsResponse200DataItem:
             d.pop("billing")
         )
 
+        def _parse_canceled_at(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        canceled_at = _parse_canceled_at(d.pop("canceledAt"))
+
+        def _parse_cancellation(
+            data: object,
+        ) -> ListSubscriptionsResponse200DataItemCancellationType0 | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                cancellation_type_0 = (
+                    ListSubscriptionsResponse200DataItemCancellationType0.from_dict(
+                        data
+                    )
+                )
+
+                return cancellation_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                ListSubscriptionsResponse200DataItemCancellationType0 | None, data
+            )
+
+        cancellation = _parse_cancellation(d.pop("cancellation"))
+
         def _parse_discount(
             data: object,
         ) -> ListSubscriptionsResponse200DataItemDiscountType0 | None:
@@ -386,6 +473,29 @@ class ListSubscriptionsResponse200DataItem:
             return cast(list[Any] | None, data)
 
         discounts = _parse_discounts(d.pop("discounts"))
+
+        def _parse_renewal_terms(
+            data: object,
+        ) -> ListSubscriptionsResponse200DataItemRenewalTermsType0 | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                renewal_terms_type_0 = (
+                    ListSubscriptionsResponse200DataItemRenewalTermsType0.from_dict(
+                        data
+                    )
+                )
+
+                return renewal_terms_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                ListSubscriptionsResponse200DataItemRenewalTermsType0 | None, data
+            )
+
+        renewal_terms = _parse_renewal_terms(d.pop("renewalTerms"))
 
         shippable = d.pop("shippable")
 
@@ -542,8 +652,11 @@ class ListSubscriptionsResponse200DataItem:
             current_cycle=current_cycle,
             customer=customer,
             billing=billing,
+            canceled_at=canceled_at,
+            cancellation=cancellation,
             discount=discount,
             discounts=discounts,
+            renewal_terms=renewal_terms,
             shippable=shippable,
             shipping=shipping,
             spplited=spplited,

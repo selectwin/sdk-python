@@ -18,7 +18,7 @@ T = TypeVar("T", bound="UtilsTypesOfBankAccountsResponse200")
 class UtilsTypesOfBankAccountsResponse200:
     """
     Attributes:
-        data (list[UtilsTypesOfBankAccountsResponse200DataItem]):
+        data (list[UtilsTypesOfBankAccountsResponse200DataItem]): The banks a payout account can be registered at.
     """
 
     data: list[UtilsTypesOfBankAccountsResponse200DataItem]

@@ -1,9 +1,10 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar, cast
+from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
+from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
@@ -12,29 +13,28 @@ T = TypeVar("T", bound="CreateTransactionBodyGeolocation")
 
 @_attrs_define
 class CreateTransactionBodyGeolocation:
-    """
-    Attributes:
-        ip_address (Any | Unset):
-        latitude (float | Unset):
-        longitude (float | Unset):
-        device_fingerprint (str | Unset):
-        user_agent (str | Unset):
-        accept_language (str | Unset):
+    """Device and location signals of the buyer, for the fraud analysis. All optional: the request headers are used when
+    omitted.
+
+        Attributes:
+            ip_address (str | Unset): IP address of the buyer.
+            latitude (float | Unset): Latitude of the buyer.
+            longitude (float | Unset): Longitude of the buyer.
+            device_fingerprint (str | Unset): Device fingerprint collected by your front end.
+            user_agent (str | Unset): `User-Agent` of the buyer browser.
+            accept_language (str | Unset): `Accept-Language` of the buyer browser.
     """
 
-    ip_address: Any | Unset = UNSET
+    ip_address: str | Unset = UNSET
     latitude: float | Unset = UNSET
     longitude: float | Unset = UNSET
     device_fingerprint: str | Unset = UNSET
     user_agent: str | Unset = UNSET
     accept_language: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        ip_address: Any | Unset
-        if isinstance(self.ip_address, Unset):
-            ip_address = UNSET
-        else:
-            ip_address = self.ip_address
+        ip_address = self.ip_address
 
         latitude = self.latitude
 
@@ -47,7 +47,7 @@ class CreateTransactionBodyGeolocation:
         accept_language = self.accept_language
 
         field_dict: dict[str, Any] = {}
-
+        field_dict.update(self.additional_properties)
         field_dict.update({})
         if ip_address is not UNSET:
             field_dict["ipAddress"] = ip_address
@@ -67,13 +67,7 @@ class CreateTransactionBodyGeolocation:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-
-        def _parse_ip_address(data: object) -> Any | Unset:
-            if isinstance(data, Unset):
-                return data
-            return cast(Any | Unset, data)
-
-        ip_address = _parse_ip_address(d.pop("ipAddress", UNSET))
+        ip_address = d.pop("ipAddress", UNSET)
 
         latitude = d.pop("latitude", UNSET)
 
@@ -94,4 +88,21 @@ class CreateTransactionBodyGeolocation:
             accept_language=accept_language,
         )
 
+        create_transaction_body_geolocation.additional_properties = d
         return create_transaction_body_geolocation
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

@@ -16,17 +16,19 @@ T = TypeVar("T", bound="UpdateCheckoutSessionResponse200LineItemsItem")
 
 @_attrs_define
 class UpdateCheckoutSessionResponse200LineItemsItem:
-    """
+    """A cart line.
+
     Attributes:
-        id (None | str):
-        name (None | str):
-        quantity (int):
-        unit_price (float | None):
-        currency (str):
-        is_orderbump (bool):
-        is_upsell (bool):
-        metadata (None | UpdateCheckoutSessionResponse200LineItemsItemMetadataType0):
-        external_reference (None | str):
+        id (None | str): The catalog variant; `null` for an ad hoc item.
+        name (None | str): Item name.
+        quantity (int): Quantity.
+        unit_price (float | None): Unit price, in cents; `null` when not priced yet.
+        currency (str): Currency (ISO 4217).
+        is_orderbump (bool): Whether the item was added by an order bump.
+        is_upsell (bool): Whether the item was added by an upsell offer.
+        metadata (None | UpdateCheckoutSessionResponse200LineItemsItemMetadataType0): Your key-value metadata of the
+            item; `null` when none.
+        external_reference (None | str): Your own identifier for the item; `null` when none.
     """
 
     id: None | str

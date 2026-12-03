@@ -4,6 +4,7 @@ from collections.abc import Mapping
 from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
+from attrs import field as _attrs_field
 
 T = TypeVar("T", bound="CreateWithdrawalBody")
 
@@ -12,12 +13,13 @@ T = TypeVar("T", bound="CreateWithdrawalBody")
 class CreateWithdrawalBody:
     """
     Attributes:
-        amount (int):
-        wallet_id (str): Public identifier (wall_…)
+        amount (int): Amount to withdraw, in cents (debited from the available balance when requested).
+        wallet_id (str): The bank account that receives it.
     """
 
     amount: int
     wallet_id: str
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         amount = self.amount
@@ -25,7 +27,7 @@ class CreateWithdrawalBody:
         wallet_id = self.wallet_id
 
         field_dict: dict[str, Any] = {}
-
+        field_dict.update(self.additional_properties)
         field_dict.update(
             {
                 "amount": amount,
@@ -47,4 +49,21 @@ class CreateWithdrawalBody:
             wallet_id=wallet_id,
         )
 
+        create_withdrawal_body.additional_properties = d
         return create_withdrawal_body
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

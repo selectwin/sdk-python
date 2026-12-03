@@ -11,7 +11,7 @@ T = TypeVar("T", bound="CreateProductVariantBodyAttributes")
 
 @_attrs_define
 class CreateProductVariantBodyAttributes:
-    """ """
+    """Free attributes of the variant (size, colour…)."""
 
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

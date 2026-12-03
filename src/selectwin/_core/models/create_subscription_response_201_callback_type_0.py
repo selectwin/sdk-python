@@ -12,8 +12,8 @@ T = TypeVar("T", bound="CreateSubscriptionResponse201CallbackType0")
 class CreateSubscriptionResponse201CallbackType0:
     """
     Attributes:
-        webhook_url (str):
-        active (bool):
+        webhook_url (str): URL that receives the webhooks of this subscription.
+        active (bool): Whether the override is active.
     """
 
     webhook_url: str

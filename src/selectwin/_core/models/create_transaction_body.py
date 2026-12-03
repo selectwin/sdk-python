@@ -4,6 +4,7 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
+from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
@@ -26,6 +27,7 @@ if TYPE_CHECKING:
     from ..models.create_transaction_body_splits_item import (
         CreateTransactionBodySplitsItem,
     )
+    from ..models.create_transaction_body_utm import CreateTransactionBodyUtm
 
 
 T = TypeVar("T", bound="CreateTransactionBody")
@@ -35,25 +37,42 @@ T = TypeVar("T", bound="CreateTransactionBody")
 class CreateTransactionBody:
     """
     Attributes:
-        amount (int):
-        payment (CreateTransactionBodyPayment): **Regra:** Com `method=credit`, `card` é **obrigatório** (`card.id` de
-            um cartão salvo, ou cartão completo inline: holderName, expirationMonth, expirationYear, numbering,
-            securityCode).
-        customer (CreateTransactionBodyCustomer): **Regra:** Obrigatório informar `id` (cliente salvo) **OU** os dados
-            inline `firstName` + `lastName` + `email` (a API faz find-or-create). Enviar `customer: {}` é rejeitado.
-        billing (CreateTransactionBodyBilling | Unset): **Regra:** Obrigatório quando `payment.method=billet` (endereço
-            do pagador): `billing.address.id` (salvo) ou endereço inline com postcode + street + number.
-        items (list[CreateTransactionBodyItemsItem] | Unset):
-        discounts (list[CreateTransactionBodyDiscountsItem] | Unset):
-        splits (list[CreateTransactionBodySplitsItem] | Unset):
-        on_behalf_of (str | Unset): Public identifier (prefix_value)
-        geolocation (CreateTransactionBodyGeolocation | Unset):
-        shipping (CreateTransactionBodyShipping | Unset):
-        callback (CreateTransactionBodyCallback | Unset):
-        description (str | Unset):
-        external_reference (str | Unset):
-        metadata (CreateTransactionBodyMetadata | Unset):
-        source (str | Unset):
+        amount (int): Amount in cents, before discounts (minimum 500 = R$ 5,00). With `items[]`, it must equal the sum
+            of `unitPrice × quantity`.
+        payment (CreateTransactionBodyPayment): How to charge.
+
+            **Rule:** With `method=credit`, `card` is **required** (`card.id` of a saved card, or the full inline card:
+            holderName, expirationMonth, expirationYear, numbering, securityCode).
+        customer (CreateTransactionBodyCustomer): The buyer: a saved customer (`id`), or inline data (`firstName`,
+            `lastName` and `email`) that is found or created.
+
+            **Rule:** Provide either `id` (a saved customer) **OR** the inline data `firstName` + `lastName` + `email` (the
+            API does find-or-create). Sending `customer: {}` is rejected.
+        billing (CreateTransactionBodyBilling | Unset): Billing block: the payer address.
+
+            **Rule:** Required when `payment.method=billet` (payer address): `billing.address.id` (saved) or an inline
+            address with postcode + street + number.
+        items (list[CreateTransactionBodyItemsItem] | Unset): Cart items (up to 100).
+        discounts (list[CreateTransactionBodyDiscountsItem] | Unset): Coupon codes from your catalog (up to 20), applied
+            in order.
+        splits (list[CreateTransactionBodySplitsItem] | Unset): Shares of this charge routed to other accounts (up to
+            10).
+        on_behalf_of (str | Unset): Marketplace: charge ON this sub-account of yours — it becomes the merchant of record
+            and your platform fee is collected as a split. Absent = you are the merchant.
+        geolocation (CreateTransactionBodyGeolocation | Unset): Device and location signals of the buyer, for the fraud
+            analysis. All optional: the request headers are used when omitted.
+        shipping (CreateTransactionBodyShipping | Unset): Shipping snapshot (free JSON): stored as sent and echoed back
+            on read.
+        callback (CreateTransactionBodyCallback | Unset): Webhook override for THIS charge: its events go to this URL
+            instead of the endpoints configured on the account.
+        description (str | Unset): Free-text note, stored in `metadata.description`.
+        external_reference (str | Unset): Your own identifier for the charge (e.g. your order number), echoed back.
+        metadata (CreateTransactionBodyMetadata | Unset): Free JSON object — at most 50 keys, keys up to 40 characters,
+            each value up to 500 characters (its JSON, when not a string), the whole object up to 8192 bytes as JSON.
+        utm (CreateTransactionBodyUtm | Unset): Marketing attribution of the sale: `utm_source`, `utm_medium`,
+            `utm_campaign`, `utm_content`, `utm_term` (or `source`, `medium`…).
+        source (str | Unset): Where the sale came from (free text, up to 20 characters). `platform-billing`,
+            `subscription` and `upsell` are reserved.
     """
 
     amount: int
@@ -70,7 +89,9 @@ class CreateTransactionBody:
     description: str | Unset = UNSET
     external_reference: str | Unset = UNSET
     metadata: CreateTransactionBodyMetadata | Unset = UNSET
+    utm: CreateTransactionBodyUtm | Unset = UNSET
     source: str | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         amount = self.amount
@@ -126,10 +147,14 @@ class CreateTransactionBody:
         if not isinstance(self.metadata, Unset):
             metadata = self.metadata.to_dict()
 
+        utm: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.utm, Unset):
+            utm = self.utm.to_dict()
+
         source = self.source
 
         field_dict: dict[str, Any] = {}
-
+        field_dict.update(self.additional_properties)
         field_dict.update(
             {
                 "amount": amount,
@@ -159,6 +184,8 @@ class CreateTransactionBody:
             field_dict["externalReference"] = external_reference
         if metadata is not UNSET:
             field_dict["metadata"] = metadata
+        if utm is not UNSET:
+            field_dict["utm"] = utm
         if source is not UNSET:
             field_dict["source"] = source
 
@@ -196,6 +223,7 @@ class CreateTransactionBody:
         from ..models.create_transaction_body_splits_item import (
             CreateTransactionBodySplitsItem,
         )
+        from ..models.create_transaction_body_utm import CreateTransactionBodyUtm
 
         d = dict(src_dict)
         amount = d.pop("amount")
@@ -276,6 +304,13 @@ class CreateTransactionBody:
         else:
             metadata = CreateTransactionBodyMetadata.from_dict(_metadata)
 
+        _utm = d.pop("utm", UNSET)
+        utm: CreateTransactionBodyUtm | Unset
+        if isinstance(_utm, Unset):
+            utm = UNSET
+        else:
+            utm = CreateTransactionBodyUtm.from_dict(_utm)
+
         source = d.pop("source", UNSET)
 
         create_transaction_body = cls(
@@ -293,7 +328,25 @@ class CreateTransactionBody:
             description=description,
             external_reference=external_reference,
             metadata=metadata,
+            utm=utm,
             source=source,
         )
 
+        create_transaction_body.additional_properties = d
         return create_transaction_body
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

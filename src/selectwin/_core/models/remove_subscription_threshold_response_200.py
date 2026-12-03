@@ -12,8 +12,8 @@ T = TypeVar("T", bound="RemoveSubscriptionThresholdResponse200")
 class RemoveSubscriptionThresholdResponse200:
     """
     Attributes:
-        id (str): Public identifier (sbt_…)
-        deleted (bool):
+        id (str): Public id of the deleted threshold.
+        deleted (bool): Always `true`: the deletion was done.
     """
 
     id: str

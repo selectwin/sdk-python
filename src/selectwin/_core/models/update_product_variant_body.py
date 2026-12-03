@@ -4,6 +4,7 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
+from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
@@ -11,8 +12,8 @@ if TYPE_CHECKING:
     from ..models.update_product_variant_body_attributes import (
         UpdateProductVariantBodyAttributes,
     )
-    from ..models.update_product_variant_body_images_item_type_1 import (
-        UpdateProductVariantBodyImagesItemType1,
+    from ..models.update_product_variant_body_fiscal_type_0 import (
+        UpdateProductVariantBodyFiscalType0,
     )
     from ..models.update_product_variant_body_metadata import (
         UpdateProductVariantBodyMetadata,
@@ -29,30 +30,38 @@ T = TypeVar("T", bound="UpdateProductVariantBody")
 class UpdateProductVariantBody:
     """
     Attributes:
-        name (str | Unset):
-        description (str | Unset):
-        sku (str | Unset):
-        pricing (UpdateProductVariantBodyPricing | Unset):
-        images (list[str | UpdateProductVariantBodyImagesItemType1] | Unset):
-        metadata (UpdateProductVariantBodyMetadata | Unset):
-        attributes (UpdateProductVariantBodyAttributes | Unset):
-        external_reference (str | Unset):
-        enabled (bool | Unset):  Default: True.
+        name (str | Unset): Variant name.
+        description (str | Unset): Description.
+        sku (str | Unset): Your SKU.
+        pricing (UpdateProductVariantBodyPricing | Unset): Price and billing model of the variant; only the fields sent
+            change.
+        images (list[str] | Unset): Image URLs. To attach a file, upload it first (`POST /v1/assets/uploads`, then
+            confirm) and send the asset URL.
+        metadata (UpdateProductVariantBodyMetadata | Unset): Free JSON object — at most 50 keys, keys up to 40
+            characters, each value up to 500 characters (its JSON, when not a string), the whole object up to 8192 bytes as
+            JSON.
+        attributes (UpdateProductVariantBodyAttributes | Unset): Free attributes of the variant (size, colour…).
+        external_reference (str | Unset): Your own identifier for the variant.
+        enabled (bool | Unset): Whether the variant is on sale.
+        fiscal (None | Unset | UpdateProductVariantBodyFiscalType0): What the variant changes in the fiscal profile of
+            the product; `null` clears it.
     """
 
     name: str | Unset = UNSET
     description: str | Unset = UNSET
     sku: str | Unset = UNSET
     pricing: UpdateProductVariantBodyPricing | Unset = UNSET
-    images: list[str | UpdateProductVariantBodyImagesItemType1] | Unset = UNSET
+    images: list[str] | Unset = UNSET
     metadata: UpdateProductVariantBodyMetadata | Unset = UNSET
     attributes: UpdateProductVariantBodyAttributes | Unset = UNSET
     external_reference: str | Unset = UNSET
-    enabled: bool | Unset = True
+    enabled: bool | Unset = UNSET
+    fiscal: None | Unset | UpdateProductVariantBodyFiscalType0 = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.update_product_variant_body_images_item_type_1 import (
-            UpdateProductVariantBodyImagesItemType1,
+        from ..models.update_product_variant_body_fiscal_type_0 import (
+            UpdateProductVariantBodyFiscalType0,
         )
 
         name = self.name
@@ -65,18 +74,9 @@ class UpdateProductVariantBody:
         if not isinstance(self.pricing, Unset):
             pricing = self.pricing.to_dict()
 
-        images: list[dict[str, Any] | str] | Unset = UNSET
+        images: list[str] | Unset = UNSET
         if not isinstance(self.images, Unset):
-            images = []
-            for images_item_data in self.images:
-                images_item: dict[str, Any] | str
-                if isinstance(
-                    images_item_data, UpdateProductVariantBodyImagesItemType1
-                ):
-                    images_item = images_item_data.to_dict()
-                else:
-                    images_item = images_item_data
-                images.append(images_item)
+            images = self.images
 
         metadata: dict[str, Any] | Unset = UNSET
         if not isinstance(self.metadata, Unset):
@@ -90,8 +90,16 @@ class UpdateProductVariantBody:
 
         enabled = self.enabled
 
-        field_dict: dict[str, Any] = {}
+        fiscal: dict[str, Any] | None | Unset
+        if isinstance(self.fiscal, Unset):
+            fiscal = UNSET
+        elif isinstance(self.fiscal, UpdateProductVariantBodyFiscalType0):
+            fiscal = self.fiscal.to_dict()
+        else:
+            fiscal = self.fiscal
 
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
         field_dict.update({})
         if name is not UNSET:
             field_dict["name"] = name
@@ -111,6 +119,8 @@ class UpdateProductVariantBody:
             field_dict["externalReference"] = external_reference
         if enabled is not UNSET:
             field_dict["enabled"] = enabled
+        if fiscal is not UNSET:
+            field_dict["fiscal"] = fiscal
 
         return field_dict
 
@@ -119,8 +129,8 @@ class UpdateProductVariantBody:
         from ..models.update_product_variant_body_attributes import (
             UpdateProductVariantBodyAttributes,
         )
-        from ..models.update_product_variant_body_images_item_type_1 import (
-            UpdateProductVariantBodyImagesItemType1,
+        from ..models.update_product_variant_body_fiscal_type_0 import (
+            UpdateProductVariantBodyFiscalType0,
         )
         from ..models.update_product_variant_body_metadata import (
             UpdateProductVariantBodyMetadata,
@@ -143,30 +153,7 @@ class UpdateProductVariantBody:
         else:
             pricing = UpdateProductVariantBodyPricing.from_dict(_pricing)
 
-        _images = d.pop("images", UNSET)
-        images: list[str | UpdateProductVariantBodyImagesItemType1] | Unset = UNSET
-        if _images is not UNSET:
-            images = []
-            for images_item_data in _images:
-
-                def _parse_images_item(
-                    data: object,
-                ) -> str | UpdateProductVariantBodyImagesItemType1:
-                    try:
-                        if not isinstance(data, dict):
-                            raise TypeError()
-                        images_item_type_1 = (
-                            UpdateProductVariantBodyImagesItemType1.from_dict(data)
-                        )
-
-                        return images_item_type_1
-                    except (TypeError, ValueError, AttributeError, KeyError):
-                        pass
-                    return cast(str | UpdateProductVariantBodyImagesItemType1, data)
-
-                images_item = _parse_images_item(images_item_data)
-
-                images.append(images_item)
+        images = cast(list[str], d.pop("images", UNSET))
 
         _metadata = d.pop("metadata", UNSET)
         metadata: UpdateProductVariantBodyMetadata | Unset
@@ -186,6 +173,25 @@ class UpdateProductVariantBody:
 
         enabled = d.pop("enabled", UNSET)
 
+        def _parse_fiscal(
+            data: object,
+        ) -> None | Unset | UpdateProductVariantBodyFiscalType0:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                fiscal_type_0 = UpdateProductVariantBodyFiscalType0.from_dict(data)
+
+                return fiscal_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UpdateProductVariantBodyFiscalType0, data)
+
+        fiscal = _parse_fiscal(d.pop("fiscal", UNSET))
+
         update_product_variant_body = cls(
             name=name,
             description=description,
@@ -196,6 +202,24 @@ class UpdateProductVariantBody:
             attributes=attributes,
             external_reference=external_reference,
             enabled=enabled,
+            fiscal=fiscal,
         )
 
+        update_product_variant_body.additional_properties = d
         return update_product_variant_body
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

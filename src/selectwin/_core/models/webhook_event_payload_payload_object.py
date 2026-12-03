@@ -11,7 +11,7 @@ T = TypeVar("T", bound="WebhookEventPayloadPayloadObject")
 
 @_attrs_define
 class WebhookEventPayloadPayloadObject:
-    """Recurso associado ao evento."""
+    """Resource attached to the event."""
 
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

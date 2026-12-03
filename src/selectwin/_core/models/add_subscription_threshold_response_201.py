@@ -17,11 +17,11 @@ class AddSubscriptionThresholdResponse201:
     """
     Attributes:
         id (str): Public identifier (sbt_…)
-        subscription_id (str): Public identifier (subs_/sub_…)
-        item_id (None | str): Public identifier (sit_/item_…)
-        kind (AddSubscriptionThresholdResponse201Kind):
-        value (int):
-        enabled (bool):
+        subscription_id (str): The subscription.
+        item_id (None | str): The line item; `null` = the whole subscription.
+        kind (AddSubscriptionThresholdResponse201Kind): What is measured: `amount` (cents) or `quantity` (units).
+        value (int): The threshold that triggers a charge.
+        enabled (bool): Whether the threshold is active.
     """
 
     id: str

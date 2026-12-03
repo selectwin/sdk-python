@@ -16,9 +16,9 @@ T = TypeVar("T", bound="ValidateCouponResponse200DiscountType0")
 class ValidateCouponResponse200DiscountType0:
     """
     Attributes:
-        type_ (ValidateCouponResponse200DiscountType0Type):
-        value (int):
-        percentage (float):
+        type_ (ValidateCouponResponse200DiscountType0Type): `percentage` or `flat`.
+        value (int): The discount, in cents.
+        percentage (float): The discount as a percentage of the cart amount.
     """
 
     type_: ValidateCouponResponse200DiscountType0Type

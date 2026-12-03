@@ -12,14 +12,14 @@ T = TypeVar("T", bound="SubmitTransactionDisputeResponse200SplitsType0Item")
 class SubmitTransactionDisputeResponse200SplitsType0Item:
     """
     Attributes:
-        id (None | str):
-        recipient (None | str):
-        receivable (None | str):
-        amount (int):
-        gross_amount (int):
-        percentage (float | None | str):
-        description (None | str):
-        charge_processing_fee (bool | None):
+        id (None | str): Split id.
+        recipient (None | str): The account that receives the share.
+        receivable (None | str): The receivable created for the share.
+        amount (int): Net share, in cents.
+        gross_amount (int): Gross share, in cents.
+        percentage (float | None | str): The share as a percentage, when it was defined that way.
+        description (None | str): Description.
+        charge_processing_fee (bool | None): Whether the recipient pays the processing fee of the share.
         updated_at (None | str):
         created_at (None | str):
     """

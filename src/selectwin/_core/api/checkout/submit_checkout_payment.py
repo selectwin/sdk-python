@@ -10,15 +10,18 @@ from ...models.submit_checkout_payment_body import SubmitCheckoutPaymentBody
 from ...models.submit_checkout_payment_response_202 import (
     SubmitCheckoutPaymentResponse202,
 )
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     session_id: str,
     *,
     body: SubmitCheckoutPaymentBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+    if not isinstance(x_selectwin_account, Unset):
+        headers["X-Selectwin-Account"] = x_selectwin_account
 
     _kwargs: dict[str, Any] = {
         "method": "post",
@@ -65,11 +68,13 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: SubmitCheckoutPaymentBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[SubmitCheckoutPaymentResponse202]:
     """Submit a checkout session for payment (async)
 
     Args:
         session_id (str):
+        x_selectwin_account (str | Unset):
         body (SubmitCheckoutPaymentBody):
 
     Raises:
@@ -83,6 +88,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         session_id=session_id,
         body=body,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = client.get_httpx_client().request(
@@ -97,11 +103,13 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: SubmitCheckoutPaymentBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> SubmitCheckoutPaymentResponse202 | None:
     """Submit a checkout session for payment (async)
 
     Args:
         session_id (str):
+        x_selectwin_account (str | Unset):
         body (SubmitCheckoutPaymentBody):
 
     Raises:
@@ -116,6 +124,7 @@ def sync(
         session_id=session_id,
         client=client,
         body=body,
+        x_selectwin_account=x_selectwin_account,
     ).parsed
 
 
@@ -124,11 +133,13 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: SubmitCheckoutPaymentBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[SubmitCheckoutPaymentResponse202]:
     """Submit a checkout session for payment (async)
 
     Args:
         session_id (str):
+        x_selectwin_account (str | Unset):
         body (SubmitCheckoutPaymentBody):
 
     Raises:
@@ -142,6 +153,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         session_id=session_id,
         body=body,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -154,11 +166,13 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: SubmitCheckoutPaymentBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> SubmitCheckoutPaymentResponse202 | None:
     """Submit a checkout session for payment (async)
 
     Args:
         session_id (str):
+        x_selectwin_account (str | Unset):
         body (SubmitCheckoutPaymentBody):
 
     Raises:
@@ -174,5 +188,6 @@ async def asyncio(
             session_id=session_id,
             client=client,
             body=body,
+            x_selectwin_account=x_selectwin_account,
         )
     ).parsed

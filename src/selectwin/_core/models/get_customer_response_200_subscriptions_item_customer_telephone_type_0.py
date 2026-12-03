@@ -12,10 +12,10 @@ T = TypeVar("T", bound="GetCustomerResponse200SubscriptionsItemCustomerTelephone
 class GetCustomerResponse200SubscriptionsItemCustomerTelephoneType0:
     """
     Attributes:
-        country_code (None | str):
-        area_code (None | str):
-        number (None | str):
-        line (None | str):
+        country_code (None | str): Country calling code.
+        area_code (None | str): Area code.
+        number (None | str): Local number.
+        line (None | str): The whole number with country and area codes.
     """
 
     country_code: None | str

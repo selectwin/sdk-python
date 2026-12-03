@@ -24,20 +24,20 @@ class GetTransactionResponse200CustomerType0:
     """
     Attributes:
         id (str): Public identifier (cus_…)
-        first_name (None | str):
-        last_name (None | str):
-        email (None | str):
-        birthdate (None | str):
-        gender (None | str):
-        document (GetTransactionResponse200CustomerType0Document):
-        telephone (GetTransactionResponse200CustomerType0Telephone):
-        available (bool | None):
-        delinquent (bool | None):
-        external_reference (None | str):
+        first_name (None | str): First name.
+        last_name (None | str): Last name.
+        email (None | str): E-mail address; `null` when none.
+        birthdate (None | str): Birth date (`YYYY-MM-DD`); `null` when unknown.
+        gender (None | str): Gender (`male`, `female`, `other`); `null` when unknown.
+        document (GetTransactionResponse200CustomerType0Document): Buyer document.
+        telephone (GetTransactionResponse200CustomerType0Telephone): Buyer phone, in parts.
+        available (bool | None): Whether the customer is active and can be charged.
+        delinquent (bool | None): Whether the customer has overdue payments.
+        external_reference (None | str): Your own identifier for this customer; `null` when none.
         updated_at (None | str):
         created_at (None | str):
-        additional_emails (Any | Unset):
-        metadata (Any | Unset):
+        additional_emails (Any | None | Unset): Other e-mail addresses of the buyer; `null` when none.
+        metadata (Any | None | Unset): Your key-value metadata; `null` when none.
     """
 
     id: str
@@ -53,8 +53,8 @@ class GetTransactionResponse200CustomerType0:
     external_reference: None | str
     updated_at: None | str
     created_at: None | str
-    additional_emails: Any | Unset = UNSET
-    metadata: Any | Unset = UNSET
+    additional_emails: Any | None | Unset = UNSET
+    metadata: Any | None | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         id = self.id
@@ -93,9 +93,17 @@ class GetTransactionResponse200CustomerType0:
         created_at: None | str
         created_at = self.created_at
 
-        additional_emails = self.additional_emails
+        additional_emails: Any | None | Unset
+        if isinstance(self.additional_emails, Unset):
+            additional_emails = UNSET
+        else:
+            additional_emails = self.additional_emails
 
-        metadata = self.metadata
+        metadata: Any | None | Unset
+        if isinstance(self.metadata, Unset):
+            metadata = UNSET
+        else:
+            metadata = self.metadata
 
         field_dict: dict[str, Any] = {}
 
@@ -213,9 +221,23 @@ class GetTransactionResponse200CustomerType0:
 
         created_at = _parse_created_at(d.pop("createdAt"))
 
-        additional_emails = d.pop("additionalEmails", UNSET)
+        def _parse_additional_emails(data: object) -> Any | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Any | None | Unset, data)
 
-        metadata = d.pop("metadata", UNSET)
+        additional_emails = _parse_additional_emails(d.pop("additionalEmails", UNSET))
+
+        def _parse_metadata(data: object) -> Any | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Any | None | Unset, data)
+
+        metadata = _parse_metadata(d.pop("metadata", UNSET))
 
         get_transaction_response_200_customer_type_0 = cls(
             id=id,

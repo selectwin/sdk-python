@@ -18,7 +18,11 @@ def _get_kwargs(
     limit: int | Unset = 20,
     offset: int | Unset = 0,
     sort: str | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
+    if not isinstance(x_selectwin_account, Unset):
+        headers["X-Selectwin-Account"] = x_selectwin_account
 
     params: dict[str, Any] = {}
 
@@ -38,6 +42,7 @@ def _get_kwargs(
         "params": params,
     }
 
+    _kwargs["headers"] = headers
     return _kwargs
 
 
@@ -73,6 +78,7 @@ def sync_detailed(
     limit: int | Unset = 20,
     offset: int | Unset = 0,
     sort: str | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[ListSubscriptionThresholdsResponse200]:
     """List billing thresholds
 
@@ -81,6 +87,7 @@ def sync_detailed(
         limit (int | Unset):  Default: 20.
         offset (int | Unset):  Default: 0.
         sort (str | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -95,6 +102,7 @@ def sync_detailed(
         limit=limit,
         offset=offset,
         sort=sort,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = client.get_httpx_client().request(
@@ -111,6 +119,7 @@ def sync(
     limit: int | Unset = 20,
     offset: int | Unset = 0,
     sort: str | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> ListSubscriptionThresholdsResponse200 | None:
     """List billing thresholds
 
@@ -119,6 +128,7 @@ def sync(
         limit (int | Unset):  Default: 20.
         offset (int | Unset):  Default: 0.
         sort (str | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -134,6 +144,7 @@ def sync(
         limit=limit,
         offset=offset,
         sort=sort,
+        x_selectwin_account=x_selectwin_account,
     ).parsed
 
 
@@ -144,6 +155,7 @@ async def asyncio_detailed(
     limit: int | Unset = 20,
     offset: int | Unset = 0,
     sort: str | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[ListSubscriptionThresholdsResponse200]:
     """List billing thresholds
 
@@ -152,6 +164,7 @@ async def asyncio_detailed(
         limit (int | Unset):  Default: 20.
         offset (int | Unset):  Default: 0.
         sort (str | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -166,6 +179,7 @@ async def asyncio_detailed(
         limit=limit,
         offset=offset,
         sort=sort,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -180,6 +194,7 @@ async def asyncio(
     limit: int | Unset = 20,
     offset: int | Unset = 0,
     sort: str | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> ListSubscriptionThresholdsResponse200 | None:
     """List billing thresholds
 
@@ -188,6 +203,7 @@ async def asyncio(
         limit (int | Unset):  Default: 20.
         offset (int | Unset):  Default: 0.
         sort (str | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -204,5 +220,6 @@ async def asyncio(
             limit=limit,
             offset=offset,
             sort=sort,
+            x_selectwin_account=x_selectwin_account,
         )
     ).parsed

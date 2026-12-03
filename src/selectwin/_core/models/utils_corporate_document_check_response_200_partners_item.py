@@ -12,9 +12,9 @@ T = TypeVar("T", bound="UtilsCorporateDocumentCheckResponse200PartnersItem")
 class UtilsCorporateDocumentCheckResponse200PartnersItem:
     """
     Attributes:
-        name (None | str):
-        qualification (None | str):
-        since (None | str):
+        name (None | str): Partner name.
+        qualification (None | str): Role of the partner.
+        since (None | str): Since when.
     """
 
     name: None | str

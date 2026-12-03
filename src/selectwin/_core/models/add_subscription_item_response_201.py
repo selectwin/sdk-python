@@ -30,20 +30,24 @@ class AddSubscriptionItemResponse201:
     """
     Attributes:
         id (str): Public identifier (sit_/item_…)
-        name (str):
-        description (None | str):
-        enabled (bool):
-        pricing_schema (str):
-        unit_price (int):
-        quantity (int):
-        currency (str):
-        images (list[AddSubscriptionItemResponse201ImagesType0ItemType1 | str] | None):
-        metadata (AddSubscriptionItemResponse201MetadataType0 | None):
-        external_reference (None | str):
-        updated_at (str):
-        created_at (str):
-        merchant (AddSubscriptionItemResponse201Merchant | Unset):
-        field_links (AddSubscriptionItemResponse201Links | Unset):
+        name (str): Item name, from the variant.
+        description (None | str): Your note on the item.
+        enabled (bool): Whether the item is charged on the next cycles.
+        pricing_schema (str): Pricing schema of the variant: `unit`, `tiered` or `package`.
+        unit_price (int): Unit price snapshotted from the variant, in cents.
+        quantity (int): Quantity.
+        currency (str): Currency (ISO 4217).
+        images (list[AddSubscriptionItemResponse201ImagesType0ItemType1 | str] | None): Images of the variant; `null`
+            when none.
+        metadata (AddSubscriptionItemResponse201MetadataType0 | None): Your key-value metadata of the item; `null` when
+            none.
+        external_reference (None | str): Your own identifier for the item; `null` when none.
+        updated_at (str): When the resource was last updated (ISO 8601, UTC).
+        created_at (str): When the resource was created (ISO 8601, UTC).
+        merchant (AddSubscriptionItemResponse201Merchant | Unset): The account that owns the resource (the merchant of
+            record).
+        field_links (AddSubscriptionItemResponse201Links | Unset): Links to related operations, keyed by action (`self`,
+            `create`, `update`, `delete`, `list`…).
     """
 
     id: str

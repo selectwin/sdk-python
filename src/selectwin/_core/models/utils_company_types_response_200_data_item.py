@@ -12,11 +12,11 @@ T = TypeVar("T", bound="UtilsCompanyTypesResponse200DataItem")
 class UtilsCompanyTypesResponse200DataItem:
     """
     Attributes:
-        category_id (int):
-        mcc (None | str):
-        code (None | str):
-        name (None | str):
-        description (None | str):
+        category_id (int): Id of the category.
+        mcc (None | str): Merchant category code (MCC).
+        code (None | str): Code of the category.
+        name (None | str): Name of the category.
+        description (None | str): Description.
     """
 
     category_id: int

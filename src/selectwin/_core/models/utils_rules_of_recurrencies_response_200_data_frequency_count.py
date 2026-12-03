@@ -10,10 +10,11 @@ T = TypeVar("T", bound="UtilsRulesOfRecurrenciesResponse200DataFrequencyCount")
 
 @_attrs_define
 class UtilsRulesOfRecurrenciesResponse200DataFrequencyCount:
-    """
+    """Allowed range of units per cycle.
+
     Attributes:
-        min_ (int):
-        max_ (int):
+        min_ (int): Minimum.
+        max_ (int): Maximum.
     """
 
     min_: int

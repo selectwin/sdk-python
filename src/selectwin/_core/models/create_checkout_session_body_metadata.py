@@ -11,7 +11,7 @@ T = TypeVar("T", bound="CreateCheckoutSessionBodyMetadata")
 
 @_attrs_define
 class CreateCheckoutSessionBodyMetadata:
-    """ """
+    """Your key-value metadata."""
 
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

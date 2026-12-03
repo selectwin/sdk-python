@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
-from typing import Any, TypeVar
+from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 
@@ -10,26 +10,31 @@ T = TypeVar("T", bound="GetCheckoutSessionResponse200Totals")
 
 @_attrs_define
 class GetCheckoutSessionResponse200Totals:
-    """
+    """The totals of the cart; all `null` when it was never priced.
+
     Attributes:
-        amount (int):
-        discount (int):
-        shipping (int):
-        tax (int):
+        amount (int | None): Cart total, in cents; `null` when the cart was never priced.
+        discount (int | None): Total discount, in cents.
+        shipping (int | None): Shipping total, in cents.
+        tax (int | None): Tax total, in cents.
     """
 
-    amount: int
-    discount: int
-    shipping: int
-    tax: int
+    amount: int | None
+    discount: int | None
+    shipping: int | None
+    tax: int | None
 
     def to_dict(self) -> dict[str, Any]:
+        amount: int | None
         amount = self.amount
 
+        discount: int | None
         discount = self.discount
 
+        shipping: int | None
         shipping = self.shipping
 
+        tax: int | None
         tax = self.tax
 
         field_dict: dict[str, Any] = {}
@@ -48,13 +53,34 @@ class GetCheckoutSessionResponse200Totals:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        amount = d.pop("amount")
 
-        discount = d.pop("discount")
+        def _parse_amount(data: object) -> int | None:
+            if data is None:
+                return data
+            return cast(int | None, data)
 
-        shipping = d.pop("shipping")
+        amount = _parse_amount(d.pop("amount"))
 
-        tax = d.pop("tax")
+        def _parse_discount(data: object) -> int | None:
+            if data is None:
+                return data
+            return cast(int | None, data)
+
+        discount = _parse_discount(d.pop("discount"))
+
+        def _parse_shipping(data: object) -> int | None:
+            if data is None:
+                return data
+            return cast(int | None, data)
+
+        shipping = _parse_shipping(d.pop("shipping"))
+
+        def _parse_tax(data: object) -> int | None:
+            if data is None:
+                return data
+            return cast(int | None, data)
+
+        tax = _parse_tax(d.pop("tax"))
 
         get_checkout_session_response_200_totals = cls(
             amount=amount,

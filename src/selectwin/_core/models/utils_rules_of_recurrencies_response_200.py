@@ -18,7 +18,7 @@ T = TypeVar("T", bound="UtilsRulesOfRecurrenciesResponse200")
 class UtilsRulesOfRecurrenciesResponse200:
     """
     Attributes:
-        data (UtilsRulesOfRecurrenciesResponse200Data):
+        data (UtilsRulesOfRecurrenciesResponse200Data): The recurrence rules the catalog and the subscriptions accept.
     """
 
     data: UtilsRulesOfRecurrenciesResponse200Data

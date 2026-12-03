@@ -18,28 +18,33 @@ T = TypeVar("T", bound="CreateProductVariantResponse201Pricing")
 
 @_attrs_define
 class CreateProductVariantResponse201Pricing:
-    """
+    """Price and billing model of the variant.
+
     Attributes:
-        old_price (int | None):
-        unit_price (int | None):
-        cost_per_item (int | None):
-        currency (str):
-        schema (CreateProductVariantResponse201PricingSchema):
-        type_ (CreateProductVariantResponse201PricingType):
-        days_trial (int | None):
-        billing_type (None | str):
-        billing_frequency (None | str):
-        billing_frequency_count (int | None):
-        billing_exact_day (int | None):
-        cycles (int | None):
-        trial_interval (None | str):
-        trial_interval_count (int | None):
-        tiers_mode (None | str):
-        usage_type (str):
-        usage_aggregation (None | str):
-        meter_event_name (None | str):
-        tiers (Any | Unset):
-        transform_quantity (Any | Unset):
+        old_price (int | None): The price before a discount, in cents; `null` when none.
+        unit_price (int | None): Unit price, in cents; `null` for `tiered`.
+        cost_per_item (int | None): Your cost per unit, in cents; `null` when not set.
+        currency (str): Currency (ISO 4217).
+        schema (CreateProductVariantResponse201PricingSchema): How the price is computed: `unit`, `tiered` or `package`.
+        type_ (CreateProductVariantResponse201PricingType): `oneTime` (a sale) or `recurring` (a subscription plan).
+        days_trial (int | None): Free-trial length, in days; `null` when none.
+        billing_type (None | str): When a cycle is charged: `prepaid`, `postpaid` or `exactday`; `null` for one-time.
+        billing_frequency (None | str): Billing interval unit; `null` for one-time.
+        billing_frequency_count (int | None): How many units per cycle; `null` for one-time.
+        billing_exact_day (int | None): Day of the month the cycle is charged; `null` when not fixed.
+        cycles (int | None): Number of cycles before the subscription ends; `null` = until canceled.
+        trial_interval (None | str): Unit of the trial length; `null` when none.
+        trial_interval_count (int | None): Trial length, in `trialInterval` units; `null` when none.
+        tiers_mode (None | str): `graduated` or `volume`; `null` unless `tiered`.
+        usage_type (str): `licensed` or `metered`.
+        usage_aggregation (None | str): How usage is aggregated; `null` unless `metered`.
+        meter_event_name (None | str): Name of the usage meter; `null` unless `metered`.
+        renewal_shipping (bool): Recurring plans: whether the shipping quoted at the checkout is charged on every
+            renewal.
+        renewal_method_discount (bool): Recurring plans: whether the payment-method discount of the checkout extends to
+            the renewals.
+        tiers (Any | None | Unset): The price tiers; `null` unless `tiered`.
+        transform_quantity (Any | None | Unset): Units per block and rounding; `null` unless `package`.
     """
 
     old_price: int | None
@@ -60,8 +65,10 @@ class CreateProductVariantResponse201Pricing:
     usage_type: str
     usage_aggregation: None | str
     meter_event_name: None | str
-    tiers: Any | Unset = UNSET
-    transform_quantity: Any | Unset = UNSET
+    renewal_shipping: bool
+    renewal_method_discount: bool
+    tiers: Any | None | Unset = UNSET
+    transform_quantity: Any | None | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         old_price: int | None
@@ -114,9 +121,21 @@ class CreateProductVariantResponse201Pricing:
         meter_event_name: None | str
         meter_event_name = self.meter_event_name
 
-        tiers = self.tiers
+        renewal_shipping = self.renewal_shipping
 
-        transform_quantity = self.transform_quantity
+        renewal_method_discount = self.renewal_method_discount
+
+        tiers: Any | None | Unset
+        if isinstance(self.tiers, Unset):
+            tiers = UNSET
+        else:
+            tiers = self.tiers
+
+        transform_quantity: Any | None | Unset
+        if isinstance(self.transform_quantity, Unset):
+            transform_quantity = UNSET
+        else:
+            transform_quantity = self.transform_quantity
 
         field_dict: dict[str, Any] = {}
 
@@ -140,6 +159,8 @@ class CreateProductVariantResponse201Pricing:
                 "usageType": usage_type,
                 "usageAggregation": usage_aggregation,
                 "meterEventName": meter_event_name,
+                "renewalShipping": renewal_shipping,
+                "renewalMethodDiscount": renewal_method_discount,
             }
         )
         if tiers is not UNSET:
@@ -261,9 +282,29 @@ class CreateProductVariantResponse201Pricing:
 
         meter_event_name = _parse_meter_event_name(d.pop("meterEventName"))
 
-        tiers = d.pop("tiers", UNSET)
+        renewal_shipping = d.pop("renewalShipping")
 
-        transform_quantity = d.pop("transformQuantity", UNSET)
+        renewal_method_discount = d.pop("renewalMethodDiscount")
+
+        def _parse_tiers(data: object) -> Any | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Any | None | Unset, data)
+
+        tiers = _parse_tiers(d.pop("tiers", UNSET))
+
+        def _parse_transform_quantity(data: object) -> Any | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Any | None | Unset, data)
+
+        transform_quantity = _parse_transform_quantity(
+            d.pop("transformQuantity", UNSET)
+        )
 
         create_product_variant_response_201_pricing = cls(
             old_price=old_price,
@@ -284,6 +325,8 @@ class CreateProductVariantResponse201Pricing:
             usage_type=usage_type,
             usage_aggregation=usage_aggregation,
             meter_event_name=meter_event_name,
+            renewal_shipping=renewal_shipping,
+            renewal_method_discount=renewal_method_discount,
             tiers=tiers,
             transform_quantity=transform_quantity,
         )

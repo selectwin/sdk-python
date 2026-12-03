@@ -12,8 +12,8 @@ T = TypeVar("T", bound="CreateTransactionResponse201CallbackType0")
 class CreateTransactionResponse201CallbackType0:
     """
     Attributes:
-        webhook_url (None | str):
-        active (bool | None):
+        webhook_url (None | str): URL that receives the webhooks of this charge.
+        active (bool | None): Whether the override is active.
     """
 
     webhook_url: None | str

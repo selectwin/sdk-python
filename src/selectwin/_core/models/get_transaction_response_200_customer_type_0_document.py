@@ -10,10 +10,11 @@ T = TypeVar("T", bound="GetTransactionResponse200CustomerType0Document")
 
 @_attrs_define
 class GetTransactionResponse200CustomerType0Document:
-    """
+    """Buyer document.
+
     Attributes:
-        type_ (None | str):
-        number (None | str):
+        type_ (None | str): Document type; `null` when none.
+        number (None | str): Document number (digits for CPF/CNPJ); `null` when none.
     """
 
     type_: None | str

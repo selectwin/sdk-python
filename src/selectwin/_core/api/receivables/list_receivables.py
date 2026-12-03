@@ -6,6 +6,7 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.list_receivables_order_by import ListReceivablesOrderBy
 from ...models.list_receivables_released import ListReceivablesReleased
 from ...models.list_receivables_response_200 import ListReceivablesResponse200
 from ...types import UNSET, Response, Unset
@@ -25,7 +26,14 @@ def _get_kwargs(
     transaction_id: str | Unset = UNSET,
     released: ListReceivablesReleased | Unset = UNSET,
     id: str | Unset = UNSET,
+    expected_onrangegte: datetime.datetime | Unset = UNSET,
+    expected_onrangelte: datetime.datetime | Unset = UNSET,
+    order_by: ListReceivablesOrderBy | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
+    if not isinstance(x_selectwin_account, Unset):
+        headers["X-Selectwin-Account"] = x_selectwin_account
 
     params: dict[str, Any] = {}
 
@@ -76,6 +84,22 @@ def _get_kwargs(
 
     params["id"] = id
 
+    json_expected_onrangegte: str | Unset = UNSET
+    if not isinstance(expected_onrangegte, Unset):
+        json_expected_onrangegte = expected_onrangegte.isoformat()
+    params["expectedOnrangegte"] = json_expected_onrangegte
+
+    json_expected_onrangelte: str | Unset = UNSET
+    if not isinstance(expected_onrangelte, Unset):
+        json_expected_onrangelte = expected_onrangelte.isoformat()
+    params["expectedOnrangelte"] = json_expected_onrangelte
+
+    json_order_by: str | Unset = UNSET
+    if not isinstance(order_by, Unset):
+        json_order_by = order_by.value
+
+    params["orderBy"] = json_order_by
+
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
     _kwargs: dict[str, Any] = {
@@ -84,6 +108,7 @@ def _get_kwargs(
         "params": params,
     }
 
+    _kwargs["headers"] = headers
     return _kwargs
 
 
@@ -127,6 +152,10 @@ def sync_detailed(
     transaction_id: str | Unset = UNSET,
     released: ListReceivablesReleased | Unset = UNSET,
     id: str | Unset = UNSET,
+    expected_onrangegte: datetime.datetime | Unset = UNSET,
+    expected_onrangelte: datetime.datetime | Unset = UNSET,
+    order_by: ListReceivablesOrderBy | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[ListReceivablesResponse200]:
     """List receivables
 
@@ -143,6 +172,10 @@ def sync_detailed(
         transaction_id (str | Unset):
         released (ListReceivablesReleased | Unset):
         id (str | Unset):
+        expected_onrangegte (datetime.datetime | Unset):
+        expected_onrangelte (datetime.datetime | Unset):
+        order_by (ListReceivablesOrderBy | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -165,6 +198,10 @@ def sync_detailed(
         transaction_id=transaction_id,
         released=released,
         id=id,
+        expected_onrangegte=expected_onrangegte,
+        expected_onrangelte=expected_onrangelte,
+        order_by=order_by,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = client.get_httpx_client().request(
@@ -189,6 +226,10 @@ def sync(
     transaction_id: str | Unset = UNSET,
     released: ListReceivablesReleased | Unset = UNSET,
     id: str | Unset = UNSET,
+    expected_onrangegte: datetime.datetime | Unset = UNSET,
+    expected_onrangelte: datetime.datetime | Unset = UNSET,
+    order_by: ListReceivablesOrderBy | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> ListReceivablesResponse200 | None:
     """List receivables
 
@@ -205,6 +246,10 @@ def sync(
         transaction_id (str | Unset):
         released (ListReceivablesReleased | Unset):
         id (str | Unset):
+        expected_onrangegte (datetime.datetime | Unset):
+        expected_onrangelte (datetime.datetime | Unset):
+        order_by (ListReceivablesOrderBy | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -228,6 +273,10 @@ def sync(
         transaction_id=transaction_id,
         released=released,
         id=id,
+        expected_onrangegte=expected_onrangegte,
+        expected_onrangelte=expected_onrangelte,
+        order_by=order_by,
+        x_selectwin_account=x_selectwin_account,
     ).parsed
 
 
@@ -246,6 +295,10 @@ async def asyncio_detailed(
     transaction_id: str | Unset = UNSET,
     released: ListReceivablesReleased | Unset = UNSET,
     id: str | Unset = UNSET,
+    expected_onrangegte: datetime.datetime | Unset = UNSET,
+    expected_onrangelte: datetime.datetime | Unset = UNSET,
+    order_by: ListReceivablesOrderBy | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[ListReceivablesResponse200]:
     """List receivables
 
@@ -262,6 +315,10 @@ async def asyncio_detailed(
         transaction_id (str | Unset):
         released (ListReceivablesReleased | Unset):
         id (str | Unset):
+        expected_onrangegte (datetime.datetime | Unset):
+        expected_onrangelte (datetime.datetime | Unset):
+        order_by (ListReceivablesOrderBy | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -284,6 +341,10 @@ async def asyncio_detailed(
         transaction_id=transaction_id,
         released=released,
         id=id,
+        expected_onrangegte=expected_onrangegte,
+        expected_onrangelte=expected_onrangelte,
+        order_by=order_by,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -306,6 +367,10 @@ async def asyncio(
     transaction_id: str | Unset = UNSET,
     released: ListReceivablesReleased | Unset = UNSET,
     id: str | Unset = UNSET,
+    expected_onrangegte: datetime.datetime | Unset = UNSET,
+    expected_onrangelte: datetime.datetime | Unset = UNSET,
+    order_by: ListReceivablesOrderBy | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> ListReceivablesResponse200 | None:
     """List receivables
 
@@ -322,6 +387,10 @@ async def asyncio(
         transaction_id (str | Unset):
         released (ListReceivablesReleased | Unset):
         id (str | Unset):
+        expected_onrangegte (datetime.datetime | Unset):
+        expected_onrangelte (datetime.datetime | Unset):
+        order_by (ListReceivablesOrderBy | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -346,5 +415,9 @@ async def asyncio(
             transaction_id=transaction_id,
             released=released,
             id=id,
+            expected_onrangegte=expected_onrangegte,
+            expected_onrangelte=expected_onrangelte,
+            order_by=order_by,
+            x_selectwin_account=x_selectwin_account,
         )
     ).parsed

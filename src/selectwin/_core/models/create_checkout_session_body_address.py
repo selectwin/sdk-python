@@ -11,7 +11,7 @@ T = TypeVar("T", bound="CreateCheckoutSessionBodyAddress")
 
 @_attrs_define
 class CreateCheckoutSessionBodyAddress:
-    """ """
+    """The address, as filled in so far (free JSON)."""
 
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

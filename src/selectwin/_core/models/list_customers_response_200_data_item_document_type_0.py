@@ -5,8 +5,8 @@ from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 
-from ..models.list_customers_response_200_data_item_document_type_0_type import (
-    ListCustomersResponse200DataItemDocumentType0Type,
+from ..models.list_customers_response_200_data_item_document_type_0_type_type_0 import (
+    ListCustomersResponse200DataItemDocumentType0TypeType0,
 )
 
 T = TypeVar("T", bound="ListCustomersResponse200DataItemDocumentType0")
@@ -16,15 +16,21 @@ T = TypeVar("T", bound="ListCustomersResponse200DataItemDocumentType0")
 class ListCustomersResponse200DataItemDocumentType0:
     """
     Attributes:
-        type_ (ListCustomersResponse200DataItemDocumentType0Type):
-        number (None | str):
+        type_ (ListCustomersResponse200DataItemDocumentType0TypeType0 | None): Document type; `null` when none.
+        number (None | str): Document number (digits for CPF/CNPJ); `null` when none.
     """
 
-    type_: ListCustomersResponse200DataItemDocumentType0Type
+    type_: ListCustomersResponse200DataItemDocumentType0TypeType0 | None
     number: None | str
 
     def to_dict(self) -> dict[str, Any]:
-        type_ = self.type_.value
+        type_: None | str
+        if isinstance(
+            self.type_, ListCustomersResponse200DataItemDocumentType0TypeType0
+        ):
+            type_ = self.type_.value
+        else:
+            type_ = self.type_
 
         number: None | str
         number = self.number
@@ -43,7 +49,27 @@ class ListCustomersResponse200DataItemDocumentType0:
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
-        type_ = ListCustomersResponse200DataItemDocumentType0Type(d.pop("type"))
+
+        def _parse_type_(
+            data: object,
+        ) -> ListCustomersResponse200DataItemDocumentType0TypeType0 | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                type_type_0 = ListCustomersResponse200DataItemDocumentType0TypeType0(
+                    data
+                )
+
+                return type_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                ListCustomersResponse200DataItemDocumentType0TypeType0 | None, data
+            )
+
+        type_ = _parse_type_(d.pop("type"))
 
         def _parse_number(data: object) -> None | str:
             if data is None:

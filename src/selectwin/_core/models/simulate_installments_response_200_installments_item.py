@@ -10,13 +10,14 @@ T = TypeVar("T", bound="SimulateInstallmentsResponse200InstallmentsItem")
 
 @_attrs_define
 class SimulateInstallmentsResponse200InstallmentsItem:
-    """
+    """One installment option.
+
     Attributes:
-        installment (int):
-        installment_amount_cents (int):
-        total_amount_cents (int):
-        extra_fee (bool):
-        description (str):
+        installment (int): Number of installments.
+        installment_amount_cents (int): Value of each installment, in cents.
+        total_amount_cents (int): Total paid by the buyer, in cents (equals `amount` when interest-free).
+        extra_fee (bool): Whether the buyer pays interest on this option.
+        description (str): The option, in text (e.g. `3x de R$ 17,20`).
     """
 
     installment: int

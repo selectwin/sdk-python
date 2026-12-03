@@ -4,6 +4,7 @@ from collections.abc import Mapping
 from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
+from attrs import field as _attrs_field
 
 from ..models.update_subscription_split_put_body_type import (
     UpdateSubscriptionSplitPutBodyType,
@@ -16,12 +17,13 @@ T = TypeVar("T", bound="UpdateSubscriptionSplitPutBody")
 class UpdateSubscriptionSplitPutBody:
     """
     Attributes:
-        type_ (UpdateSubscriptionSplitPutBodyType):
-        value (float):
+        type_ (UpdateSubscriptionSplitPutBodyType): `percentage` or `flat`.
+        value (float): The percentage (0–100) or the flat amount, per `type`.
     """
 
     type_: UpdateSubscriptionSplitPutBodyType
     value: float
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         type_ = self.type_.value
@@ -29,7 +31,7 @@ class UpdateSubscriptionSplitPutBody:
         value = self.value
 
         field_dict: dict[str, Any] = {}
-
+        field_dict.update(self.additional_properties)
         field_dict.update(
             {
                 "type": type_,
@@ -51,4 +53,21 @@ class UpdateSubscriptionSplitPutBody:
             value=value,
         )
 
+        update_subscription_split_put_body.additional_properties = d
         return update_subscription_split_put_body
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

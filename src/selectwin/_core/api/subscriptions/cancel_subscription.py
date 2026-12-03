@@ -8,15 +8,18 @@ from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.cancel_subscription_body import CancelSubscriptionBody
 from ...models.cancel_subscription_response_200 import CancelSubscriptionResponse200
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     subscription_id: str,
     *,
     body: CancelSubscriptionBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+    if not isinstance(x_selectwin_account, Unset):
+        headers["X-Selectwin-Account"] = x_selectwin_account
 
     _kwargs: dict[str, Any] = {
         "method": "post",
@@ -63,11 +66,13 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: CancelSubscriptionBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[CancelSubscriptionResponse200]:
     """Cancel a subscription
 
     Args:
         subscription_id (str):
+        x_selectwin_account (str | Unset):
         body (CancelSubscriptionBody):
 
     Raises:
@@ -81,6 +86,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         subscription_id=subscription_id,
         body=body,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = client.get_httpx_client().request(
@@ -95,11 +101,13 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: CancelSubscriptionBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> CancelSubscriptionResponse200 | None:
     """Cancel a subscription
 
     Args:
         subscription_id (str):
+        x_selectwin_account (str | Unset):
         body (CancelSubscriptionBody):
 
     Raises:
@@ -114,6 +122,7 @@ def sync(
         subscription_id=subscription_id,
         client=client,
         body=body,
+        x_selectwin_account=x_selectwin_account,
     ).parsed
 
 
@@ -122,11 +131,13 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: CancelSubscriptionBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[CancelSubscriptionResponse200]:
     """Cancel a subscription
 
     Args:
         subscription_id (str):
+        x_selectwin_account (str | Unset):
         body (CancelSubscriptionBody):
 
     Raises:
@@ -140,6 +151,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         subscription_id=subscription_id,
         body=body,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -152,11 +164,13 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: CancelSubscriptionBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> CancelSubscriptionResponse200 | None:
     """Cancel a subscription
 
     Args:
         subscription_id (str):
+        x_selectwin_account (str | Unset):
         body (CancelSubscriptionBody):
 
     Raises:
@@ -172,5 +186,6 @@ async def asyncio(
             subscription_id=subscription_id,
             client=client,
             body=body,
+            x_selectwin_account=x_selectwin_account,
         )
     ).parsed

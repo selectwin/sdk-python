@@ -11,7 +11,7 @@ T = TypeVar("T", bound="CreateTransactionBodyShipping")
 
 @_attrs_define
 class CreateTransactionBodyShipping:
-    """ """
+    """Shipping snapshot (free JSON): stored as sent and echoed back on read."""
 
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

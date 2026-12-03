@@ -12,9 +12,9 @@ T = TypeVar("T", bound="ResumeSubscriptionResponse200DiscountType0")
 class ResumeSubscriptionResponse200DiscountType0:
     """
     Attributes:
-        value (float):
-        type_ (str):
-        percentage_of_amount (float | None):
+        value (float): The discount.
+        type_ (str): `flat` or `percentage`.
+        percentage_of_amount (float | None): The discount as a percentage of the amount.
     """
 
     value: float

@@ -9,6 +9,9 @@ from ..models.get_product_response_200_type import GetProductResponse200Type
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.get_product_response_200_fiscal_type_0 import (
+        GetProductResponse200FiscalType0,
+    )
     from ..models.get_product_response_200_images_type_0_item_type_1 import (
         GetProductResponse200ImagesType0ItemType1,
     )
@@ -25,22 +28,25 @@ class GetProductResponse200:
     """
     Attributes:
         id (str): Public identifier (prd_/pro_…)
-        name (str):
-        slug (None | str):
-        sales_page (None | str):
-        description (None | str):
-        language (None | str):
-        enabled (bool):
-        sales_qty (int | None):
-        type_ (GetProductResponse200Type):
-        category (str):
-        external_reference (None | str):
-        warranty_days (int):
-        images (list[GetProductResponse200ImagesType0ItemType1 | str] | None):
-        created_at (str):
-        updated_at (str):
-        variants (list[GetProductResponse200VariantsItem]):
-        image_asset_ids (Any | Unset):
+        name (str): Product name.
+        slug (None | str): Slug, derived from the name.
+        sales_page (None | str): URL of the sales page; `null` when none.
+        description (None | str): Description; `null` when none.
+        language (None | str): Language of the product.
+        enabled (bool): Whether the product is on sale.
+        taken_down (bool): Whether Selectwin took this product off sale. While `true`, the product and its variants do
+            not sell and cannot be changed or deleted; only Selectwin lifts it.
+        sales_qty (int | None): Number of sales of the product; `null` when unknown.
+        type_ (GetProductResponse200Type): `physical`, `digital` or `other`.
+        category (str): Category.
+        external_reference (None | str): Your own identifier for the product; `null` when none.
+        warranty_days (int): Warranty offered to the buyer, in days.
+        images (list[GetProductResponse200ImagesType0ItemType1 | str] | None): Image URLs; `null` when none.
+        fiscal (GetProductResponse200FiscalType0 | None): Fiscal profile of the product; `null` when none.
+        created_at (str): When the resource was created (ISO 8601, UTC).
+        updated_at (str): When the resource was last updated (ISO 8601, UTC).
+        variants (list[GetProductResponse200VariantsItem]): The variants of the product.
+        image_asset_ids (Any | None | Unset): Ids of the image assets; `null` when none.
     """
 
     id: str
@@ -50,18 +56,23 @@ class GetProductResponse200:
     description: None | str
     language: None | str
     enabled: bool
+    taken_down: bool
     sales_qty: int | None
     type_: GetProductResponse200Type
     category: str
     external_reference: None | str
     warranty_days: int
     images: list[GetProductResponse200ImagesType0ItemType1 | str] | None
+    fiscal: GetProductResponse200FiscalType0 | None
     created_at: str
     updated_at: str
     variants: list[GetProductResponse200VariantsItem]
-    image_asset_ids: Any | Unset = UNSET
+    image_asset_ids: Any | None | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.get_product_response_200_fiscal_type_0 import (
+            GetProductResponse200FiscalType0,
+        )
         from ..models.get_product_response_200_images_type_0_item_type_1 import (
             GetProductResponse200ImagesType0ItemType1,
         )
@@ -83,6 +94,8 @@ class GetProductResponse200:
         language = self.language
 
         enabled = self.enabled
+
+        taken_down = self.taken_down
 
         sales_qty: int | None
         sales_qty = self.sales_qty
@@ -112,6 +125,12 @@ class GetProductResponse200:
         else:
             images = self.images
 
+        fiscal: dict[str, Any] | None
+        if isinstance(self.fiscal, GetProductResponse200FiscalType0):
+            fiscal = self.fiscal.to_dict()
+        else:
+            fiscal = self.fiscal
+
         created_at = self.created_at
 
         updated_at = self.updated_at
@@ -121,7 +140,11 @@ class GetProductResponse200:
             variants_item = variants_item_data.to_dict()
             variants.append(variants_item)
 
-        image_asset_ids = self.image_asset_ids
+        image_asset_ids: Any | None | Unset
+        if isinstance(self.image_asset_ids, Unset):
+            image_asset_ids = UNSET
+        else:
+            image_asset_ids = self.image_asset_ids
 
         field_dict: dict[str, Any] = {}
 
@@ -134,12 +157,14 @@ class GetProductResponse200:
                 "description": description,
                 "language": language,
                 "enabled": enabled,
+                "takenDown": taken_down,
                 "salesQty": sales_qty,
                 "type": type_,
                 "category": category,
                 "externalReference": external_reference,
                 "warrantyDays": warranty_days,
                 "images": images,
+                "fiscal": fiscal,
                 "createdAt": created_at,
                 "updatedAt": updated_at,
                 "variants": variants,
@@ -152,6 +177,9 @@ class GetProductResponse200:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.get_product_response_200_fiscal_type_0 import (
+            GetProductResponse200FiscalType0,
+        )
         from ..models.get_product_response_200_images_type_0_item_type_1 import (
             GetProductResponse200ImagesType0ItemType1,
         )
@@ -193,6 +221,8 @@ class GetProductResponse200:
         language = _parse_language(d.pop("language"))
 
         enabled = d.pop("enabled")
+
+        taken_down = d.pop("takenDown")
 
         def _parse_sales_qty(data: object) -> int | None:
             if data is None:
@@ -260,6 +290,21 @@ class GetProductResponse200:
 
         images = _parse_images(d.pop("images"))
 
+        def _parse_fiscal(data: object) -> GetProductResponse200FiscalType0 | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                fiscal_type_0 = GetProductResponse200FiscalType0.from_dict(data)
+
+                return fiscal_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(GetProductResponse200FiscalType0 | None, data)
+
+        fiscal = _parse_fiscal(d.pop("fiscal"))
+
         created_at = d.pop("createdAt")
 
         updated_at = d.pop("updatedAt")
@@ -273,7 +318,14 @@ class GetProductResponse200:
 
             variants.append(variants_item)
 
-        image_asset_ids = d.pop("imageAssetIds", UNSET)
+        def _parse_image_asset_ids(data: object) -> Any | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Any | None | Unset, data)
+
+        image_asset_ids = _parse_image_asset_ids(d.pop("imageAssetIds", UNSET))
 
         get_product_response_200 = cls(
             id=id,
@@ -283,12 +335,14 @@ class GetProductResponse200:
             description=description,
             language=language,
             enabled=enabled,
+            taken_down=taken_down,
             sales_qty=sales_qty,
             type_=type_,
             category=category,
             external_reference=external_reference,
             warranty_days=warranty_days,
             images=images,
+            fiscal=fiscal,
             created_at=created_at,
             updated_at=updated_at,
             variants=variants,

@@ -16,10 +16,10 @@ T = TypeVar("T", bound="WebhookEventPayloadPayload")
 
 @_attrs_define
 class WebhookEventPayloadPayload:
-    """Conteúdo do evento; `object` é o recurso relacionado (campos variam por `type`).
+    """Event content; `object` is the related resource (fields vary by `type`).
 
     Attributes:
-        object_ (WebhookEventPayloadPayloadObject): Recurso associado ao evento.
+        object_ (WebhookEventPayloadPayloadObject): Resource attached to the event.
     """
 
     object_: WebhookEventPayloadPayloadObject

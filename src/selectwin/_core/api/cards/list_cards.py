@@ -23,7 +23,11 @@ def _get_kwargs(
     sort: ListCardsSort | Unset = ListCardsSort.ASCENDING,
     holderid: str | Unset = UNSET,
     id: str | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
+    if not isinstance(x_selectwin_account, Unset):
+        headers["X-Selectwin-Account"] = x_selectwin_account
 
     params: dict[str, Any] = {}
 
@@ -78,6 +82,7 @@ def _get_kwargs(
         "params": params,
     }
 
+    _kwargs["headers"] = headers
     return _kwargs
 
 
@@ -119,6 +124,7 @@ def sync_detailed(
     sort: ListCardsSort | Unset = ListCardsSort.ASCENDING,
     holderid: str | Unset = UNSET,
     id: str | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[ListCardsResponse200]:
     """List cards
 
@@ -133,6 +139,7 @@ def sync_detailed(
         sort (ListCardsSort | Unset):  Default: ListCardsSort.ASCENDING.
         holderid (str | Unset):
         id (str | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -153,6 +160,7 @@ def sync_detailed(
         sort=sort,
         holderid=holderid,
         id=id,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = client.get_httpx_client().request(
@@ -175,6 +183,7 @@ def sync(
     sort: ListCardsSort | Unset = ListCardsSort.ASCENDING,
     holderid: str | Unset = UNSET,
     id: str | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> ListCardsResponse200 | None:
     """List cards
 
@@ -189,6 +198,7 @@ def sync(
         sort (ListCardsSort | Unset):  Default: ListCardsSort.ASCENDING.
         holderid (str | Unset):
         id (str | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -210,6 +220,7 @@ def sync(
         sort=sort,
         holderid=holderid,
         id=id,
+        x_selectwin_account=x_selectwin_account,
     ).parsed
 
 
@@ -226,6 +237,7 @@ async def asyncio_detailed(
     sort: ListCardsSort | Unset = ListCardsSort.ASCENDING,
     holderid: str | Unset = UNSET,
     id: str | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[ListCardsResponse200]:
     """List cards
 
@@ -240,6 +252,7 @@ async def asyncio_detailed(
         sort (ListCardsSort | Unset):  Default: ListCardsSort.ASCENDING.
         holderid (str | Unset):
         id (str | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -260,6 +273,7 @@ async def asyncio_detailed(
         sort=sort,
         holderid=holderid,
         id=id,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -280,6 +294,7 @@ async def asyncio(
     sort: ListCardsSort | Unset = ListCardsSort.ASCENDING,
     holderid: str | Unset = UNSET,
     id: str | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> ListCardsResponse200 | None:
     """List cards
 
@@ -294,6 +309,7 @@ async def asyncio(
         sort (ListCardsSort | Unset):  Default: ListCardsSort.ASCENDING.
         holderid (str | Unset):
         id (str | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -316,5 +332,6 @@ async def asyncio(
             sort=sort,
             holderid=holderid,
             id=id,
+            x_selectwin_account=x_selectwin_account,
         )
     ).parsed

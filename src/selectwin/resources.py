@@ -14,11 +14,14 @@ from ._core.api import checkout as _tag_checkout
 from ._core.api import coupons as _tag_coupons
 from ._core.api import customers as _tag_customers
 from ._core.api import finance as _tag_finance
+from ._core.api import marketplace as _tag_marketplace
+from ._core.api import pricing as _tag_pricing
 from ._core.api import products as _tag_products
 from ._core.api import products_variants as _tag_products_variants
 from ._core.api import receivables as _tag_receivables
 from ._core.api import simulators as _tag_simulators
 from ._core.api import subscriptions as _tag_subscriptions
+from ._core.api import tokenization as _tag_tokenization
 from ._core.api import transactions as _tag_transactions
 from ._core.api import utils as _tag_utils
 from ._core.api import wallets as _tag_wallets
@@ -36,13 +39,17 @@ from ._core.api.cards import get_card as _op_cards__get_card
 from ._core.api.cards import list_cards as _op_cards__list_cards
 from ._core.api.checkout import create_checkout_payment_link as _op_checkout__create_checkout_payment_link
 from ._core.api.checkout import create_checkout_session as _op_checkout__create_checkout_session
+from ._core.api.checkout import create_checkout_telemetry_token as _op_checkout__create_checkout_telemetry_token
 from ._core.api.checkout import delete_checkout_payment_link as _op_checkout__delete_checkout_payment_link
 from ._core.api.checkout import delete_checkout_session as _op_checkout__delete_checkout_session
 from ._core.api.checkout import get_checkout_payment_link as _op_checkout__get_checkout_payment_link
 from ._core.api.checkout import get_checkout_session as _op_checkout__get_checkout_session
+from ._core.api.checkout import get_checkout_session_behavior as _op_checkout__get_checkout_session_behavior
 from ._core.api.checkout import list_checkout_payment_links as _op_checkout__list_checkout_payment_links
+from ._core.api.checkout import list_checkout_session_events as _op_checkout__list_checkout_session_events
 from ._core.api.checkout import list_checkout_sessions as _op_checkout__list_checkout_sessions
 from ._core.api.checkout import submit_checkout_payment as _op_checkout__submit_checkout_payment
+from ._core.api.checkout import test_checkout_payment_link as _op_checkout__test_checkout_payment_link
 from ._core.api.checkout import update_checkout_payment_link as _op_checkout__update_checkout_payment_link
 from ._core.api.checkout import update_checkout_payment_link_patch as _op_checkout__update_checkout_payment_link_patch
 from ._core.api.checkout import update_checkout_session as _op_checkout__update_checkout_session
@@ -59,8 +66,44 @@ from ._core.api.customers import get_customer as _op_customers__get_customer
 from ._core.api.customers import list_customers as _op_customers__list_customers
 from ._core.api.customers import update_customer as _op_customers__update_customer
 from ._core.api.customers import update_customer_put as _op_customers__update_customer_put
+from ._core.api.finance import create_debt_settlement as _op_finance__create_debt_settlement
 from ._core.api.finance import get_balance as _op_finance__get_balance
 from ._core.api.finance import list_balance_history as _op_finance__list_balance_history
+from ._core.api.finance import list_debt_settlements as _op_finance__list_debt_settlements
+from ._core.api.marketplace import assign_sub_account_plan as _op_marketplace__assign_sub_account_plan
+from ._core.api.marketplace import cancel_sub_account_closure_request as _op_marketplace__cancel_sub_account_closure_request
+from ._core.api.marketplace import confirm_kyc_document_upload as _op_marketplace__confirm_kyc_document_upload
+from ._core.api.marketplace import create_kyc_document_upload as _op_marketplace__create_kyc_document_upload
+from ._core.api.marketplace import create_marketplace_plan as _op_marketplace__create_marketplace_plan
+from ._core.api.marketplace import create_sub_account as _op_marketplace__create_sub_account
+from ._core.api.marketplace import create_sub_account_kyc_link as _op_marketplace__create_sub_account_kyc_link
+from ._core.api.marketplace import delete_marketplace_plan as _op_marketplace__delete_marketplace_plan
+from ._core.api.marketplace import get_kyc_document_requirements as _op_marketplace__get_kyc_document_requirements
+from ._core.api.marketplace import get_kyc_document_types as _op_marketplace__get_kyc_document_types
+from ._core.api.marketplace import get_marketplace_plan as _op_marketplace__get_marketplace_plan
+from ._core.api.marketplace import get_marketplace_status as _op_marketplace__get_marketplace_status
+from ._core.api.marketplace import get_sub_account as _op_marketplace__get_sub_account
+from ._core.api.marketplace import get_sub_account_closure_request as _op_marketplace__get_sub_account_closure_request
+from ._core.api.marketplace import get_sub_account_kyc_link as _op_marketplace__get_sub_account_kyc_link
+from ._core.api.marketplace import get_sub_account_onboarding as _op_marketplace__get_sub_account_onboarding
+from ._core.api.marketplace import list_marketplace_plans as _op_marketplace__list_marketplace_plans
+from ._core.api.marketplace import list_sub_accounts as _op_marketplace__list_sub_accounts
+from ._core.api.marketplace import preview_kyc_link as _op_marketplace__preview_kyc_link
+from ._core.api.marketplace import reinstate_sub_account as _op_marketplace__reinstate_sub_account
+from ._core.api.marketplace import request_sub_account_closure as _op_marketplace__request_sub_account_closure
+from ._core.api.marketplace import revoke_sub_account_kyc_link as _op_marketplace__revoke_sub_account_kyc_link
+from ._core.api.marketplace import submit_kyc_step_1 as _op_marketplace__submit_kyc_step_1
+from ._core.api.marketplace import submit_kyc_step_2 as _op_marketplace__submit_kyc_step_2
+from ._core.api.marketplace import submit_kyc_step_3 as _op_marketplace__submit_kyc_step_3
+from ._core.api.marketplace import submit_kyc_step_4 as _op_marketplace__submit_kyc_step_4
+from ._core.api.marketplace import submit_kyc_step_5 as _op_marketplace__submit_kyc_step_5
+from ._core.api.marketplace import submit_kyc_step_6 as _op_marketplace__submit_kyc_step_6
+from ._core.api.marketplace import suspend_sub_account as _op_marketplace__suspend_sub_account
+from ._core.api.marketplace import update_marketplace_plan as _op_marketplace__update_marketplace_plan
+from ._core.api.marketplace import update_sub_account as _op_marketplace__update_sub_account
+from ._core.api.marketplace import validate_kyc_invite_code as _op_marketplace__validate_kyc_invite_code
+from ._core.api.marketplace import view_kyc_onboarding as _op_marketplace__view_kyc_onboarding
+from ._core.api.pricing import get_public_pricing as _op_pricing__get_public_pricing
 from ._core.api.products import create_product as _op_products__create_product
 from ._core.api.products import delete_product as _op_products__delete_product
 from ._core.api.products import get_product as _op_products__get_product
@@ -78,6 +121,7 @@ from ._core.api.products_variants import update_product_variant as _op_products_
 from ._core.api.products_variants import update_product_variant_put as _op_products_variants__update_product_variant_put
 from ._core.api.receivables import get_receivable as _op_receivables__get_receivable
 from ._core.api.receivables import list_receivables as _op_receivables__list_receivables
+from ._core.api.receivables import receivables_schedule as _op_receivables__receivables_schedule
 from ._core.api.simulators import simulate_installment as _op_simulators__simulate_installment
 from ._core.api.simulators import simulate_installments as _op_simulators__simulate_installments
 from ._core.api.simulators import simulate_payment_methods as _op_simulators__simulate_payment_methods
@@ -103,16 +147,25 @@ from ._core.api.subscriptions import remove_subscription_item as _op_subscriptio
 from ._core.api.subscriptions import remove_subscription_split as _op_subscriptions__remove_subscription_split
 from ._core.api.subscriptions import remove_subscription_threshold as _op_subscriptions__remove_subscription_threshold
 from ._core.api.subscriptions import renew_subscription_cycle as _op_subscriptions__renew_subscription_cycle
+from ._core.api.subscriptions import request_subscription_card_update as _op_subscriptions__request_subscription_card_update
 from ._core.api.subscriptions import resume_subscription as _op_subscriptions__resume_subscription
 from ._core.api.subscriptions import update_subscription_item as _op_subscriptions__update_subscription_item
 from ._core.api.subscriptions import update_subscription_item_put as _op_subscriptions__update_subscription_item_put
 from ._core.api.subscriptions import update_subscription_split as _op_subscriptions__update_subscription_split
 from ._core.api.subscriptions import update_subscription_split_put as _op_subscriptions__update_subscription_split_put
+from ._core.api.tokenization import get_tokenization_config as _op_tokenization__get_tokenization_config
+from ._core.api.tokenization import tokenize_browser_card as _op_tokenization__tokenize_browser_card
+from ._core.api.transactions import add_dispute_evidence as _op_transactions__add_dispute_evidence
+from ._core.api.transactions import cancel_transaction as _op_transactions__cancel_transaction
 from ._core.api.transactions import capture_transaction as _op_transactions__capture_transaction
 from ._core.api.transactions import create_transaction as _op_transactions__create_transaction
+from ._core.api.transactions import get_dispute as _op_transactions__get_dispute
 from ._core.api.transactions import get_transaction as _op_transactions__get_transaction
+from ._core.api.transactions import list_disputes as _op_transactions__list_disputes
+from ._core.api.transactions import list_transaction_refunds as _op_transactions__list_transaction_refunds
 from ._core.api.transactions import list_transactions as _op_transactions__list_transactions
 from ._core.api.transactions import refund_transaction as _op_transactions__refund_transaction
+from ._core.api.transactions import search_transactions as _op_transactions__search_transactions
 from ._core.api.transactions import submit_transaction_dispute as _op_transactions__submit_transaction_dispute
 from ._core.api.utils import utils_card_bin_validation as _op_utils__utils_card_bin_validation
 from ._core.api.utils import utils_company_types as _op_utils__utils_company_types
@@ -145,10 +198,13 @@ from ._core.api.withdrawals import create_withdrawal as _op_withdrawals__create_
 from ._core.api.withdrawals import get_withdrawal as _op_withdrawals__get_withdrawal
 from ._core.api.withdrawals import list_withdrawals as _op_withdrawals__list_withdrawals
 from ._core.models import (
+    AddDisputeEvidenceBody,
     AddSubscriptionItemBody,
     AddSubscriptionSplitBody,
     AddSubscriptionThresholdBody,
+    AssignSubAccountPlanBody,
     CancelSubscriptionBody,
+    CancelTransactionBody,
     CaptureTransactionBody,
     CreateAddressBody,
     CreateCardBody,
@@ -156,8 +212,11 @@ from ._core.models import (
     CreateCheckoutSessionBody,
     CreateCouponBody,
     CreateCustomerBody,
+    CreateKycDocumentUploadBody,
+    CreateMarketplacePlanBody,
     CreateProductBody,
     CreateProductVariantBody,
+    CreateSubAccountBody,
     CreateSubscriptionBody,
     CreateTransactionBody,
     CreateWalletBody,
@@ -166,9 +225,19 @@ from ._core.models import (
     PatchCouponBody,
     RecordSubscriptionUsageBody,
     RefundTransactionBody,
+    RequestSubAccountClosureBody,
+    SearchTransactionsBody,
     SubmitCheckoutPaymentBody,
+    SubmitKycStep1Body,
+    SubmitKycStep2BodyType0,
+    SubmitKycStep3Body,
+    SubmitKycStep4Body,
+    SubmitKycStep5Body,
+    SubmitKycStep6Body,
     SubmitTransactionDisputeBody,
-    TestWebhookEndpointBodyType1,
+    SuspendSubAccountBody,
+    TestWebhookEndpointBody,
+    TokenizeBrowserCardBody,
     UpdateAddressBody,
     UpdateAddressPatchBody,
     UpdateCheckoutPaymentLinkBody,
@@ -177,16 +246,19 @@ from ._core.models import (
     UpdateCouponBody,
     UpdateCustomerBody,
     UpdateCustomerPutBody,
+    UpdateMarketplacePlanBody,
     UpdateProductBody,
     UpdateProductPutBody,
     UpdateProductVariantBody,
     UpdateProductVariantPutBody,
+    UpdateSubAccountBody,
     UpdateSubscriptionItemBody,
     UpdateSubscriptionItemPutBody,
     UpdateSubscriptionSplitBody,
     UpdateSubscriptionSplitPutBody,
     UpdateWebhookEndpointBody,
     ValidateCouponBody,
+    ValidateKycInviteCodeBody,
 )
 
 
@@ -254,6 +326,9 @@ class CheckoutNamespace:
     def create_session(self, body):
         return call(_op_checkout__create_checkout_session.sync, client=self._c, body=as_model(body, CreateCheckoutSessionBody))
 
+    def create_telemetry_token(self, id):
+        return call(_op_checkout__create_checkout_telemetry_token.sync, client=self._c, session_id=id)
+
     def delete_payment_link(self, id):
         return call(_op_checkout__delete_checkout_payment_link.sync, client=self._c, payment_link_id=id)
 
@@ -266,9 +341,15 @@ class CheckoutNamespace:
     def retrieve_session(self, id):
         return call(_op_checkout__get_checkout_session.sync, client=self._c, session_id=id)
 
+    def retrieve_session_behavior(self, id):
+        return call(_op_checkout__get_checkout_session_behavior.sync, client=self._c, session_id=id)
+
     def list_payment_links(self, **params):
         """`_op_checkout__list_checkout_payment_links` — paginated (sync)."""
         return SyncPager(lambda **p: call(_op_checkout__list_checkout_payment_links.sync, client=self._c, **p), params)
+
+    def list_session_events(self, id):
+        return call(_op_checkout__list_checkout_session_events.sync, client=self._c, session_id=id)
 
     def list_sessions(self, **params):
         """`_op_checkout__list_checkout_sessions` — paginated (sync)."""
@@ -276,6 +357,9 @@ class CheckoutNamespace:
 
     def submit_payment(self, id, body):
         return call(_op_checkout__submit_checkout_payment.sync, client=self._c, session_id=id, body=as_model(body, SubmitCheckoutPaymentBody))
+
+    def test_payment_link(self, id):
+        return call(_op_checkout__test_checkout_payment_link.sync, client=self._c, payment_link_id=id)
 
     def update_payment_link(self, id, body):
         return call(_op_checkout__update_checkout_payment_link.sync, client=self._c, payment_link_id=id, body=as_model(body, UpdateCheckoutPaymentLinkBody))
@@ -354,12 +438,156 @@ class FinanceNamespace:
     def client(self):
         return self._c
 
+    def create_debt_settlement(self, **kwargs):
+        return call(_op_finance__create_debt_settlement.sync, client=self._c, **kwargs)
+
     def retrieve_balance(self, **kwargs):
         return call(_op_finance__get_balance.sync, client=self._c, **kwargs)
 
     def list_balance_history(self, **params):
         """`_op_finance__list_balance_history` — paginated (sync)."""
         return SyncPager(lambda **p: call(_op_finance__list_balance_history.sync, client=self._c, **p), params)
+
+    def list_debt_settlements(self, **params):
+        """`_op_finance__list_debt_settlements` — paginated (sync)."""
+        return SyncPager(lambda **p: call(_op_finance__list_debt_settlements.sync, client=self._c, **p), params)
+
+
+class MarketplaceNamespace:
+    raw = _tag_marketplace
+    def __init__(self, client):
+        self._c = client
+    @property
+    def client(self):
+        return self._c
+
+    def assign_sub_account_plan(self, id, body):
+        return call(_op_marketplace__assign_sub_account_plan.sync, client=self._c, company_id=id, body=as_model(body, AssignSubAccountPlanBody))
+
+    def cancel_sub_account_closure_request(self, id):
+        return call(_op_marketplace__cancel_sub_account_closure_request.sync, client=self._c, company_id=id)
+
+    def confirm_kyc_document_upload(self, **kwargs):
+        return call(_op_marketplace__confirm_kyc_document_upload.sync, client=self._c, **kwargs)
+
+    def create_kyc_document_upload(self, **kwargs):
+        if isinstance(kwargs.get("body"), dict):
+            kwargs['body'] = as_model(kwargs['body'], CreateKycDocumentUploadBody)
+        return call(_op_marketplace__create_kyc_document_upload.sync, client=self._c, **kwargs)
+
+    def create_plan(self, body):
+        return call(_op_marketplace__create_marketplace_plan.sync, client=self._c, body=as_model(body, CreateMarketplacePlanBody))
+
+    def create_sub_account(self, body):
+        return call(_op_marketplace__create_sub_account.sync, client=self._c, body=as_model(body, CreateSubAccountBody))
+
+    def create_sub_account_kyc_link(self, id):
+        return call(_op_marketplace__create_sub_account_kyc_link.sync, client=self._c, company_id=id)
+
+    def delete_plan(self, id):
+        return call(_op_marketplace__delete_marketplace_plan.sync, client=self._c, plan_id=id)
+
+    def retrieve_kyc_document_requirements(self, **kwargs):
+        return call(_op_marketplace__get_kyc_document_requirements.sync, client=self._c, **kwargs)
+
+    def retrieve_kyc_document_types(self, **kwargs):
+        return call(_op_marketplace__get_kyc_document_types.sync, client=self._c, **kwargs)
+
+    def retrieve_plan(self, id):
+        return call(_op_marketplace__get_marketplace_plan.sync, client=self._c, plan_id=id)
+
+    def retrieve_status(self, **kwargs):
+        return call(_op_marketplace__get_marketplace_status.sync, client=self._c, **kwargs)
+
+    def retrieve_sub_account(self, id):
+        return call(_op_marketplace__get_sub_account.sync, client=self._c, company_id=id)
+
+    def retrieve_sub_account_closure_request(self, id):
+        return call(_op_marketplace__get_sub_account_closure_request.sync, client=self._c, company_id=id)
+
+    def retrieve_sub_account_kyc_link(self, id):
+        return call(_op_marketplace__get_sub_account_kyc_link.sync, client=self._c, company_id=id)
+
+    def retrieve_sub_account_onboarding(self, id):
+        return call(_op_marketplace__get_sub_account_onboarding.sync, client=self._c, company_id=id)
+
+    def list_plans(self, **kwargs):
+        return call(_op_marketplace__list_marketplace_plans.sync, client=self._c, **kwargs)
+
+    def list_sub_accounts(self, **params):
+        """`_op_marketplace__list_sub_accounts` — paginated (sync)."""
+        return SyncPager(lambda **p: call(_op_marketplace__list_sub_accounts.sync, client=self._c, **p), params)
+
+    def preview_kyc_link(self, **kwargs):
+        return call(_op_marketplace__preview_kyc_link.sync, client=self._c, **kwargs)
+
+    def reinstate_sub_account(self, id):
+        return call(_op_marketplace__reinstate_sub_account.sync, client=self._c, company_id=id)
+
+    def request_sub_account_closure(self, id, body):
+        return call(_op_marketplace__request_sub_account_closure.sync, client=self._c, company_id=id, body=as_model(body, RequestSubAccountClosureBody))
+
+    def revoke_sub_account_kyc_link(self, id):
+        return call(_op_marketplace__revoke_sub_account_kyc_link.sync, client=self._c, company_id=id)
+
+    def submit_kyc_step_1(self, **kwargs):
+        if isinstance(kwargs.get("body"), dict):
+            kwargs['body'] = as_model(kwargs['body'], SubmitKycStep1Body)
+        return call(_op_marketplace__submit_kyc_step_1.sync, client=self._c, **kwargs)
+
+    def submit_kyc_step_2(self, **kwargs):
+        if isinstance(kwargs.get("body"), dict):
+            kwargs['body'] = as_model(kwargs['body'], SubmitKycStep2BodyType0)
+        return call(_op_marketplace__submit_kyc_step_2.sync, client=self._c, **kwargs)
+
+    def submit_kyc_step_3(self, **kwargs):
+        if isinstance(kwargs.get("body"), dict):
+            kwargs['body'] = as_model(kwargs['body'], SubmitKycStep3Body)
+        return call(_op_marketplace__submit_kyc_step_3.sync, client=self._c, **kwargs)
+
+    def submit_kyc_step_4(self, **kwargs):
+        if isinstance(kwargs.get("body"), dict):
+            kwargs['body'] = as_model(kwargs['body'], SubmitKycStep4Body)
+        return call(_op_marketplace__submit_kyc_step_4.sync, client=self._c, **kwargs)
+
+    def submit_kyc_step_5(self, **kwargs):
+        if isinstance(kwargs.get("body"), dict):
+            kwargs['body'] = as_model(kwargs['body'], SubmitKycStep5Body)
+        return call(_op_marketplace__submit_kyc_step_5.sync, client=self._c, **kwargs)
+
+    def submit_kyc_step_6(self, **kwargs):
+        if isinstance(kwargs.get("body"), dict):
+            kwargs['body'] = as_model(kwargs['body'], SubmitKycStep6Body)
+        return call(_op_marketplace__submit_kyc_step_6.sync, client=self._c, **kwargs)
+
+    def suspend_sub_account(self, id, body):
+        return call(_op_marketplace__suspend_sub_account.sync, client=self._c, company_id=id, body=as_model(body, SuspendSubAccountBody))
+
+    def update_plan(self, id, body):
+        return call(_op_marketplace__update_marketplace_plan.sync, client=self._c, plan_id=id, body=as_model(body, UpdateMarketplacePlanBody))
+
+    def update_sub_account(self, id, body):
+        return call(_op_marketplace__update_sub_account.sync, client=self._c, company_id=id, body=as_model(body, UpdateSubAccountBody))
+
+    def validate_kyc_invite_code(self, **kwargs):
+        if isinstance(kwargs.get("body"), dict):
+            kwargs['body'] = as_model(kwargs['body'], ValidateKycInviteCodeBody)
+        return call(_op_marketplace__validate_kyc_invite_code.sync, client=self._c, **kwargs)
+
+    def view_kyc_onboarding(self, **kwargs):
+        return call(_op_marketplace__view_kyc_onboarding.sync, client=self._c, **kwargs)
+
+
+class PricingNamespace:
+    raw = _tag_pricing
+    def __init__(self, client):
+        self._c = client
+    @property
+    def client(self):
+        return self._c
+
+    def retrieve_public(self, **kwargs):
+        return call(_op_pricing__get_public_pricing.sync, client=self._c, **kwargs)
 
 
 class ProductsNamespace:
@@ -445,6 +673,9 @@ class ReceivablesNamespace:
     def list(self, **params):
         """`_op_receivables__list_receivables` — paginated (sync)."""
         return SyncPager(lambda **p: call(_op_receivables__list_receivables.sync, client=self._c, **p), params)
+
+    def receivables_schedule(self, **kwargs):
+        return call(_op_receivables__receivables_schedule.sync, client=self._c, **kwargs)
 
 
 class SimulatorsNamespace:
@@ -542,6 +773,9 @@ class SubscriptionsNamespace:
     def renew_cycle(self, id):
         return call(_op_subscriptions__renew_subscription_cycle.sync, client=self._c, subscription_id=id)
 
+    def request_card_update(self, id):
+        return call(_op_subscriptions__request_subscription_card_update.sync, client=self._c, subscription_id=id)
+
     def resume(self, id):
         return call(_op_subscriptions__resume_subscription.sync, client=self._c, subscription_id=id)
 
@@ -566,6 +800,23 @@ class SubscriptionsNamespace:
         return call(_op_subscriptions__update_subscription_split_put.sync, client=self._c, **kwargs)
 
 
+class TokenizationNamespace:
+    raw = _tag_tokenization
+    def __init__(self, client):
+        self._c = client
+    @property
+    def client(self):
+        return self._c
+
+    def retrieve_config(self, **kwargs):
+        return call(_op_tokenization__get_tokenization_config.sync, client=self._c, **kwargs)
+
+    def tokenize_browser_card(self, **kwargs):
+        if isinstance(kwargs.get("body"), dict):
+            kwargs['body'] = as_model(kwargs['body'], TokenizeBrowserCardBody)
+        return call(_op_tokenization__tokenize_browser_card.sync, client=self._c, **kwargs)
+
+
 class TransactionsNamespace:
     raw = _tag_transactions
     def __init__(self, client):
@@ -574,14 +825,30 @@ class TransactionsNamespace:
     def client(self):
         return self._c
 
+    def add_dispute_evidence(self, id, body):
+        return call(_op_transactions__add_dispute_evidence.sync, client=self._c, dispute_id=id, body=as_model(body, AddDisputeEvidenceBody))
+
+    def cancel(self, id, body):
+        return call(_op_transactions__cancel_transaction.sync, client=self._c, transaction_id=id, body=as_model(body, CancelTransactionBody))
+
     def capture(self, id, body):
         return call(_op_transactions__capture_transaction.sync, client=self._c, transaction_id=id, body=as_model(body, CaptureTransactionBody))
 
     def create(self, body):
         return call(_op_transactions__create_transaction.sync, client=self._c, body=as_model(body, CreateTransactionBody))
 
+    def retrieve_dispute(self, id):
+        return call(_op_transactions__get_dispute.sync, client=self._c, dispute_id=id)
+
     def retrieve(self, id):
         return call(_op_transactions__get_transaction.sync, client=self._c, transaction_id=id)
+
+    def list_disputes(self, **params):
+        """`_op_transactions__list_disputes` — paginated (sync)."""
+        return SyncPager(lambda **p: call(_op_transactions__list_disputes.sync, client=self._c, **p), params)
+
+    def list_refunds(self, id):
+        return call(_op_transactions__list_transaction_refunds.sync, client=self._c, transaction_id=id)
 
     def list(self, **params):
         """`_op_transactions__list_transactions` — paginated (sync)."""
@@ -589,6 +856,9 @@ class TransactionsNamespace:
 
     def refund(self, id, body):
         return call(_op_transactions__refund_transaction.sync, client=self._c, transaction_id=id, body=as_model(body, RefundTransactionBody))
+
+    def search(self, body):
+        return call(_op_transactions__search_transactions.sync, client=self._c, body=as_model(body, SearchTransactionsBody))
 
     def submit_dispute(self, id, body):
         return call(_op_transactions__submit_transaction_dispute.sync, client=self._c, transaction_id=id, body=as_model(body, SubmitTransactionDisputeBody))
@@ -701,7 +971,7 @@ class WebhooksNamespace:
 
     def test_endpoint(self, **kwargs):
         if isinstance(kwargs.get("body"), dict):
-            kwargs['body'] = as_model(kwargs['body'], TestWebhookEndpointBodyType1)
+            kwargs['body'] = as_model(kwargs['body'], TestWebhookEndpointBody)
         return call(_op_webhooks__test_webhook_endpoint.sync, client=self._c, **kwargs)
 
     def update_endpoint(self, **kwargs):
@@ -793,6 +1063,9 @@ class AsyncCheckoutNamespace:
     async def create_session(self, body):
         return await acall(_op_checkout__create_checkout_session.asyncio, client=self._c, body=as_model(body, CreateCheckoutSessionBody))
 
+    async def create_telemetry_token(self, id):
+        return await acall(_op_checkout__create_checkout_telemetry_token.asyncio, client=self._c, session_id=id)
+
     async def delete_payment_link(self, id):
         return await acall(_op_checkout__delete_checkout_payment_link.asyncio, client=self._c, payment_link_id=id)
 
@@ -805,9 +1078,15 @@ class AsyncCheckoutNamespace:
     async def retrieve_session(self, id):
         return await acall(_op_checkout__get_checkout_session.asyncio, client=self._c, session_id=id)
 
+    async def retrieve_session_behavior(self, id):
+        return await acall(_op_checkout__get_checkout_session_behavior.asyncio, client=self._c, session_id=id)
+
     def list_payment_links(self, **params):
         """`_op_checkout__list_checkout_payment_links` — paginated (async)."""
         return AsyncPager(lambda **p: acall(_op_checkout__list_checkout_payment_links.asyncio, client=self._c, **p), params)
+
+    async def list_session_events(self, id):
+        return await acall(_op_checkout__list_checkout_session_events.asyncio, client=self._c, session_id=id)
 
     def list_sessions(self, **params):
         """`_op_checkout__list_checkout_sessions` — paginated (async)."""
@@ -815,6 +1094,9 @@ class AsyncCheckoutNamespace:
 
     async def submit_payment(self, id, body):
         return await acall(_op_checkout__submit_checkout_payment.asyncio, client=self._c, session_id=id, body=as_model(body, SubmitCheckoutPaymentBody))
+
+    async def test_payment_link(self, id):
+        return await acall(_op_checkout__test_checkout_payment_link.asyncio, client=self._c, payment_link_id=id)
 
     async def update_payment_link(self, id, body):
         return await acall(_op_checkout__update_checkout_payment_link.asyncio, client=self._c, payment_link_id=id, body=as_model(body, UpdateCheckoutPaymentLinkBody))
@@ -893,12 +1175,156 @@ class AsyncFinanceNamespace:
     def client(self):
         return self._c
 
+    async def create_debt_settlement(self, **kwargs):
+        return await acall(_op_finance__create_debt_settlement.asyncio, client=self._c, **kwargs)
+
     async def retrieve_balance(self, **kwargs):
         return await acall(_op_finance__get_balance.asyncio, client=self._c, **kwargs)
 
     def list_balance_history(self, **params):
         """`_op_finance__list_balance_history` — paginated (async)."""
         return AsyncPager(lambda **p: acall(_op_finance__list_balance_history.asyncio, client=self._c, **p), params)
+
+    def list_debt_settlements(self, **params):
+        """`_op_finance__list_debt_settlements` — paginated (async)."""
+        return AsyncPager(lambda **p: acall(_op_finance__list_debt_settlements.asyncio, client=self._c, **p), params)
+
+
+class AsyncMarketplaceNamespace:
+    raw = _tag_marketplace
+    def __init__(self, client):
+        self._c = client
+    @property
+    def client(self):
+        return self._c
+
+    async def assign_sub_account_plan(self, id, body):
+        return await acall(_op_marketplace__assign_sub_account_plan.asyncio, client=self._c, company_id=id, body=as_model(body, AssignSubAccountPlanBody))
+
+    async def cancel_sub_account_closure_request(self, id):
+        return await acall(_op_marketplace__cancel_sub_account_closure_request.asyncio, client=self._c, company_id=id)
+
+    async def confirm_kyc_document_upload(self, **kwargs):
+        return await acall(_op_marketplace__confirm_kyc_document_upload.asyncio, client=self._c, **kwargs)
+
+    async def create_kyc_document_upload(self, **kwargs):
+        if isinstance(kwargs.get("body"), dict):
+            kwargs['body'] = as_model(kwargs['body'], CreateKycDocumentUploadBody)
+        return await acall(_op_marketplace__create_kyc_document_upload.asyncio, client=self._c, **kwargs)
+
+    async def create_plan(self, body):
+        return await acall(_op_marketplace__create_marketplace_plan.asyncio, client=self._c, body=as_model(body, CreateMarketplacePlanBody))
+
+    async def create_sub_account(self, body):
+        return await acall(_op_marketplace__create_sub_account.asyncio, client=self._c, body=as_model(body, CreateSubAccountBody))
+
+    async def create_sub_account_kyc_link(self, id):
+        return await acall(_op_marketplace__create_sub_account_kyc_link.asyncio, client=self._c, company_id=id)
+
+    async def delete_plan(self, id):
+        return await acall(_op_marketplace__delete_marketplace_plan.asyncio, client=self._c, plan_id=id)
+
+    async def retrieve_kyc_document_requirements(self, **kwargs):
+        return await acall(_op_marketplace__get_kyc_document_requirements.asyncio, client=self._c, **kwargs)
+
+    async def retrieve_kyc_document_types(self, **kwargs):
+        return await acall(_op_marketplace__get_kyc_document_types.asyncio, client=self._c, **kwargs)
+
+    async def retrieve_plan(self, id):
+        return await acall(_op_marketplace__get_marketplace_plan.asyncio, client=self._c, plan_id=id)
+
+    async def retrieve_status(self, **kwargs):
+        return await acall(_op_marketplace__get_marketplace_status.asyncio, client=self._c, **kwargs)
+
+    async def retrieve_sub_account(self, id):
+        return await acall(_op_marketplace__get_sub_account.asyncio, client=self._c, company_id=id)
+
+    async def retrieve_sub_account_closure_request(self, id):
+        return await acall(_op_marketplace__get_sub_account_closure_request.asyncio, client=self._c, company_id=id)
+
+    async def retrieve_sub_account_kyc_link(self, id):
+        return await acall(_op_marketplace__get_sub_account_kyc_link.asyncio, client=self._c, company_id=id)
+
+    async def retrieve_sub_account_onboarding(self, id):
+        return await acall(_op_marketplace__get_sub_account_onboarding.asyncio, client=self._c, company_id=id)
+
+    async def list_plans(self, **kwargs):
+        return await acall(_op_marketplace__list_marketplace_plans.asyncio, client=self._c, **kwargs)
+
+    def list_sub_accounts(self, **params):
+        """`_op_marketplace__list_sub_accounts` — paginated (async)."""
+        return AsyncPager(lambda **p: acall(_op_marketplace__list_sub_accounts.asyncio, client=self._c, **p), params)
+
+    async def preview_kyc_link(self, **kwargs):
+        return await acall(_op_marketplace__preview_kyc_link.asyncio, client=self._c, **kwargs)
+
+    async def reinstate_sub_account(self, id):
+        return await acall(_op_marketplace__reinstate_sub_account.asyncio, client=self._c, company_id=id)
+
+    async def request_sub_account_closure(self, id, body):
+        return await acall(_op_marketplace__request_sub_account_closure.asyncio, client=self._c, company_id=id, body=as_model(body, RequestSubAccountClosureBody))
+
+    async def revoke_sub_account_kyc_link(self, id):
+        return await acall(_op_marketplace__revoke_sub_account_kyc_link.asyncio, client=self._c, company_id=id)
+
+    async def submit_kyc_step_1(self, **kwargs):
+        if isinstance(kwargs.get("body"), dict):
+            kwargs['body'] = as_model(kwargs['body'], SubmitKycStep1Body)
+        return await acall(_op_marketplace__submit_kyc_step_1.asyncio, client=self._c, **kwargs)
+
+    async def submit_kyc_step_2(self, **kwargs):
+        if isinstance(kwargs.get("body"), dict):
+            kwargs['body'] = as_model(kwargs['body'], SubmitKycStep2BodyType0)
+        return await acall(_op_marketplace__submit_kyc_step_2.asyncio, client=self._c, **kwargs)
+
+    async def submit_kyc_step_3(self, **kwargs):
+        if isinstance(kwargs.get("body"), dict):
+            kwargs['body'] = as_model(kwargs['body'], SubmitKycStep3Body)
+        return await acall(_op_marketplace__submit_kyc_step_3.asyncio, client=self._c, **kwargs)
+
+    async def submit_kyc_step_4(self, **kwargs):
+        if isinstance(kwargs.get("body"), dict):
+            kwargs['body'] = as_model(kwargs['body'], SubmitKycStep4Body)
+        return await acall(_op_marketplace__submit_kyc_step_4.asyncio, client=self._c, **kwargs)
+
+    async def submit_kyc_step_5(self, **kwargs):
+        if isinstance(kwargs.get("body"), dict):
+            kwargs['body'] = as_model(kwargs['body'], SubmitKycStep5Body)
+        return await acall(_op_marketplace__submit_kyc_step_5.asyncio, client=self._c, **kwargs)
+
+    async def submit_kyc_step_6(self, **kwargs):
+        if isinstance(kwargs.get("body"), dict):
+            kwargs['body'] = as_model(kwargs['body'], SubmitKycStep6Body)
+        return await acall(_op_marketplace__submit_kyc_step_6.asyncio, client=self._c, **kwargs)
+
+    async def suspend_sub_account(self, id, body):
+        return await acall(_op_marketplace__suspend_sub_account.asyncio, client=self._c, company_id=id, body=as_model(body, SuspendSubAccountBody))
+
+    async def update_plan(self, id, body):
+        return await acall(_op_marketplace__update_marketplace_plan.asyncio, client=self._c, plan_id=id, body=as_model(body, UpdateMarketplacePlanBody))
+
+    async def update_sub_account(self, id, body):
+        return await acall(_op_marketplace__update_sub_account.asyncio, client=self._c, company_id=id, body=as_model(body, UpdateSubAccountBody))
+
+    async def validate_kyc_invite_code(self, **kwargs):
+        if isinstance(kwargs.get("body"), dict):
+            kwargs['body'] = as_model(kwargs['body'], ValidateKycInviteCodeBody)
+        return await acall(_op_marketplace__validate_kyc_invite_code.asyncio, client=self._c, **kwargs)
+
+    async def view_kyc_onboarding(self, **kwargs):
+        return await acall(_op_marketplace__view_kyc_onboarding.asyncio, client=self._c, **kwargs)
+
+
+class AsyncPricingNamespace:
+    raw = _tag_pricing
+    def __init__(self, client):
+        self._c = client
+    @property
+    def client(self):
+        return self._c
+
+    async def retrieve_public(self, **kwargs):
+        return await acall(_op_pricing__get_public_pricing.asyncio, client=self._c, **kwargs)
 
 
 class AsyncProductsNamespace:
@@ -984,6 +1410,9 @@ class AsyncReceivablesNamespace:
     def list(self, **params):
         """`_op_receivables__list_receivables` — paginated (async)."""
         return AsyncPager(lambda **p: acall(_op_receivables__list_receivables.asyncio, client=self._c, **p), params)
+
+    async def receivables_schedule(self, **kwargs):
+        return await acall(_op_receivables__receivables_schedule.asyncio, client=self._c, **kwargs)
 
 
 class AsyncSimulatorsNamespace:
@@ -1081,6 +1510,9 @@ class AsyncSubscriptionsNamespace:
     async def renew_cycle(self, id):
         return await acall(_op_subscriptions__renew_subscription_cycle.asyncio, client=self._c, subscription_id=id)
 
+    async def request_card_update(self, id):
+        return await acall(_op_subscriptions__request_subscription_card_update.asyncio, client=self._c, subscription_id=id)
+
     async def resume(self, id):
         return await acall(_op_subscriptions__resume_subscription.asyncio, client=self._c, subscription_id=id)
 
@@ -1105,6 +1537,23 @@ class AsyncSubscriptionsNamespace:
         return await acall(_op_subscriptions__update_subscription_split_put.asyncio, client=self._c, **kwargs)
 
 
+class AsyncTokenizationNamespace:
+    raw = _tag_tokenization
+    def __init__(self, client):
+        self._c = client
+    @property
+    def client(self):
+        return self._c
+
+    async def retrieve_config(self, **kwargs):
+        return await acall(_op_tokenization__get_tokenization_config.asyncio, client=self._c, **kwargs)
+
+    async def tokenize_browser_card(self, **kwargs):
+        if isinstance(kwargs.get("body"), dict):
+            kwargs['body'] = as_model(kwargs['body'], TokenizeBrowserCardBody)
+        return await acall(_op_tokenization__tokenize_browser_card.asyncio, client=self._c, **kwargs)
+
+
 class AsyncTransactionsNamespace:
     raw = _tag_transactions
     def __init__(self, client):
@@ -1113,14 +1562,30 @@ class AsyncTransactionsNamespace:
     def client(self):
         return self._c
 
+    async def add_dispute_evidence(self, id, body):
+        return await acall(_op_transactions__add_dispute_evidence.asyncio, client=self._c, dispute_id=id, body=as_model(body, AddDisputeEvidenceBody))
+
+    async def cancel(self, id, body):
+        return await acall(_op_transactions__cancel_transaction.asyncio, client=self._c, transaction_id=id, body=as_model(body, CancelTransactionBody))
+
     async def capture(self, id, body):
         return await acall(_op_transactions__capture_transaction.asyncio, client=self._c, transaction_id=id, body=as_model(body, CaptureTransactionBody))
 
     async def create(self, body):
         return await acall(_op_transactions__create_transaction.asyncio, client=self._c, body=as_model(body, CreateTransactionBody))
 
+    async def retrieve_dispute(self, id):
+        return await acall(_op_transactions__get_dispute.asyncio, client=self._c, dispute_id=id)
+
     async def retrieve(self, id):
         return await acall(_op_transactions__get_transaction.asyncio, client=self._c, transaction_id=id)
+
+    def list_disputes(self, **params):
+        """`_op_transactions__list_disputes` — paginated (async)."""
+        return AsyncPager(lambda **p: acall(_op_transactions__list_disputes.asyncio, client=self._c, **p), params)
+
+    async def list_refunds(self, id):
+        return await acall(_op_transactions__list_transaction_refunds.asyncio, client=self._c, transaction_id=id)
 
     def list(self, **params):
         """`_op_transactions__list_transactions` — paginated (async)."""
@@ -1128,6 +1593,9 @@ class AsyncTransactionsNamespace:
 
     async def refund(self, id, body):
         return await acall(_op_transactions__refund_transaction.asyncio, client=self._c, transaction_id=id, body=as_model(body, RefundTransactionBody))
+
+    async def search(self, body):
+        return await acall(_op_transactions__search_transactions.asyncio, client=self._c, body=as_model(body, SearchTransactionsBody))
 
     async def submit_dispute(self, id, body):
         return await acall(_op_transactions__submit_transaction_dispute.asyncio, client=self._c, transaction_id=id, body=as_model(body, SubmitTransactionDisputeBody))
@@ -1240,7 +1708,7 @@ class AsyncWebhooksNamespace:
 
     async def test_endpoint(self, **kwargs):
         if isinstance(kwargs.get("body"), dict):
-            kwargs['body'] = as_model(kwargs['body'], TestWebhookEndpointBodyType1)
+            kwargs['body'] = as_model(kwargs['body'], TestWebhookEndpointBody)
         return await acall(_op_webhooks__test_webhook_endpoint.asyncio, client=self._c, **kwargs)
 
     async def update_endpoint(self, **kwargs):
@@ -1276,11 +1744,14 @@ NAMESPACES = [
     ('coupons', CouponsNamespace, AsyncCouponsNamespace),
     ('customers', CustomersNamespace, AsyncCustomersNamespace),
     ('finance', FinanceNamespace, AsyncFinanceNamespace),
+    ('marketplace', MarketplaceNamespace, AsyncMarketplaceNamespace),
+    ('pricing', PricingNamespace, AsyncPricingNamespace),
     ('products', ProductsNamespace, AsyncProductsNamespace),
     ('variants', ProductsVariantsNamespace, AsyncProductsVariantsNamespace),
     ('receivables', ReceivablesNamespace, AsyncReceivablesNamespace),
     ('simulators', SimulatorsNamespace, AsyncSimulatorsNamespace),
     ('subscriptions', SubscriptionsNamespace, AsyncSubscriptionsNamespace),
+    ('tokenization', TokenizationNamespace, AsyncTokenizationNamespace),
     ('transactions', TransactionsNamespace, AsyncTransactionsNamespace),
     ('utils', UtilsNamespace, AsyncUtilsNamespace),
     ('wallets', WalletsNamespace, AsyncWalletsNamespace),

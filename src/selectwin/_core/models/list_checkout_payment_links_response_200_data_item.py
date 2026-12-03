@@ -25,25 +25,27 @@ class ListCheckoutPaymentLinksResponse200DataItem:
     """
     Attributes:
         id (str): Public identifier (link_…)
-        name (str):
-        type_ (None | str):
-        enabled (bool):
-        access_id (str):
-        signature (str):
-        access_full_url (None | str):
-        session_id (None | str):
-        editable (bool):
-        items (list[ListCheckoutPaymentLinksResponse200DataItemItemsItem]):
-        discounts (list[Any] | None):
-        custom_inputs (list[ListCheckoutPaymentLinksResponse200DataItemCustomInputsType0Item] | None):
-        expires_at (None | str):
-        available_at (None | str):
-        template_id (None | str):
-        integration_id (None | str):
-        domain_id (None | str):
-        metadata (ListCheckoutPaymentLinksResponse200DataItemMetadataType0 | None):
-        created_at (str):
-        updated_at (str):
+        name (str): Link name.
+        type_ (None | str): Link type (historical; always the persisted kind).
+        enabled (bool): Whether the link opens.
+        access_id (str): The public access id in the URL.
+        signature (str): The signature of the URL.
+        access_full_url (None | str): The URL to share with buyers.
+        session_id (None | str): The checkout session bound to the link, when any.
+        editable (bool): Whether the buyer can change the quantities.
+        items (list[ListCheckoutPaymentLinksResponse200DataItemItemsItem]): The fixed cart of the link.
+        discounts (list[Any] | None): Coupon codes applied when the link opens; `null` when none.
+        custom_inputs (list[ListCheckoutPaymentLinksResponse200DataItemCustomInputsType0Item] | None): Extra fields the
+            checkout asks the buyer; `null` when none.
+        expires_at (None | str): When the link stops opening; `null` = never.
+        available_at (None | str): When the link starts opening; `null` = already.
+        template_id (None | str): The checkout template; `null` = the default checkout.
+        integration_id (None | str): The integration a sale through the link belongs to; `null` when none.
+        domain_id (None | str): The host the URL is built on; `null` = the automatic choice.
+        metadata (ListCheckoutPaymentLinksResponse200DataItemMetadataType0 | None): Your key-value metadata; `null` when
+            none.
+        created_at (str): When the resource was created (ISO 8601, UTC).
+        updated_at (str): When the resource was last updated (ISO 8601, UTC).
     """
 
     id: str

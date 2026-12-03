@@ -23,10 +23,16 @@ def _get_kwargs(
     daterangegte: datetime.datetime | Unset = UNSET,
     daterangelt: datetime.datetime | Unset = UNSET,
     daterangelte: datetime.datetime | Unset = UNSET,
+    abandonedrangegte: datetime.datetime | Unset = UNSET,
+    abandonedrangelte: datetime.datetime | Unset = UNSET,
     id: str | Unset = UNSET,
     status: ListCheckoutSessionsStatus | Unset = UNSET,
     source: str | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
+    if not isinstance(x_selectwin_account, Unset):
+        headers["X-Selectwin-Account"] = x_selectwin_account
 
     params: dict[str, Any] = {}
 
@@ -65,6 +71,16 @@ def _get_kwargs(
         json_daterangelte = daterangelte.isoformat()
     params["daterangelte"] = json_daterangelte
 
+    json_abandonedrangegte: str | Unset = UNSET
+    if not isinstance(abandonedrangegte, Unset):
+        json_abandonedrangegte = abandonedrangegte.isoformat()
+    params["abandonedrangegte"] = json_abandonedrangegte
+
+    json_abandonedrangelte: str | Unset = UNSET
+    if not isinstance(abandonedrangelte, Unset):
+        json_abandonedrangelte = abandonedrangelte.isoformat()
+    params["abandonedrangelte"] = json_abandonedrangelte
+
     params["id"] = id
 
     json_status: str | Unset = UNSET
@@ -83,6 +99,7 @@ def _get_kwargs(
         "params": params,
     }
 
+    _kwargs["headers"] = headers
     return _kwargs
 
 
@@ -122,9 +139,12 @@ def sync_detailed(
     daterangegte: datetime.datetime | Unset = UNSET,
     daterangelt: datetime.datetime | Unset = UNSET,
     daterangelte: datetime.datetime | Unset = UNSET,
+    abandonedrangegte: datetime.datetime | Unset = UNSET,
+    abandonedrangelte: datetime.datetime | Unset = UNSET,
     id: str | Unset = UNSET,
     status: ListCheckoutSessionsStatus | Unset = UNSET,
     source: str | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[ListCheckoutSessionsResponse200]:
     """List checkout sessions
 
@@ -137,9 +157,12 @@ def sync_detailed(
         daterangegte (datetime.datetime | Unset):
         daterangelt (datetime.datetime | Unset):
         daterangelte (datetime.datetime | Unset):
+        abandonedrangegte (datetime.datetime | Unset):
+        abandonedrangelte (datetime.datetime | Unset):
         id (str | Unset):
         status (ListCheckoutSessionsStatus | Unset):
         source (str | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -158,9 +181,12 @@ def sync_detailed(
         daterangegte=daterangegte,
         daterangelt=daterangelt,
         daterangelte=daterangelte,
+        abandonedrangegte=abandonedrangegte,
+        abandonedrangelte=abandonedrangelte,
         id=id,
         status=status,
         source=source,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = client.get_httpx_client().request(
@@ -181,9 +207,12 @@ def sync(
     daterangegte: datetime.datetime | Unset = UNSET,
     daterangelt: datetime.datetime | Unset = UNSET,
     daterangelte: datetime.datetime | Unset = UNSET,
+    abandonedrangegte: datetime.datetime | Unset = UNSET,
+    abandonedrangelte: datetime.datetime | Unset = UNSET,
     id: str | Unset = UNSET,
     status: ListCheckoutSessionsStatus | Unset = UNSET,
     source: str | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> ListCheckoutSessionsResponse200 | None:
     """List checkout sessions
 
@@ -196,9 +225,12 @@ def sync(
         daterangegte (datetime.datetime | Unset):
         daterangelt (datetime.datetime | Unset):
         daterangelte (datetime.datetime | Unset):
+        abandonedrangegte (datetime.datetime | Unset):
+        abandonedrangelte (datetime.datetime | Unset):
         id (str | Unset):
         status (ListCheckoutSessionsStatus | Unset):
         source (str | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -218,9 +250,12 @@ def sync(
         daterangegte=daterangegte,
         daterangelt=daterangelt,
         daterangelte=daterangelte,
+        abandonedrangegte=abandonedrangegte,
+        abandonedrangelte=abandonedrangelte,
         id=id,
         status=status,
         source=source,
+        x_selectwin_account=x_selectwin_account,
     ).parsed
 
 
@@ -235,9 +270,12 @@ async def asyncio_detailed(
     daterangegte: datetime.datetime | Unset = UNSET,
     daterangelt: datetime.datetime | Unset = UNSET,
     daterangelte: datetime.datetime | Unset = UNSET,
+    abandonedrangegte: datetime.datetime | Unset = UNSET,
+    abandonedrangelte: datetime.datetime | Unset = UNSET,
     id: str | Unset = UNSET,
     status: ListCheckoutSessionsStatus | Unset = UNSET,
     source: str | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[ListCheckoutSessionsResponse200]:
     """List checkout sessions
 
@@ -250,9 +288,12 @@ async def asyncio_detailed(
         daterangegte (datetime.datetime | Unset):
         daterangelt (datetime.datetime | Unset):
         daterangelte (datetime.datetime | Unset):
+        abandonedrangegte (datetime.datetime | Unset):
+        abandonedrangelte (datetime.datetime | Unset):
         id (str | Unset):
         status (ListCheckoutSessionsStatus | Unset):
         source (str | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -271,9 +312,12 @@ async def asyncio_detailed(
         daterangegte=daterangegte,
         daterangelt=daterangelt,
         daterangelte=daterangelte,
+        abandonedrangegte=abandonedrangegte,
+        abandonedrangelte=abandonedrangelte,
         id=id,
         status=status,
         source=source,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -292,9 +336,12 @@ async def asyncio(
     daterangegte: datetime.datetime | Unset = UNSET,
     daterangelt: datetime.datetime | Unset = UNSET,
     daterangelte: datetime.datetime | Unset = UNSET,
+    abandonedrangegte: datetime.datetime | Unset = UNSET,
+    abandonedrangelte: datetime.datetime | Unset = UNSET,
     id: str | Unset = UNSET,
     status: ListCheckoutSessionsStatus | Unset = UNSET,
     source: str | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> ListCheckoutSessionsResponse200 | None:
     """List checkout sessions
 
@@ -307,9 +354,12 @@ async def asyncio(
         daterangegte (datetime.datetime | Unset):
         daterangelt (datetime.datetime | Unset):
         daterangelte (datetime.datetime | Unset):
+        abandonedrangegte (datetime.datetime | Unset):
+        abandonedrangelte (datetime.datetime | Unset):
         id (str | Unset):
         status (ListCheckoutSessionsStatus | Unset):
         source (str | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -330,8 +380,11 @@ async def asyncio(
             daterangegte=daterangegte,
             daterangelt=daterangelt,
             daterangelte=daterangelte,
+            abandonedrangegte=abandonedrangegte,
+            abandonedrangelte=abandonedrangelte,
             id=id,
             status=status,
             source=source,
+            x_selectwin_account=x_selectwin_account,
         )
     ).parsed

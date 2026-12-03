@@ -5,6 +5,7 @@ from collections.abc import Mapping
 from typing import Any, TypeVar, cast
 
 from attrs import define as _attrs_define
+from attrs import field as _attrs_field
 
 from ..models.create_coupon_body_scope import CreateCouponBodyScope
 from ..models.create_coupon_body_type import CreateCouponBodyType
@@ -17,25 +18,27 @@ T = TypeVar("T", bound="CreateCouponBody")
 class CreateCouponBody:
     """
     Attributes:
-        name (str):
-        code (str):
-        type_ (CreateCouponBodyType):
-        value (float):
-        enabled (bool):
-        min_cart_amount (int | Unset):
-        max_cart_amount (int | Unset):
-        min_cart_items (int | Unset):
-        max_cart_items (int | Unset):
-        usage_limit (int | Unset):
-        usage_quantity (int | Unset):
-        limit_one_use_per_customer (bool | Unset):
-        is_cumulative (bool | Unset):
-        init_date (datetime.datetime | Unset):
-        end_date (datetime.datetime | Unset):
-        allowed_item_ids (list[str] | Unset):
-        allowed_customer_ids (list[str] | Unset):
-        scope (CreateCouponBodyScope | Unset):
-        recurring_cycles (int | None | Unset):
+        name (str): Coupon name, for your own reference.
+        code (str): The code the buyer types.
+        type_ (CreateCouponBodyType): `flat` (a fixed amount) or `percentage`.
+        value (float): For `percentage`, the rate (0–100); for `flat`, the amount in reais (decimal, e.g. `12.30`).
+        enabled (bool): Whether the coupon can be used.
+        min_cart_amount (int | Unset): Minimum cart amount for the coupon to apply (cents).
+        max_cart_amount (int | Unset): Maximum cart amount for the coupon to apply (cents).
+        min_cart_items (int | Unset): Minimum number of items in the cart.
+        max_cart_items (int | Unset): Maximum number of items in the cart.
+        usage_limit (int | Unset): Total number of uses allowed (0 = unlimited).
+        usage_quantity (int | Unset): Uses allowed per customer (0 = unlimited).
+        limit_one_use_per_customer (bool | Unset): Each customer can use the coupon once.
+        is_cumulative (bool | Unset): Whether it can be combined with other coupons.
+        init_date (datetime.datetime | Unset): From when the coupon is valid.
+        end_date (datetime.datetime | Unset): Until when the coupon is valid.
+        allowed_item_ids (list[str] | Unset): Only these variants get the discount (variant ids).
+        allowed_customer_ids (list[str] | Unset): Only these customers can use the coupon.
+        scope (CreateCouponBodyScope | Unset): On a subscription: `firstCharge` discounts only the first charge
+            (default); `recurring` is re-applied every cycle, up to `recurringCycles`.
+        recurring_cycles (int | None | Unset): With `scope=recurring`: how many cycles get the discount; `null` = every
+            cycle.
     """
 
     name: str
@@ -57,6 +60,7 @@ class CreateCouponBody:
     allowed_customer_ids: list[str] | Unset = UNSET
     scope: CreateCouponBodyScope | Unset = UNSET
     recurring_cycles: int | None | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         name = self.name
@@ -112,7 +116,7 @@ class CreateCouponBody:
             recurring_cycles = self.recurring_cycles
 
         field_dict: dict[str, Any] = {}
-
+        field_dict.update(self.additional_properties)
         field_dict.update(
             {
                 "name": name,
@@ -238,4 +242,21 @@ class CreateCouponBody:
             recurring_cycles=recurring_cycles,
         )
 
+        create_coupon_body.additional_properties = d
         return create_coupon_body
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

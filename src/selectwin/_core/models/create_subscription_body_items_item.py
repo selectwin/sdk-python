@@ -4,6 +4,7 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
+from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
@@ -18,13 +19,16 @@ T = TypeVar("T", bound="CreateSubscriptionBodyItemsItem")
 
 @_attrs_define
 class CreateSubscriptionBodyItemsItem:
-    """
+    """A line item, from a recurring variant of your catalog.
+
     Attributes:
-        variant_id (str): Public identifier (var_/prv_…)
-        quantity (int | Unset):  Default: 1.
-        description (str | Unset):
-        external_reference (str | Unset):
-        metadata (CreateSubscriptionBodyItemsItemMetadata | Unset):
+        variant_id (str): A recurring variant of your catalog — the price and the schedule come from it.
+        quantity (int | Unset): Quantity. Default: 1.
+        description (str | Unset): Your note on the item (does not change the price).
+        external_reference (str | Unset): Your own identifier for the item.
+        metadata (CreateSubscriptionBodyItemsItemMetadata | Unset): Free JSON object — at most 50 keys, keys up to 40
+            characters, each value up to 500 characters (its JSON, when not a string), the whole object up to 8192 bytes as
+            JSON.
     """
 
     variant_id: str
@@ -32,6 +36,7 @@ class CreateSubscriptionBodyItemsItem:
     description: str | Unset = UNSET
     external_reference: str | Unset = UNSET
     metadata: CreateSubscriptionBodyItemsItemMetadata | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         variant_id = self.variant_id
@@ -47,7 +52,7 @@ class CreateSubscriptionBodyItemsItem:
             metadata = self.metadata.to_dict()
 
         field_dict: dict[str, Any] = {}
-
+        field_dict.update(self.additional_properties)
         field_dict.update(
             {
                 "variantId": variant_id,
@@ -94,4 +99,21 @@ class CreateSubscriptionBodyItemsItem:
             metadata=metadata,
         )
 
+        create_subscription_body_items_item.additional_properties = d
         return create_subscription_body_items_item
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

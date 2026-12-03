@@ -16,11 +16,12 @@ T = TypeVar("T", bound="ListWithdrawalsResponse200Page")
 
 @_attrs_define
 class ListWithdrawalsResponse200Page:
-    """
+    """Paging cursors of the list.
+
     Attributes:
-        offset (ListWithdrawalsResponse200PageOffset):
-        current (int):
-        total (int):
+        offset (ListWithdrawalsResponse200PageOffset): The `offset` to request the first, previous, next and last pages.
+        current (int): Current page number (1-based).
+        total (int): Total number of pages.
     """
 
     offset: ListWithdrawalsResponse200PageOffset

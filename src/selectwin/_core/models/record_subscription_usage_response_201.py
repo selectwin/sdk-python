@@ -13,12 +13,13 @@ class RecordSubscriptionUsageResponse201:
     """
     Attributes:
         id (str): Public identifier (usg_…)
-        subscription_id (str): Public identifier (subs_/sub_…)
-        item_id (str): Public identifier (sit_/item_…)
-        meter_event_name (None | str):
-        quantity (int):
-        action (str):
-        idempotent (bool):
+        subscription_id (str): The subscription.
+        item_id (str): The line item the usage was recorded on.
+        meter_event_name (None | str): Name of the meter of the item.
+        quantity (int): The usage recorded.
+        action (str): `increment` or `set`.
+        idempotent (bool): `true` when this request repeated an earlier one (same `idempotencyKey`) and nothing was
+            recorded again.
     """
 
     id: str

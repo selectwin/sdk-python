@@ -15,19 +15,20 @@ class CreateTransactionResponse201ItemsType0Item:
     """
     Attributes:
         id (str): Public identifier (item_/tri_…)
-        name (str):
-        unit_price (int):
-        quantity (int):
-        currency (None | str):
-        description (None | str):
-        images (list[str] | None):
-        is_upsell (bool | None):
-        is_orderbump (bool | None):
-        variant_id (None | str):
-        external_reference (None | str):
+        name (str): Item name.
+        unit_price (int): Unit price, in cents.
+        quantity (int): Quantity.
+        currency (None | str): Currency (ISO 4217).
+        description (None | str): Item description.
+        images (list[str] | None): Image URLs of the item; `null` when none.
+        is_upsell (bool | None): Whether the item was added by an upsell offer.
+        is_orderbump (bool | None): Whether the item was added by an order bump.
+        variant_id (None | str): The catalog variant; `null` for an ad hoc item.
+        product_id (None | str): The catalog product of the variant; `null` for an ad hoc item.
+        external_reference (None | str): Your own identifier for the item; `null` when none.
         updated_at (None | str):
         created_at (None | str):
-        metadata (Any | Unset):
+        metadata (Any | None | Unset): Your key-value metadata of the item; `null` when none.
     """
 
     id: str
@@ -40,10 +41,11 @@ class CreateTransactionResponse201ItemsType0Item:
     is_upsell: bool | None
     is_orderbump: bool | None
     variant_id: None | str
+    product_id: None | str
     external_reference: None | str
     updated_at: None | str
     created_at: None | str
-    metadata: Any | Unset = UNSET
+    metadata: Any | None | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
         id = self.id
@@ -76,6 +78,9 @@ class CreateTransactionResponse201ItemsType0Item:
         variant_id: None | str
         variant_id = self.variant_id
 
+        product_id: None | str
+        product_id = self.product_id
+
         external_reference: None | str
         external_reference = self.external_reference
 
@@ -85,7 +90,11 @@ class CreateTransactionResponse201ItemsType0Item:
         created_at: None | str
         created_at = self.created_at
 
-        metadata = self.metadata
+        metadata: Any | None | Unset
+        if isinstance(self.metadata, Unset):
+            metadata = UNSET
+        else:
+            metadata = self.metadata
 
         field_dict: dict[str, Any] = {}
 
@@ -101,6 +110,7 @@ class CreateTransactionResponse201ItemsType0Item:
                 "isUpsell": is_upsell,
                 "isOrderbump": is_orderbump,
                 "variantId": variant_id,
+                "productId": product_id,
                 "externalReference": external_reference,
                 "updatedAt": updated_at,
                 "createdAt": created_at,
@@ -172,6 +182,13 @@ class CreateTransactionResponse201ItemsType0Item:
 
         variant_id = _parse_variant_id(d.pop("variantId"))
 
+        def _parse_product_id(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        product_id = _parse_product_id(d.pop("productId"))
+
         def _parse_external_reference(data: object) -> None | str:
             if data is None:
                 return data
@@ -193,7 +210,14 @@ class CreateTransactionResponse201ItemsType0Item:
 
         created_at = _parse_created_at(d.pop("createdAt"))
 
-        metadata = d.pop("metadata", UNSET)
+        def _parse_metadata(data: object) -> Any | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Any | None | Unset, data)
+
+        metadata = _parse_metadata(d.pop("metadata", UNSET))
 
         create_transaction_response_201_items_type_0_item = cls(
             id=id,
@@ -206,6 +230,7 @@ class CreateTransactionResponse201ItemsType0Item:
             is_upsell=is_upsell,
             is_orderbump=is_orderbump,
             variant_id=variant_id,
+            product_id=product_id,
             external_reference=external_reference,
             updated_at=updated_at,
             created_at=created_at,

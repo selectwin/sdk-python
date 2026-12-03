@@ -10,12 +10,13 @@ T = TypeVar("T", bound="ListBalanceHistoryResponse200DataItemNewBalance")
 
 @_attrs_define
 class ListBalanceHistoryResponse200DataItemNewBalance:
-    """
+    """The balance after the movement.
+
     Attributes:
-        available_balance (int):
-        pending_balance (int):
-        blocked_balance (int):
-        refunded_balance (int):
+        available_balance (int): What you can withdraw now, in cents.
+        pending_balance (int): What is waiting for its release date, in cents.
+        blocked_balance (int): What is held (disputes, fraud review, staff hold), in cents.
+        refunded_balance (int): What was refunded to buyers, in cents.
     """
 
     available_balance: int

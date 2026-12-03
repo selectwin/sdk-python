@@ -4,6 +4,7 @@ from collections.abc import Mapping
 from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
+from attrs import field as _attrs_field
 
 from ..models.create_transaction_body_payment_billet_billing_instructions_interest_mode import (
     CreateTransactionBodyPaymentBilletBillingInstructionsInterestMode,
@@ -15,13 +16,15 @@ T = TypeVar("T", bound="CreateTransactionBodyPaymentBilletBillingInstructionsInt
 
 @_attrs_define
 class CreateTransactionBodyPaymentBilletBillingInstructionsInterest:
-    """
+    """Interest (juros) after the due date.
+
     Attributes:
-        mode (CreateTransactionBodyPaymentBilletBillingInstructionsInterestMode | Unset):  Default:
+        mode (CreateTransactionBodyPaymentBilletBillingInstructionsInterestMode | Unset): `dailyAmount` (cents per day),
+            `dailyPercentage` or `monthlyPercentage`. Default:
             CreateTransactionBodyPaymentBilletBillingInstructionsInterestMode.DAILYAMOUNT.
-        amount (int | Unset):
-        percentage (float | Unset):
-        start_days (int | Unset):
+        amount (int | Unset): Interest per day, in cents (`mode=dailyAmount`).
+        percentage (float | Unset): Interest rate, as a percentage per day or per month, per `mode`.
+        start_days (int | Unset): Days after the due date before the interest starts (0 = from the due date).
     """
 
     mode: CreateTransactionBodyPaymentBilletBillingInstructionsInterestMode | Unset = (
@@ -30,6 +33,7 @@ class CreateTransactionBodyPaymentBilletBillingInstructionsInterest:
     amount: int | Unset = UNSET
     percentage: float | Unset = UNSET
     start_days: int | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         mode: str | Unset = UNSET
@@ -43,7 +47,7 @@ class CreateTransactionBodyPaymentBilletBillingInstructionsInterest:
         start_days = self.start_days
 
         field_dict: dict[str, Any] = {}
-
+        field_dict.update(self.additional_properties)
         field_dict.update({})
         if mode is not UNSET:
             field_dict["mode"] = mode
@@ -81,4 +85,21 @@ class CreateTransactionBodyPaymentBilletBillingInstructionsInterest:
             start_days=start_days,
         )
 
+        create_transaction_body_payment_billet_billing_instructions_interest.additional_properties = d
         return create_transaction_body_payment_billet_billing_instructions_interest
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

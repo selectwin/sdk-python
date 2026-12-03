@@ -5,6 +5,7 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
+from attrs import field as _attrs_field
 
 from ..models.create_checkout_session_body_ambient import (
     CreateCheckoutSessionBodyAmbient,
@@ -26,6 +27,9 @@ if TYPE_CHECKING:
     )
     from ..models.create_checkout_session_body_customer import (
         CreateCheckoutSessionBodyCustomer,
+    )
+    from ..models.create_checkout_session_body_installments import (
+        CreateCheckoutSessionBodyInstallments,
     )
     from ..models.create_checkout_session_body_items_item import (
         CreateCheckoutSessionBodyItemsItem,
@@ -55,31 +59,46 @@ T = TypeVar("T", bound="CreateCheckoutSessionBody")
 class CreateCheckoutSessionBody:
     """
     Attributes:
-        items (list[CreateCheckoutSessionBodyItemsItem] | Unset):
-        line_items (list[CreateCheckoutSessionBodyLineItemsItem] | Unset):
-        expires_at (datetime.datetime | Unset):
-        customer (CreateCheckoutSessionBodyCustomer | Unset):
-        address (CreateCheckoutSessionBodyAddress | Unset):
-        client (CreateCheckoutSessionBodyClient | Unset):
-        cookies (CreateCheckoutSessionBodyCookies | Unset):
-        coupons (list[CreateCheckoutSessionBodyCouponsItemType1 | str] | Unset):
-        payment_methods (list[CreateCheckoutSessionBodyPaymentMethodsItemType1 | str] | Unset):
-        redirect_urls (CreateCheckoutSessionBodyRedirectUrls | Unset):
-        shipping_delivery (CreateCheckoutSessionBodyShippingDelivery | Unset):
-        source (str | Unset):
-        language (str | Unset):
-        timezone (str | Unset):
-        total_amount (int | Unset):
-        total_discount (int | Unset):
-        total_shipping (int | Unset):
-        total_tax (int | Unset):
-        utm (CreateCheckoutSessionBodyUtm | Unset):
-        metadata (CreateCheckoutSessionBodyMetadata | Unset):
-        integration_type (str | Unset):
-        integration_id (str | Unset):
-        external_transaction_id (str | Unset):
-        on_behalf_of (str | Unset): Public identifier (prefix_value)
-        ambient (CreateCheckoutSessionBodyAmbient | Unset):
+        items (list[CreateCheckoutSessionBodyItemsItem] | Unset): The cart: one object per line (`id` of the variant,
+            `quantity`…). Validated against your catalog when the session is submitted for payment.
+        line_items (list[CreateCheckoutSessionBodyLineItemsItem] | Unset): Alias of `items`.
+        expires_at (datetime.datetime | Unset): When the session expires; derived from your settings when omitted.
+        customer (CreateCheckoutSessionBodyCustomer | Unset): The buyer, as filled in so far (free JSON).
+        address (CreateCheckoutSessionBodyAddress | Unset): The address, as filled in so far (free JSON).
+        client (CreateCheckoutSessionBodyClient | Unset): Client data, including the UTM of the first visit (free JSON;
+            immutable after the first initialization).
+        cookies (CreateCheckoutSessionBodyCookies | Unset): Tracking cookies of the buyer, keyed by cookie name (`_fbp`,
+            `_fbc`, `_ga`, `gclid`…), for pixel attribution.
+        coupons (list[CreateCheckoutSessionBodyCouponsItemType1 | str] | Unset): Coupons applied: codes, or objects with
+            `code`.
+        payment_methods (list[CreateCheckoutSessionBodyPaymentMethodsItemType1 | str] | Unset): Payment methods offered
+            in this session.
+        redirect_urls (CreateCheckoutSessionBodyRedirectUrls | Unset): Where the buyer is sent after the payment, by
+            outcome (`paid`, `refused`, `pending`): `https://` URLs; empty or `null` = not set.
+        shipping_delivery (CreateCheckoutSessionBodyShippingDelivery | Unset): The shipping option chosen (free JSON).
+        source (str | Unset): Where the session came from (free text, up to 20 characters). `platform-billing`,
+            `subscription` and `upsell` are reserved.
+        language (str | Unset): Language of the buyer (e.g. `pt-BR`).
+        timezone (str | Unset): Time zone of the buyer (e.g. `America/Sao_Paulo`).
+        total_amount (int | Unset): Cart total, in cents.
+        total_discount (int | Unset): Total discount, in cents.
+        total_shipping (int | Unset): Shipping total, in cents.
+        total_tax (int | Unset): Tax total, in cents.
+        utm (CreateCheckoutSessionBodyUtm | Unset): Marketing attribution (`source`, `medium`, `campaign`, `content`,
+            `term`). Captured once; immutable on update.
+        metadata (CreateCheckoutSessionBodyMetadata | Unset): Your key-value metadata.
+        integration_type (str | Unset): Type of the integration the session belongs to (e.g. `woocommerce`).
+        integration_id (str | Unset): Public id of that integration.
+        external_transaction_id (str | Unset): Your own order id for this session.
+        on_behalf_of (str | Unset): Marketplace: the charge this session settles is made ON this sub-account of yours
+            (it becomes the merchant of record); your platform fee is collected as a split.
+        ambient (CreateCheckoutSessionBodyAmbient | Unset): Accepted for compatibility; the environment always comes
+            from your credential.
+        installments (CreateCheckoutSessionBodyInstallments | Unset): The installments of THIS session, fixed at
+            creation: `max` narrows the range the buyer sees (it must fit the range your checkout template and your account
+            allow, or the answer is 422 `checkoutSessionInstallmentsOutOfRange` with the allowed range in `params[0]`);
+            `interestFreeUpTo` makes the buyer interest of your account zero up to that installment — you pay the fee of
+            those installments. It never adds interest. Omitted = the range and the interest of your account.
     """
 
     items: list[CreateCheckoutSessionBodyItemsItem] | Unset = UNSET
@@ -109,6 +128,8 @@ class CreateCheckoutSessionBody:
     external_transaction_id: str | Unset = UNSET
     on_behalf_of: str | Unset = UNSET
     ambient: CreateCheckoutSessionBodyAmbient | Unset = UNSET
+    installments: CreateCheckoutSessionBodyInstallments | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.create_checkout_session_body_coupons_item_type_1 import (
@@ -221,8 +242,12 @@ class CreateCheckoutSessionBody:
         if not isinstance(self.ambient, Unset):
             ambient = self.ambient.value
 
-        field_dict: dict[str, Any] = {}
+        installments: dict[str, Any] | Unset = UNSET
+        if not isinstance(self.installments, Unset):
+            installments = self.installments.to_dict()
 
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
         field_dict.update({})
         if items is not UNSET:
             field_dict["items"] = items
@@ -274,6 +299,8 @@ class CreateCheckoutSessionBody:
             field_dict["onBehalfOf"] = on_behalf_of
         if ambient is not UNSET:
             field_dict["ambient"] = ambient
+        if installments is not UNSET:
+            field_dict["installments"] = installments
 
         return field_dict
 
@@ -293,6 +320,9 @@ class CreateCheckoutSessionBody:
         )
         from ..models.create_checkout_session_body_customer import (
             CreateCheckoutSessionBodyCustomer,
+        )
+        from ..models.create_checkout_session_body_installments import (
+            CreateCheckoutSessionBodyInstallments,
         )
         from ..models.create_checkout_session_body_items_item import (
             CreateCheckoutSessionBodyItemsItem,
@@ -493,6 +523,15 @@ class CreateCheckoutSessionBody:
         else:
             ambient = CreateCheckoutSessionBodyAmbient(_ambient)
 
+        _installments = d.pop("installments", UNSET)
+        installments: CreateCheckoutSessionBodyInstallments | Unset
+        if isinstance(_installments, Unset):
+            installments = UNSET
+        else:
+            installments = CreateCheckoutSessionBodyInstallments.from_dict(
+                _installments
+            )
+
         create_checkout_session_body = cls(
             items=items,
             line_items=line_items,
@@ -519,6 +558,24 @@ class CreateCheckoutSessionBody:
             external_transaction_id=external_transaction_id,
             on_behalf_of=on_behalf_of,
             ambient=ambient,
+            installments=installments,
         )
 
+        create_checkout_session_body.additional_properties = d
         return create_checkout_session_body
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

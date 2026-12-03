@@ -4,6 +4,7 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
+from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
@@ -24,11 +25,15 @@ T = TypeVar("T", bound="CreateTransactionBodyPaymentBilletBillingInstructions")
 
 @_attrs_define
 class CreateTransactionBodyPaymentBilletBillingInstructions:
-    """
+    """Late fee, interest and early-payment discounts of the boleto.
+
     Attributes:
-        late_fee (CreateTransactionBodyPaymentBilletBillingInstructionsLateFee | Unset):
-        interest (CreateTransactionBodyPaymentBilletBillingInstructionsInterest | Unset):
-        discounts (list[CreateTransactionBodyPaymentBilletBillingInstructionsDiscountsItem] | Unset):
+        late_fee (CreateTransactionBodyPaymentBilletBillingInstructionsLateFee | Unset): Late fee (multa) after the due
+            date.
+        interest (CreateTransactionBodyPaymentBilletBillingInstructionsInterest | Unset): Interest (juros) after the due
+            date.
+        discounts (list[CreateTransactionBodyPaymentBilletBillingInstructionsDiscountsItem] | Unset): Early-payment
+            discounts (1–3 tiers). Not every bank applies more than the first.
     """
 
     late_fee: CreateTransactionBodyPaymentBilletBillingInstructionsLateFee | Unset = (
@@ -40,6 +45,7 @@ class CreateTransactionBodyPaymentBilletBillingInstructions:
     discounts: (
         list[CreateTransactionBodyPaymentBilletBillingInstructionsDiscountsItem] | Unset
     ) = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         late_fee: dict[str, Any] | Unset = UNSET
@@ -58,7 +64,7 @@ class CreateTransactionBodyPaymentBilletBillingInstructions:
                 discounts.append(discounts_item)
 
         field_dict: dict[str, Any] = {}
-
+        field_dict.update(self.additional_properties)
         field_dict.update({})
         if late_fee is not UNSET:
             field_dict["lateFee"] = late_fee
@@ -124,4 +130,21 @@ class CreateTransactionBodyPaymentBilletBillingInstructions:
             discounts=discounts,
         )
 
+        create_transaction_body_payment_billet_billing_instructions.additional_properties = d
         return create_transaction_body_payment_billet_billing_instructions
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

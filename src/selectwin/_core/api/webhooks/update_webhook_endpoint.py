@@ -10,15 +10,18 @@ from ...models.update_webhook_endpoint_body import UpdateWebhookEndpointBody
 from ...models.update_webhook_endpoint_response_200 import (
     UpdateWebhookEndpointResponse200,
 )
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     id: str,
     *,
     body: UpdateWebhookEndpointBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+    if not isinstance(x_selectwin_account, Unset):
+        headers["X-Selectwin-Account"] = x_selectwin_account
 
     _kwargs: dict[str, Any] = {
         "method": "put",
@@ -65,11 +68,13 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: UpdateWebhookEndpointBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[UpdateWebhookEndpointResponse200]:
     """Update a webhook endpoint
 
     Args:
         id (str):
+        x_selectwin_account (str | Unset):
         body (UpdateWebhookEndpointBody):
 
     Raises:
@@ -83,6 +88,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         id=id,
         body=body,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = client.get_httpx_client().request(
@@ -97,11 +103,13 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: UpdateWebhookEndpointBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> UpdateWebhookEndpointResponse200 | None:
     """Update a webhook endpoint
 
     Args:
         id (str):
+        x_selectwin_account (str | Unset):
         body (UpdateWebhookEndpointBody):
 
     Raises:
@@ -116,6 +124,7 @@ def sync(
         id=id,
         client=client,
         body=body,
+        x_selectwin_account=x_selectwin_account,
     ).parsed
 
 
@@ -124,11 +133,13 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: UpdateWebhookEndpointBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[UpdateWebhookEndpointResponse200]:
     """Update a webhook endpoint
 
     Args:
         id (str):
+        x_selectwin_account (str | Unset):
         body (UpdateWebhookEndpointBody):
 
     Raises:
@@ -142,6 +153,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         id=id,
         body=body,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -154,11 +166,13 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: UpdateWebhookEndpointBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> UpdateWebhookEndpointResponse200 | None:
     """Update a webhook endpoint
 
     Args:
         id (str):
+        x_selectwin_account (str | Unset):
         body (UpdateWebhookEndpointBody):
 
     Raises:
@@ -174,5 +188,6 @@ async def asyncio(
             id=id,
             client=client,
             body=body,
+            x_selectwin_account=x_selectwin_account,
         )
     ).parsed

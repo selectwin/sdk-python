@@ -13,16 +13,19 @@ class GetTransactionResponse200RefundsType0Item:
     """
     Attributes:
         id (str): Public identifier (void_/trf_/trr_…)
-        description (None | str):
-        receipt_id (float | None | str):
-        amount (int):
-        category (None | str):
-        observations (None | str):
+        status (str): `completed`: this list carries the settled refunds (the ones in progress and the failed ones are
+            in `GET /v1/transactions/{id}/refunds`).
+        description (None | str): Why it was refunded.
+        receipt_id (float | None | str): Deprecated: always null. Refund receipts were retired on 2026-10-22.
+        amount (int): Refunded amount, in cents.
+        category (None | str): Refund category (see `GET /v1/utils/types-of-refund`).
+        observations (None | str): Notes.
         updated_at (None | str):
         created_at (None | str):
     """
 
     id: str
+    status: str
     description: None | str
     receipt_id: float | None | str
     amount: int
@@ -33,6 +36,8 @@ class GetTransactionResponse200RefundsType0Item:
 
     def to_dict(self) -> dict[str, Any]:
         id = self.id
+
+        status = self.status
 
         description: None | str
         description = self.description
@@ -59,6 +64,7 @@ class GetTransactionResponse200RefundsType0Item:
         field_dict.update(
             {
                 "id": id,
+                "status": status,
                 "description": description,
                 "receiptId": receipt_id,
                 "amount": amount,
@@ -75,6 +81,8 @@ class GetTransactionResponse200RefundsType0Item:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         d = dict(src_dict)
         id = d.pop("id")
+
+        status = d.pop("status")
 
         def _parse_description(data: object) -> None | str:
             if data is None:
@@ -122,6 +130,7 @@ class GetTransactionResponse200RefundsType0Item:
 
         get_transaction_response_200_refunds_type_0_item = cls(
             id=id,
+            status=status,
             description=description,
             receipt_id=receipt_id,
             amount=amount,

@@ -25,14 +25,16 @@ T = TypeVar("T", bound="ListAddressesResponse200")
 class ListAddressesResponse200:
     """
     Attributes:
-        offset (int):
-        limit (int):
-        total (int):
-        page (ListAddressesResponse200Page):
-        has_more (bool):
-        data (list[ListAddressesResponse200DataItem]):
-        merchant (ListAddressesResponse200Merchant | Unset):
-        field_links (ListAddressesResponse200Links | Unset):
+        offset (int): Offset of the first item of this page, as requested.
+        limit (int): Page size, as requested.
+        total (int): Total number of items that match the filters.
+        page (ListAddressesResponse200Page): Paging cursors of the list.
+        has_more (bool): `true` when there are more items after this page.
+        data (list[ListAddressesResponse200DataItem]): The items of this page.
+        merchant (ListAddressesResponse200Merchant | Unset): The account that owns the resource (the merchant of
+            record).
+        field_links (ListAddressesResponse200Links | Unset): Links to related operations, keyed by action (`self`,
+            `create`, `update`, `delete`, `list`…).
     """
 
     offset: int

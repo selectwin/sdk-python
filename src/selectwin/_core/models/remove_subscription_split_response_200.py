@@ -26,13 +26,16 @@ T = TypeVar("T", bound="RemoveSubscriptionSplitResponse200")
 class RemoveSubscriptionSplitResponse200:
     """
     Attributes:
-        subscription (str): Public identifier (subs_/sub_…)
-        splits (list[RemoveSubscriptionSplitResponse200SplitsItem]):
-        total_percentage (float):
-        remaining_percentage (float):
-        remaining_amount (str):
-        merchant (RemoveSubscriptionSplitResponse200Merchant | Unset):
-        field_links (RemoveSubscriptionSplitResponse200Links | Unset):
+        subscription (str): The subscription.
+        splits (list[RemoveSubscriptionSplitResponse200SplitsItem]): All the revenue shares of the subscription after
+            the change.
+        total_percentage (float): Sum of the percentage shares.
+        remaining_percentage (float): What is left of 100% after the percentage shares.
+        remaining_amount (str): What is left of the recurring amount after the flat shares, in cents (as a string).
+        merchant (RemoveSubscriptionSplitResponse200Merchant | Unset): The account that owns the resource (the merchant
+            of record).
+        field_links (RemoveSubscriptionSplitResponse200Links | Unset): Links to related operations, keyed by action
+            (`self`, `create`, `update`, `delete`, `list`…).
     """
 
     subscription: str

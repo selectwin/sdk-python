@@ -5,9 +5,15 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 
+from ..models.update_webhook_endpoint_response_200_disabled_reason_type_0 import (
+    UpdateWebhookEndpointResponse200DisabledReasonType0,
+)
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
+    from ..models.update_webhook_endpoint_response_200_created_by_app_type_0 import (
+        UpdateWebhookEndpointResponse200CreatedByAppType0,
+    )
     from ..models.update_webhook_endpoint_response_200_links import (
         UpdateWebhookEndpointResponse200Links,
     )
@@ -27,25 +33,39 @@ class UpdateWebhookEndpointResponse200:
     """
     Attributes:
         id (str): Public identifier (wbe_/wbh_…)
-        name (str):
-        endpoint (str):
-        enabled (bool):
-        events (list[str] | None):
-        force_active (bool):
-        shots_qty (int):
-        failed_shots_qty (int):
-        last_delivery_at (None | str):
-        metadata (None | UpdateWebhookEndpointResponse200MetadataType0):
-        created_at (str):
-        updated_at (str):
-        merchant (UpdateWebhookEndpointResponse200Merchant | Unset):
-        field_links (UpdateWebhookEndpointResponse200Links | Unset):
+        name (str): Endpoint name.
+        endpoint (str): The URL that receives the events.
+        enabled (bool): Whether the endpoint receives deliveries.
+        created_by_app (None | UpdateWebhookEndpointResponse200CreatedByAppType0): The connected app that created this
+            endpoint with its access; `null` when you created it.
+        disabled_reason (None | UpdateWebhookEndpointResponse200DisabledReasonType0): Who disabled it: `seller` (you),
+            `circuitBreaker` (the automatic protection, after repeated failures), `staff`, or `appRevoked` (you revoked the
+            access of the app that created it); `null` while enabled.
+        disabled_at (None | str): When it was disabled; `null` while enabled.
+        disabled_canceled_dispatches (int | None): How many pending deliveries the disabling canceled; `null` when you
+            disabled it yourself.
+        events (list[str] | None): The event types delivered; `null` with `forceActive`.
+        force_active (bool): Whether every event type is delivered.
+        shots_qty (int): Total deliveries attempted.
+        failed_shots_qty (int): Deliveries that failed.
+        last_delivery_at (None | str): When the last delivery was made; `null` when none.
+        metadata (None | UpdateWebhookEndpointResponse200MetadataType0): Your key-value metadata; `null` when none.
+        created_at (str): When the resource was created (ISO 8601, UTC).
+        updated_at (str): When the resource was last updated (ISO 8601, UTC).
+        merchant (UpdateWebhookEndpointResponse200Merchant | Unset): The account that owns the resource (the merchant of
+            record).
+        field_links (UpdateWebhookEndpointResponse200Links | Unset): Links to related operations, keyed by action
+            (`self`, `create`, `update`, `delete`, `list`…).
     """
 
     id: str
     name: str
     endpoint: str
     enabled: bool
+    created_by_app: None | UpdateWebhookEndpointResponse200CreatedByAppType0
+    disabled_reason: None | UpdateWebhookEndpointResponse200DisabledReasonType0
+    disabled_at: None | str
+    disabled_canceled_dispatches: int | None
     events: list[str] | None
     force_active: bool
     shots_qty: int
@@ -58,6 +78,9 @@ class UpdateWebhookEndpointResponse200:
     field_links: UpdateWebhookEndpointResponse200Links | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
+        from ..models.update_webhook_endpoint_response_200_created_by_app_type_0 import (
+            UpdateWebhookEndpointResponse200CreatedByAppType0,
+        )
         from ..models.update_webhook_endpoint_response_200_metadata_type_0 import (
             UpdateWebhookEndpointResponse200MetadataType0,
         )
@@ -69,6 +92,28 @@ class UpdateWebhookEndpointResponse200:
         endpoint = self.endpoint
 
         enabled = self.enabled
+
+        created_by_app: dict[str, Any] | None
+        if isinstance(
+            self.created_by_app, UpdateWebhookEndpointResponse200CreatedByAppType0
+        ):
+            created_by_app = self.created_by_app.to_dict()
+        else:
+            created_by_app = self.created_by_app
+
+        disabled_reason: None | str
+        if isinstance(
+            self.disabled_reason, UpdateWebhookEndpointResponse200DisabledReasonType0
+        ):
+            disabled_reason = self.disabled_reason.value
+        else:
+            disabled_reason = self.disabled_reason
+
+        disabled_at: None | str
+        disabled_at = self.disabled_at
+
+        disabled_canceled_dispatches: int | None
+        disabled_canceled_dispatches = self.disabled_canceled_dispatches
 
         events: list[str] | None
         if isinstance(self.events, list):
@@ -112,6 +157,10 @@ class UpdateWebhookEndpointResponse200:
                 "name": name,
                 "endpoint": endpoint,
                 "enabled": enabled,
+                "createdByApp": created_by_app,
+                "disabledReason": disabled_reason,
+                "disabledAt": disabled_at,
+                "disabledCanceledDispatches": disabled_canceled_dispatches,
                 "events": events,
                 "forceActive": force_active,
                 "shotsQty": shots_qty,
@@ -131,6 +180,9 @@ class UpdateWebhookEndpointResponse200:
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
+        from ..models.update_webhook_endpoint_response_200_created_by_app_type_0 import (
+            UpdateWebhookEndpointResponse200CreatedByAppType0,
+        )
         from ..models.update_webhook_endpoint_response_200_links import (
             UpdateWebhookEndpointResponse200Links,
         )
@@ -149,6 +201,62 @@ class UpdateWebhookEndpointResponse200:
         endpoint = d.pop("endpoint")
 
         enabled = d.pop("enabled")
+
+        def _parse_created_by_app(
+            data: object,
+        ) -> None | UpdateWebhookEndpointResponse200CreatedByAppType0:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                created_by_app_type_0 = (
+                    UpdateWebhookEndpointResponse200CreatedByAppType0.from_dict(data)
+                )
+
+                return created_by_app_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | UpdateWebhookEndpointResponse200CreatedByAppType0, data)
+
+        created_by_app = _parse_created_by_app(d.pop("createdByApp"))
+
+        def _parse_disabled_reason(
+            data: object,
+        ) -> None | UpdateWebhookEndpointResponse200DisabledReasonType0:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                disabled_reason_type_0 = (
+                    UpdateWebhookEndpointResponse200DisabledReasonType0(data)
+                )
+
+                return disabled_reason_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(
+                None | UpdateWebhookEndpointResponse200DisabledReasonType0, data
+            )
+
+        disabled_reason = _parse_disabled_reason(d.pop("disabledReason"))
+
+        def _parse_disabled_at(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        disabled_at = _parse_disabled_at(d.pop("disabledAt"))
+
+        def _parse_disabled_canceled_dispatches(data: object) -> int | None:
+            if data is None:
+                return data
+            return cast(int | None, data)
+
+        disabled_canceled_dispatches = _parse_disabled_canceled_dispatches(
+            d.pop("disabledCanceledDispatches")
+        )
 
         def _parse_events(data: object) -> list[str] | None:
             if data is None:
@@ -220,6 +328,10 @@ class UpdateWebhookEndpointResponse200:
             name=name,
             endpoint=endpoint,
             enabled=enabled,
+            created_by_app=created_by_app,
+            disabled_reason=disabled_reason,
+            disabled_at=disabled_at,
+            disabled_canceled_dispatches=disabled_canceled_dispatches,
             events=events,
             force_active=force_active,
             shots_qty=shots_qty,

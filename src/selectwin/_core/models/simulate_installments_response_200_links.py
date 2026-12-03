@@ -22,11 +22,12 @@ T = TypeVar("T", bound="SimulateInstallmentsResponse200Links")
 
 @_attrs_define
 class SimulateInstallmentsResponse200Links:
-    """
+    """Links to the other simulators.
+
     Attributes:
-        self_ (SimulateInstallmentsResponse200LinksSelf):
-        installment (SimulateInstallmentsResponse200LinksInstallment):
-        payment_methods (SimulateInstallmentsResponse200LinksPaymentMethods):
+        self_ (SimulateInstallmentsResponse200LinksSelf): A link to a related operation.
+        installment (SimulateInstallmentsResponse200LinksInstallment): A link to a related operation.
+        payment_methods (SimulateInstallmentsResponse200LinksPaymentMethods): A link to a related operation.
     """
 
     self_: SimulateInstallmentsResponse200LinksSelf

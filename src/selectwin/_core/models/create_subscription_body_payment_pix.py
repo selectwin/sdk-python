@@ -12,9 +12,10 @@ T = TypeVar("T", bound="CreateSubscriptionBodyPaymentPix")
 
 @_attrs_define
 class CreateSubscriptionBodyPaymentPix:
-    """
+    """Pix options.
+
     Attributes:
-        expires_in_minutes (int | Unset):
+        expires_in_minutes (int | Unset): How long the QR code of each cycle stays payable, in minutes.
     """
 
     expires_in_minutes: int | Unset = UNSET

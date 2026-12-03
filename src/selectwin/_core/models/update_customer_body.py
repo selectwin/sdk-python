@@ -4,6 +4,7 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
+from attrs import field as _attrs_field
 
 from ..models.update_customer_body_gender import UpdateCustomerBodyGender
 from ..types import UNSET, Unset
@@ -21,16 +22,19 @@ T = TypeVar("T", bound="UpdateCustomerBody")
 class UpdateCustomerBody:
     """
     Attributes:
-        first_name (str | Unset):
-        last_name (str | Unset):
-        email (str | Unset):
-        document (UpdateCustomerBodyDocument | Unset):
-        telephone (UpdateCustomerBodyTelephone | Unset):
-        external_reference (str | Unset):
-        gender (UpdateCustomerBodyGender | Unset):
-        birthdate (str | Unset):
-        additional_emails (list[str] | Unset):
-        metadata (UpdateCustomerBodyMetadata | Unset):
+        first_name (str | Unset): First name.
+        last_name (str | Unset): Last name.
+        email (str | Unset): E-mail address of the buyer.
+        document (UpdateCustomerBodyDocument | Unset): Buyer document (CPF, CNPJ or passport). Both parts are optional:
+            it can be sent later, or with the charge.
+        telephone (UpdateCustomerBodyTelephone | Unset): Buyer phone, in parts. Each part is optional; `line` is the
+            whole number.
+        external_reference (str | Unset): Your own identifier for this customer (free text, echoed back).
+        gender (UpdateCustomerBodyGender | Unset): Gender: `male`, `female` or `other`.
+        birthdate (str | Unset): Birth date, `YYYY-MM-DD`.
+        additional_emails (list[str] | Unset): Other e-mail addresses of the buyer (up to 20).
+        metadata (UpdateCustomerBodyMetadata | Unset): Free JSON object — at most 50 keys, keys up to 40 characters,
+            each value up to 500 characters (its JSON, when not a string), the whole object up to 8192 bytes as JSON.
     """
 
     first_name: str | Unset = UNSET
@@ -43,6 +47,7 @@ class UpdateCustomerBody:
     birthdate: str | Unset = UNSET
     additional_emails: list[str] | Unset = UNSET
     metadata: UpdateCustomerBodyMetadata | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         first_name = self.first_name
@@ -76,7 +81,7 @@ class UpdateCustomerBody:
             metadata = self.metadata.to_dict()
 
         field_dict: dict[str, Any] = {}
-
+        field_dict.update(self.additional_properties)
         field_dict.update({})
         if first_name is not UNSET:
             field_dict["firstName"] = first_name
@@ -161,4 +166,21 @@ class UpdateCustomerBody:
             metadata=metadata,
         )
 
+        update_customer_body.additional_properties = d
         return update_customer_body
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

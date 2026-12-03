@@ -4,14 +4,13 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
+from attrs import field as _attrs_field
 
 from ..models.create_product_body_type import CreateProductBodyType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.create_product_body_images_item_type_1 import (
-        CreateProductBodyImagesItemType1,
-    )
+    from ..models.create_product_body_fiscal_type_0 import CreateProductBodyFiscalType0
     from ..models.create_product_body_variants_item import CreateProductBodyVariantsItem
 
 
@@ -22,17 +21,19 @@ T = TypeVar("T", bound="CreateProductBody")
 class CreateProductBody:
     """
     Attributes:
-        name (str):
-        type_ (CreateProductBodyType):
-        category (str):
-        warranty_days (int):
-        variants (list[CreateProductBodyVariantsItem]):
-        sales_page (str | Unset):
-        description (str | Unset):
-        enabled (bool | Unset):  Default: True.
-        language (str | Unset):  Default: 'pt-BR'.
-        external_reference (str | Unset):
-        images (list[CreateProductBodyImagesItemType1 | str] | Unset):
+        name (str): Product name (the `slug` is derived from it).
+        type_ (CreateProductBodyType): `physical` (shipped), `digital` or `other`.
+        category (str): Category, free text.
+        warranty_days (int): Warranty offered to the buyer, in days (7–3650).
+        variants (list[CreateProductBodyVariantsItem]): The variants (1–100). The first one is the primary.
+        sales_page (str | Unset): URL of the sales page.
+        description (str | Unset): Description.
+        enabled (bool | Unset): Whether the product is on sale. Default: True.
+        language (str | Unset): Language of the product (e.g. `pt-BR`). Default: 'pt-BR'.
+        external_reference (str | Unset): Your own identifier for the product.
+        images (list[str] | Unset): Image URLs. To attach a file, upload it first (`POST /v1/assets/uploads`, then
+            confirm) and send the asset URL.
+        fiscal (CreateProductBodyFiscalType0 | None | Unset): Fiscal profile of the product; `null` clears it.
     """
 
     name: str
@@ -45,11 +46,13 @@ class CreateProductBody:
     enabled: bool | Unset = True
     language: str | Unset = "pt-BR"
     external_reference: str | Unset = UNSET
-    images: list[CreateProductBodyImagesItemType1 | str] | Unset = UNSET
+    images: list[str] | Unset = UNSET
+    fiscal: CreateProductBodyFiscalType0 | None | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.create_product_body_images_item_type_1 import (
-            CreateProductBodyImagesItemType1,
+        from ..models.create_product_body_fiscal_type_0 import (
+            CreateProductBodyFiscalType0,
         )
 
         name = self.name
@@ -75,19 +78,20 @@ class CreateProductBody:
 
         external_reference = self.external_reference
 
-        images: list[dict[str, Any] | str] | Unset = UNSET
+        images: list[str] | Unset = UNSET
         if not isinstance(self.images, Unset):
-            images = []
-            for images_item_data in self.images:
-                images_item: dict[str, Any] | str
-                if isinstance(images_item_data, CreateProductBodyImagesItemType1):
-                    images_item = images_item_data.to_dict()
-                else:
-                    images_item = images_item_data
-                images.append(images_item)
+            images = self.images
+
+        fiscal: dict[str, Any] | None | Unset
+        if isinstance(self.fiscal, Unset):
+            fiscal = UNSET
+        elif isinstance(self.fiscal, CreateProductBodyFiscalType0):
+            fiscal = self.fiscal.to_dict()
+        else:
+            fiscal = self.fiscal
 
         field_dict: dict[str, Any] = {}
-
+        field_dict.update(self.additional_properties)
         field_dict.update(
             {
                 "name": name,
@@ -109,13 +113,15 @@ class CreateProductBody:
             field_dict["externalReference"] = external_reference
         if images is not UNSET:
             field_dict["images"] = images
+        if fiscal is not UNSET:
+            field_dict["fiscal"] = fiscal
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.create_product_body_images_item_type_1 import (
-            CreateProductBodyImagesItemType1,
+        from ..models.create_product_body_fiscal_type_0 import (
+            CreateProductBodyFiscalType0,
         )
         from ..models.create_product_body_variants_item import (
             CreateProductBodyVariantsItem,
@@ -147,30 +153,24 @@ class CreateProductBody:
 
         external_reference = d.pop("externalReference", UNSET)
 
-        _images = d.pop("images", UNSET)
-        images: list[CreateProductBodyImagesItemType1 | str] | Unset = UNSET
-        if _images is not UNSET:
-            images = []
-            for images_item_data in _images:
+        images = cast(list[str], d.pop("images", UNSET))
 
-                def _parse_images_item(
-                    data: object,
-                ) -> CreateProductBodyImagesItemType1 | str:
-                    try:
-                        if not isinstance(data, dict):
-                            raise TypeError()
-                        images_item_type_1 = CreateProductBodyImagesItemType1.from_dict(
-                            data
-                        )
+        def _parse_fiscal(data: object) -> CreateProductBodyFiscalType0 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                fiscal_type_0 = CreateProductBodyFiscalType0.from_dict(data)
 
-                        return images_item_type_1
-                    except (TypeError, ValueError, AttributeError, KeyError):
-                        pass
-                    return cast(CreateProductBodyImagesItemType1 | str, data)
+                return fiscal_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(CreateProductBodyFiscalType0 | None | Unset, data)
 
-                images_item = _parse_images_item(images_item_data)
-
-                images.append(images_item)
+        fiscal = _parse_fiscal(d.pop("fiscal", UNSET))
 
         create_product_body = cls(
             name=name,
@@ -184,6 +184,24 @@ class CreateProductBody:
             language=language,
             external_reference=external_reference,
             images=images,
+            fiscal=fiscal,
         )
 
+        create_product_body.additional_properties = d
         return create_product_body
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

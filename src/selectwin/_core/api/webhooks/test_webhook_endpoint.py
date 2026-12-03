@@ -6,17 +6,20 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
-from ...models.test_webhook_endpoint_body_type_1 import TestWebhookEndpointBodyType1
+from ...models.test_webhook_endpoint_body import TestWebhookEndpointBody
 from ...models.test_webhook_endpoint_response_202 import TestWebhookEndpointResponse202
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     id: str,
     *,
-    body: Any | TestWebhookEndpointBodyType1,
+    body: TestWebhookEndpointBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+    if not isinstance(x_selectwin_account, Unset):
+        headers["X-Selectwin-Account"] = x_selectwin_account
 
     _kwargs: dict[str, Any] = {
         "method": "post",
@@ -25,10 +28,7 @@ def _get_kwargs(
         ),
     }
 
-    if isinstance(body, TestWebhookEndpointBodyType1):
-        _kwargs["json"] = body.to_dict()
-    else:
-        _kwargs["json"] = body
+    _kwargs["json"] = body.to_dict()
 
     headers["Content-Type"] = "application/json"
 
@@ -65,13 +65,15 @@ def sync_detailed(
     id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: Any | TestWebhookEndpointBodyType1,
+    body: TestWebhookEndpointBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[TestWebhookEndpointResponse202]:
     """Send a synthetic ping to verify wiring
 
     Args:
         id (str):
-        body (Any | TestWebhookEndpointBodyType1):
+        x_selectwin_account (str | Unset):
+        body (TestWebhookEndpointBody):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -84,6 +86,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         id=id,
         body=body,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = client.get_httpx_client().request(
@@ -97,13 +100,15 @@ def sync(
     id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: Any | TestWebhookEndpointBodyType1,
+    body: TestWebhookEndpointBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> TestWebhookEndpointResponse202 | None:
     """Send a synthetic ping to verify wiring
 
     Args:
         id (str):
-        body (Any | TestWebhookEndpointBodyType1):
+        x_selectwin_account (str | Unset):
+        body (TestWebhookEndpointBody):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -117,6 +122,7 @@ def sync(
         id=id,
         client=client,
         body=body,
+        x_selectwin_account=x_selectwin_account,
     ).parsed
 
 
@@ -124,13 +130,15 @@ async def asyncio_detailed(
     id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: Any | TestWebhookEndpointBodyType1,
+    body: TestWebhookEndpointBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[TestWebhookEndpointResponse202]:
     """Send a synthetic ping to verify wiring
 
     Args:
         id (str):
-        body (Any | TestWebhookEndpointBodyType1):
+        x_selectwin_account (str | Unset):
+        body (TestWebhookEndpointBody):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -143,6 +151,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         id=id,
         body=body,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -154,13 +163,15 @@ async def asyncio(
     id: str,
     *,
     client: AuthenticatedClient | Client,
-    body: Any | TestWebhookEndpointBodyType1,
+    body: TestWebhookEndpointBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> TestWebhookEndpointResponse202 | None:
     """Send a synthetic ping to verify wiring
 
     Args:
         id (str):
-        body (Any | TestWebhookEndpointBodyType1):
+        x_selectwin_account (str | Unset):
+        body (TestWebhookEndpointBody):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -175,5 +186,6 @@ async def asyncio(
             id=id,
             client=client,
             body=body,
+            x_selectwin_account=x_selectwin_account,
         )
     ).parsed

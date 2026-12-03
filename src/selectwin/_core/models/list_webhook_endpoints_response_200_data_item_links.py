@@ -17,7 +17,7 @@ T = TypeVar("T", bound="ListWebhookEndpointsResponse200DataItemLinks")
 
 @_attrs_define
 class ListWebhookEndpointsResponse200DataItemLinks:
-    """ """
+    """Links to related operations, keyed by action (`self`, `create`, `update`, `delete`, `list`…)."""
 
     additional_properties: dict[
         str, ListWebhookEndpointsResponse200DataItemLinksAdditionalProperty

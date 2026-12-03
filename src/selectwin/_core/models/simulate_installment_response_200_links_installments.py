@@ -10,10 +10,11 @@ T = TypeVar("T", bound="SimulateInstallmentResponse200LinksInstallments")
 
 @_attrs_define
 class SimulateInstallmentResponse200LinksInstallments:
-    """
+    """A link to a related operation.
+
     Attributes:
-        href (str):
-        method (str):
+        href (str): Absolute URL of the operation.
+        method (str): HTTP method of the operation.
     """
 
     href: str

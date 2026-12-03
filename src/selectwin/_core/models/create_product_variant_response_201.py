@@ -9,6 +9,9 @@ if TYPE_CHECKING:
     from ..models.create_product_variant_response_201_attributes_type_0 import (
         CreateProductVariantResponse201AttributesType0,
     )
+    from ..models.create_product_variant_response_201_fiscal_type_0 import (
+        CreateProductVariantResponse201FiscalType0,
+    )
     from ..models.create_product_variant_response_201_images_type_0_item_type_1 import (
         CreateProductVariantResponse201ImagesType0ItemType1,
     )
@@ -28,21 +31,24 @@ class CreateProductVariantResponse201:
     """
     Attributes:
         id (str): Public identifier (var_/prv_…)
-        product_id (str): Public identifier (prd_/pro_…)
-        name (None | str):
-        slug (None | str):
-        description (None | str):
-        sku (None | str):
-        primary (bool):
-        enabled (bool):
-        pricing (CreateProductVariantResponse201Pricing):
-        images (list[CreateProductVariantResponse201ImagesType0ItemType1 | str] | None):
-        metadata (CreateProductVariantResponse201MetadataType0 | None):
-        attributes (CreateProductVariantResponse201AttributesType0 | None):
-        external_reference (None | str):
-        checkout_url (None | str):
-        created_at (str):
-        updated_at (str):
+        product_id (str): The product the variant belongs to.
+        name (None | str): Variant name.
+        slug (None | str): Slug of the variant.
+        description (None | str): Description; `null` when none.
+        sku (None | str): Your SKU; `null` when none.
+        primary (bool): Whether this is the primary variant of the product.
+        enabled (bool): Whether the variant is on sale.
+        pricing (CreateProductVariantResponse201Pricing): Price and billing model of the variant.
+        images (list[CreateProductVariantResponse201ImagesType0ItemType1 | str] | None): Image URLs; `null` when none.
+        metadata (CreateProductVariantResponse201MetadataType0 | None): Your key-value metadata; `null` when none.
+        attributes (CreateProductVariantResponse201AttributesType0 | None): Free attributes of the variant; `null` when
+            none.
+        external_reference (None | str): Your own identifier for the variant; `null` when none.
+        checkout_url (None | str): URL of the hosted checkout of this variant; `null` when none.
+        fiscal (CreateProductVariantResponse201FiscalType0 | None): What the variant changes in the fiscal profile of
+            the product; `null` = nothing.
+        created_at (str): When the resource was created (ISO 8601, UTC).
+        updated_at (str): When the resource was last updated (ISO 8601, UTC).
     """
 
     id: str
@@ -59,12 +65,16 @@ class CreateProductVariantResponse201:
     attributes: CreateProductVariantResponse201AttributesType0 | None
     external_reference: None | str
     checkout_url: None | str
+    fiscal: CreateProductVariantResponse201FiscalType0 | None
     created_at: str
     updated_at: str
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.create_product_variant_response_201_attributes_type_0 import (
             CreateProductVariantResponse201AttributesType0,
+        )
+        from ..models.create_product_variant_response_201_fiscal_type_0 import (
+            CreateProductVariantResponse201FiscalType0,
         )
         from ..models.create_product_variant_response_201_images_type_0_item_type_1 import (
             CreateProductVariantResponse201ImagesType0ItemType1,
@@ -130,6 +140,12 @@ class CreateProductVariantResponse201:
         checkout_url: None | str
         checkout_url = self.checkout_url
 
+        fiscal: dict[str, Any] | None
+        if isinstance(self.fiscal, CreateProductVariantResponse201FiscalType0):
+            fiscal = self.fiscal.to_dict()
+        else:
+            fiscal = self.fiscal
+
         created_at = self.created_at
 
         updated_at = self.updated_at
@@ -152,6 +168,7 @@ class CreateProductVariantResponse201:
                 "attributes": attributes,
                 "externalReference": external_reference,
                 "checkoutUrl": checkout_url,
+                "fiscal": fiscal,
                 "createdAt": created_at,
                 "updatedAt": updated_at,
             }
@@ -163,6 +180,9 @@ class CreateProductVariantResponse201:
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
         from ..models.create_product_variant_response_201_attributes_type_0 import (
             CreateProductVariantResponse201AttributesType0,
+        )
+        from ..models.create_product_variant_response_201_fiscal_type_0 import (
+            CreateProductVariantResponse201FiscalType0,
         )
         from ..models.create_product_variant_response_201_images_type_0_item_type_1 import (
             CreateProductVariantResponse201ImagesType0ItemType1,
@@ -311,6 +331,25 @@ class CreateProductVariantResponse201:
 
         checkout_url = _parse_checkout_url(d.pop("checkoutUrl"))
 
+        def _parse_fiscal(
+            data: object,
+        ) -> CreateProductVariantResponse201FiscalType0 | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                fiscal_type_0 = CreateProductVariantResponse201FiscalType0.from_dict(
+                    data
+                )
+
+                return fiscal_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(CreateProductVariantResponse201FiscalType0 | None, data)
+
+        fiscal = _parse_fiscal(d.pop("fiscal"))
+
         created_at = d.pop("createdAt")
 
         updated_at = d.pop("updatedAt")
@@ -330,6 +369,7 @@ class CreateProductVariantResponse201:
             attributes=attributes,
             external_reference=external_reference,
             checkout_url=checkout_url,
+            fiscal=fiscal,
             created_at=created_at,
             updated_at=updated_at,
         )

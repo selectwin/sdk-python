@@ -17,7 +17,7 @@ T = TypeVar("T", bound="ResumeSubscriptionResponse200Links")
 
 @_attrs_define
 class ResumeSubscriptionResponse200Links:
-    """ """
+    """Links to related operations, keyed by action (`self`, `create`, `update`, `delete`, `list`…)."""
 
     additional_properties: dict[
         str, ResumeSubscriptionResponse200LinksAdditionalProperty

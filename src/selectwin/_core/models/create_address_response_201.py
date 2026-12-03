@@ -28,28 +28,31 @@ class CreateAddressResponse201:
     """
     Attributes:
         id (str): Public identifier (addr_/cad_/cadm_/add_…)
-        owner_type (CreateAddressResponse201OwnerType):
-        owner_id (str):
-        street (None | str):
-        number (None | str):
-        complement (None | str):
-        district (None | str):
-        city (None | str):
-        state (None | str):
-        country (None | str):
-        postcode (str):
-        latitude (None | str):
-        longitude (None | str):
-        primary (bool):
-        line (None | str):
-        line1 (None | str):
-        line2 (None | str):
-        line3 (None | str):
-        metadata (CreateAddressResponse201MetadataType0 | None):
-        updated_at (str):
-        created_at (str):
-        merchant (CreateAddressResponse201Merchant | Unset):
-        field_links (CreateAddressResponse201Links | Unset):
+        owner_type (CreateAddressResponse201OwnerType): Who owns the address: a `customer`, the `company` itself, a
+            `user` or a `vendor`.
+        owner_id (str): Public id of the owner.
+        street (None | str): Street name.
+        number (None | str): Street number.
+        complement (None | str): Address line 2 (apartment, suite, block…).
+        district (None | str): District / neighbourhood.
+        city (None | str): City.
+        state (None | str): State (two-letter code).
+        country (None | str): Country code (ISO 3166-1).
+        postcode (str): Postal code (CEP), digits only.
+        latitude (None | str): Latitude, decimal degrees as text; `null` when unknown.
+        longitude (None | str): Longitude, decimal degrees as text; `null` when unknown.
+        primary (bool): Whether this is the primary address of its owner.
+        line (None | str): The whole address in one line.
+        line1 (None | str): First line: street and number.
+        line2 (None | str): Second line: district.
+        line3 (None | str): Third line: city, state and postal code.
+        metadata (CreateAddressResponse201MetadataType0 | None): Your key-value metadata; `null` when none.
+        updated_at (str): When the resource was last updated (ISO 8601, UTC).
+        created_at (str): When the resource was created (ISO 8601, UTC).
+        merchant (CreateAddressResponse201Merchant | Unset): The account that owns the resource (the merchant of
+            record).
+        field_links (CreateAddressResponse201Links | Unset): Links to related operations, keyed by action (`self`,
+            `create`, `update`, `delete`, `list`…).
     """
 
     id: str

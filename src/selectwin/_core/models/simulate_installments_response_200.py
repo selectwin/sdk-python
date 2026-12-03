@@ -29,11 +29,13 @@ T = TypeVar("T", bound="SimulateInstallmentsResponse200")
 class SimulateInstallmentsResponse200:
     """
     Attributes:
-        plan_id (None | str):
-        resource (SimulateInstallmentsResponse200Resource):
-        installments (list[SimulateInstallmentsResponse200InstallmentsItem]):
-        field_links (SimulateInstallmentsResponse200Links):
-        merchant (SimulateInstallmentsResponse200Merchant | Unset):
+        plan_id (None | str): The fee plan used; `null` when the account has none.
+        resource (SimulateInstallmentsResponse200Resource): The method simulated.
+        installments (list[SimulateInstallmentsResponse200InstallmentsItem]): The installment options, from 1 up to the
+            maximum of your account.
+        field_links (SimulateInstallmentsResponse200Links): Links to the other simulators.
+        merchant (SimulateInstallmentsResponse200Merchant | Unset): The account that owns the resource (the merchant of
+            record).
     """
 
     plan_id: None | str

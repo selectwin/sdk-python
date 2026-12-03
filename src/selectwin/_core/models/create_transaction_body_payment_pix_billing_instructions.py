@@ -4,6 +4,7 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
+from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
@@ -24,11 +25,16 @@ T = TypeVar("T", bound="CreateTransactionBodyPaymentPixBillingInstructions")
 
 @_attrs_define
 class CreateTransactionBodyPaymentPixBillingInstructions:
-    """
-    Attributes:
-        late_fee (CreateTransactionBodyPaymentPixBillingInstructionsLateFee | Unset):
-        interest (CreateTransactionBodyPaymentPixBillingInstructionsInterest | Unset):
-        discounts (list[CreateTransactionBodyPaymentPixBillingInstructionsDiscountsItem] | Unset):
+    """Not available on a dated Pix: early-payment discounts are refused (422 billingDiscountNotAvailable). Late fee and
+    interest are not supported on Pix.
+
+        Attributes:
+            late_fee (CreateTransactionBodyPaymentPixBillingInstructionsLateFee | Unset): Late fee (multa) after the due
+                date.
+            interest (CreateTransactionBodyPaymentPixBillingInstructionsInterest | Unset): Interest (juros) after the due
+                date.
+            discounts (list[CreateTransactionBodyPaymentPixBillingInstructionsDiscountsItem] | Unset): Early-payment
+                discounts (1–3 tiers). Not every bank applies more than the first.
     """
 
     late_fee: CreateTransactionBodyPaymentPixBillingInstructionsLateFee | Unset = UNSET
@@ -36,6 +42,7 @@ class CreateTransactionBodyPaymentPixBillingInstructions:
     discounts: (
         list[CreateTransactionBodyPaymentPixBillingInstructionsDiscountsItem] | Unset
     ) = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         late_fee: dict[str, Any] | Unset = UNSET
@@ -54,7 +61,7 @@ class CreateTransactionBodyPaymentPixBillingInstructions:
                 discounts.append(discounts_item)
 
         field_dict: dict[str, Any] = {}
-
+        field_dict.update(self.additional_properties)
         field_dict.update({})
         if late_fee is not UNSET:
             field_dict["lateFee"] = late_fee
@@ -120,4 +127,21 @@ class CreateTransactionBodyPaymentPixBillingInstructions:
             discounts=discounts,
         )
 
+        create_transaction_body_payment_pix_billing_instructions.additional_properties = d
         return create_transaction_body_payment_pix_billing_instructions
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

@@ -12,9 +12,9 @@ T = TypeVar("T", bound="UtilsTypesOfBankAccountsResponse200DataItem")
 class UtilsTypesOfBankAccountsResponse200DataItem:
     """
     Attributes:
-        bank_id (int):
-        bank_code (None | str):
-        name (None | str):
+        bank_id (int): Internal id of the bank.
+        bank_code (None | str): Bank code (COMPE).
+        name (None | str): Bank name.
     """
 
     bank_id: int

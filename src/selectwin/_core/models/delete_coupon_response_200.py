@@ -14,9 +14,9 @@ T = TypeVar("T", bound="DeleteCouponResponse200")
 class DeleteCouponResponse200:
     """
     Attributes:
-        id (str): Public identifier (dis_/coup_…)
-        resource (DeleteCouponResponse200Resource):
-        deleted (bool):
+        id (str): Public id of the deleted resource.
+        resource (DeleteCouponResponse200Resource): Name of the resource that was deleted.
+        deleted (bool): Always `true`: the deletion was done.
     """
 
     id: str

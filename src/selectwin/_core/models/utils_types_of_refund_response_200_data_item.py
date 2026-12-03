@@ -12,8 +12,8 @@ T = TypeVar("T", bound="UtilsTypesOfRefundResponse200DataItem")
 class UtilsTypesOfRefundResponse200DataItem:
     """
     Attributes:
-        category_id (int):
-        name (None | str):
+        category_id (int): Id of the category.
+        name (None | str): Name of the category.
     """
 
     category_id: int

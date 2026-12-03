@@ -4,14 +4,13 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
+from attrs import field as _attrs_field
 
 from ..models.update_product_body_type import UpdateProductBodyType
 from ..types import UNSET, Unset
 
 if TYPE_CHECKING:
-    from ..models.update_product_body_images_item_type_1 import (
-        UpdateProductBodyImagesItemType1,
-    )
+    from ..models.update_product_body_fiscal_type_0 import UpdateProductBodyFiscalType0
 
 
 T = TypeVar("T", bound="UpdateProductBody")
@@ -21,32 +20,36 @@ T = TypeVar("T", bound="UpdateProductBody")
 class UpdateProductBody:
     """
     Attributes:
-        name (str | Unset):
-        sales_page (str | Unset):
-        description (str | Unset):
-        enabled (bool | Unset):  Default: True.
-        type_ (UpdateProductBodyType | Unset):
-        language (str | Unset):  Default: 'pt-BR'.
-        category (str | Unset):
-        external_reference (str | Unset):
-        warranty_days (int | Unset):
-        images (list[str | UpdateProductBodyImagesItemType1] | Unset):
+        name (str | Unset): Product name (the `slug` is derived from it).
+        sales_page (str | Unset): URL of the sales page.
+        description (str | Unset): Description.
+        enabled (bool | Unset): Whether the product is on sale.
+        type_ (UpdateProductBodyType | Unset): `physical` (shipped), `digital` or `other`.
+        language (str | Unset): Language of the product (e.g. `pt-BR`).
+        category (str | Unset): Category, free text.
+        external_reference (str | Unset): Your own identifier for the product.
+        warranty_days (int | Unset): Warranty offered to the buyer, in days (7–3650).
+        images (list[str] | Unset): Image URLs. To attach a file, upload it first (`POST /v1/assets/uploads`, then
+            confirm) and send the asset URL.
+        fiscal (None | Unset | UpdateProductBodyFiscalType0): Fiscal profile of the product; `null` clears it.
     """
 
     name: str | Unset = UNSET
     sales_page: str | Unset = UNSET
     description: str | Unset = UNSET
-    enabled: bool | Unset = True
+    enabled: bool | Unset = UNSET
     type_: UpdateProductBodyType | Unset = UNSET
-    language: str | Unset = "pt-BR"
+    language: str | Unset = UNSET
     category: str | Unset = UNSET
     external_reference: str | Unset = UNSET
     warranty_days: int | Unset = UNSET
-    images: list[str | UpdateProductBodyImagesItemType1] | Unset = UNSET
+    images: list[str] | Unset = UNSET
+    fiscal: None | Unset | UpdateProductBodyFiscalType0 = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
-        from ..models.update_product_body_images_item_type_1 import (
-            UpdateProductBodyImagesItemType1,
+        from ..models.update_product_body_fiscal_type_0 import (
+            UpdateProductBodyFiscalType0,
         )
 
         name = self.name
@@ -69,19 +72,20 @@ class UpdateProductBody:
 
         warranty_days = self.warranty_days
 
-        images: list[dict[str, Any] | str] | Unset = UNSET
+        images: list[str] | Unset = UNSET
         if not isinstance(self.images, Unset):
-            images = []
-            for images_item_data in self.images:
-                images_item: dict[str, Any] | str
-                if isinstance(images_item_data, UpdateProductBodyImagesItemType1):
-                    images_item = images_item_data.to_dict()
-                else:
-                    images_item = images_item_data
-                images.append(images_item)
+            images = self.images
+
+        fiscal: dict[str, Any] | None | Unset
+        if isinstance(self.fiscal, Unset):
+            fiscal = UNSET
+        elif isinstance(self.fiscal, UpdateProductBodyFiscalType0):
+            fiscal = self.fiscal.to_dict()
+        else:
+            fiscal = self.fiscal
 
         field_dict: dict[str, Any] = {}
-
+        field_dict.update(self.additional_properties)
         field_dict.update({})
         if name is not UNSET:
             field_dict["name"] = name
@@ -103,13 +107,15 @@ class UpdateProductBody:
             field_dict["warrantyDays"] = warranty_days
         if images is not UNSET:
             field_dict["images"] = images
+        if fiscal is not UNSET:
+            field_dict["fiscal"] = fiscal
 
         return field_dict
 
     @classmethod
     def from_dict(cls: type[T], src_dict: Mapping[str, Any]) -> T:
-        from ..models.update_product_body_images_item_type_1 import (
-            UpdateProductBodyImagesItemType1,
+        from ..models.update_product_body_fiscal_type_0 import (
+            UpdateProductBodyFiscalType0,
         )
 
         d = dict(src_dict)
@@ -136,30 +142,24 @@ class UpdateProductBody:
 
         warranty_days = d.pop("warrantyDays", UNSET)
 
-        _images = d.pop("images", UNSET)
-        images: list[str | UpdateProductBodyImagesItemType1] | Unset = UNSET
-        if _images is not UNSET:
-            images = []
-            for images_item_data in _images:
+        images = cast(list[str], d.pop("images", UNSET))
 
-                def _parse_images_item(
-                    data: object,
-                ) -> str | UpdateProductBodyImagesItemType1:
-                    try:
-                        if not isinstance(data, dict):
-                            raise TypeError()
-                        images_item_type_1 = UpdateProductBodyImagesItemType1.from_dict(
-                            data
-                        )
+        def _parse_fiscal(data: object) -> None | Unset | UpdateProductBodyFiscalType0:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                fiscal_type_0 = UpdateProductBodyFiscalType0.from_dict(data)
 
-                        return images_item_type_1
-                    except (TypeError, ValueError, AttributeError, KeyError):
-                        pass
-                    return cast(str | UpdateProductBodyImagesItemType1, data)
+                return fiscal_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | Unset | UpdateProductBodyFiscalType0, data)
 
-                images_item = _parse_images_item(images_item_data)
-
-                images.append(images_item)
+        fiscal = _parse_fiscal(d.pop("fiscal", UNSET))
 
         update_product_body = cls(
             name=name,
@@ -172,6 +172,24 @@ class UpdateProductBody:
             external_reference=external_reference,
             warranty_days=warranty_days,
             images=images,
+            fiscal=fiscal,
         )
 
+        update_product_body.additional_properties = d
         return update_product_body
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

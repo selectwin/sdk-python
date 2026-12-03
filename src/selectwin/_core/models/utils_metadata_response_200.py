@@ -16,7 +16,7 @@ T = TypeVar("T", bound="UtilsMetadataResponse200")
 class UtilsMetadataResponse200:
     """
     Attributes:
-        data (UtilsMetadataResponse200Data):
+        data (UtilsMetadataResponse200Data): The value sets the API accepts.
     """
 
     data: UtilsMetadataResponse200Data

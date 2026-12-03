@@ -23,11 +23,13 @@ T = TypeVar("T", bound="DeleteWebhookEndpointResponse200")
 class DeleteWebhookEndpointResponse200:
     """
     Attributes:
-        id (str):
-        resource (str):
-        deleted (bool):
-        merchant (DeleteWebhookEndpointResponse200Merchant | Unset):
-        field_links (DeleteWebhookEndpointResponse200Links | Unset):
+        id (str): Public id of the deleted resource.
+        resource (str): Name of the resource that was deleted.
+        deleted (bool): Always `true`: the deletion was done.
+        merchant (DeleteWebhookEndpointResponse200Merchant | Unset): The account that owns the resource (the merchant of
+            record).
+        field_links (DeleteWebhookEndpointResponse200Links | Unset): Links to related operations, keyed by action
+            (`self`, `create`, `update`, `delete`, `list`…).
     """
 
     id: str

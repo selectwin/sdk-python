@@ -10,11 +10,12 @@ T = TypeVar("T", bound="GetSubscriptionResponse200LinksAdditionalProperty")
 
 @_attrs_define
 class GetSubscriptionResponse200LinksAdditionalProperty:
-    """
+    """A link to a related operation.
+
     Attributes:
-        href (str):
-        method (str):
-        description (str):
+        href (str): Absolute URL of the operation.
+        method (str): HTTP method of the operation.
+        description (str): What the operation does.
     """
 
     href: str

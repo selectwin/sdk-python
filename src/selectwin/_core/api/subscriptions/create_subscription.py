@@ -7,14 +7,17 @@ from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.create_subscription_body import CreateSubscriptionBody
 from ...models.create_subscription_response_201 import CreateSubscriptionResponse201
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
     body: CreateSubscriptionBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+    if not isinstance(x_selectwin_account, Unset):
+        headers["X-Selectwin-Account"] = x_selectwin_account
 
     _kwargs: dict[str, Any] = {
         "method": "post",
@@ -58,6 +61,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: CreateSubscriptionBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[CreateSubscriptionResponse201]:
     """Create a subscription
 
@@ -69,6 +73,7 @@ def sync_detailed(
     subscription is born `trialing` and is NOT charged until the trial ends.
 
     Args:
+        x_selectwin_account (str | Unset):
         body (CreateSubscriptionBody):
 
     Raises:
@@ -81,6 +86,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = client.get_httpx_client().request(
@@ -94,6 +100,7 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: CreateSubscriptionBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> CreateSubscriptionResponse201 | None:
     """Create a subscription
 
@@ -105,6 +112,7 @@ def sync(
     subscription is born `trialing` and is NOT charged until the trial ends.
 
     Args:
+        x_selectwin_account (str | Unset):
         body (CreateSubscriptionBody):
 
     Raises:
@@ -118,6 +126,7 @@ def sync(
     return sync_detailed(
         client=client,
         body=body,
+        x_selectwin_account=x_selectwin_account,
     ).parsed
 
 
@@ -125,6 +134,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: CreateSubscriptionBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[CreateSubscriptionResponse201]:
     """Create a subscription
 
@@ -136,6 +146,7 @@ async def asyncio_detailed(
     subscription is born `trialing` and is NOT charged until the trial ends.
 
     Args:
+        x_selectwin_account (str | Unset):
         body (CreateSubscriptionBody):
 
     Raises:
@@ -148,6 +159,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -159,6 +171,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: CreateSubscriptionBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> CreateSubscriptionResponse201 | None:
     """Create a subscription
 
@@ -170,6 +183,7 @@ async def asyncio(
     subscription is born `trialing` and is NOT charged until the trial ends.
 
     Args:
+        x_selectwin_account (str | Unset):
         body (CreateSubscriptionBody):
 
     Raises:
@@ -184,5 +198,6 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             body=body,
+            x_selectwin_account=x_selectwin_account,
         )
     ).parsed

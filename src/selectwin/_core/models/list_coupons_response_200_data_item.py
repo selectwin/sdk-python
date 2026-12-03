@@ -20,27 +20,30 @@ class ListCouponsResponse200DataItem:
     """
     Attributes:
         id (str): Public identifier (dis_/coup_…)
-        name (None | str):
-        code (None | str):
-        type_ (ListCouponsResponse200DataItemType):
-        value (float):
-        enabled (bool):
-        min_cart_amount (int | None):
-        max_cart_amount (int | None):
-        min_cart_items (int | None):
-        max_cart_items (int | None):
-        usage_limit (int | None):
-        usage_quantity (int | None):
-        limit_one_use_per_customer (bool):
-        is_cumulative (bool):
-        init_date (None | str):
-        end_date (None | str):
-        allowed_item_ids (list[Any] | None):
-        allowed_customer_ids (list[Any] | None):
-        scope (ListCouponsResponse200DataItemScope):
-        recurring_cycles (int | None):
-        created_at (str):
-        updated_at (str):
+        name (None | str): Coupon name.
+        code (None | str): The code the buyer types.
+        type_ (ListCouponsResponse200DataItemType): `flat` (a fixed amount) or `percentage`.
+        value (float): For `percentage`, the rate (0–100); for `flat`, the amount in reais (decimal).
+        enabled (bool): Whether the coupon can be used.
+        min_cart_amount (int | None): Minimum cart amount (cents); `null` = none.
+        max_cart_amount (int | None): Maximum cart amount (cents); `null` = none.
+        min_cart_items (int | None): Minimum number of items; `null` = none.
+        max_cart_items (int | None): Maximum number of items; `null` = none.
+        usage_limit (int | None): Total number of uses allowed; `null` or 0 = unlimited.
+        usage_quantity (int | None): Uses allowed per customer; `null` or 0 = unlimited.
+        limit_one_use_per_customer (bool): Each customer can use the coupon once.
+        is_cumulative (bool): Whether it can be combined with other coupons.
+        init_date (None | str): From when the coupon is valid; `null` = no start.
+        end_date (None | str): Until when the coupon is valid; `null` = no end.
+        allowed_item_ids (list[Any] | None): Variant ids the coupon is restricted to; `null` = any item.
+        allowed_customer_ids (list[Any] | None): Customer ids the coupon is restricted to; `null` = any customer.
+        scope (ListCouponsResponse200DataItemScope): On a subscription: `firstCharge` (first charge only) or `recurring`
+            (every cycle, up to `recurringCycles`).
+        recurring_cycles (int | None): With `scope=recurring`: how many cycles get the discount; `null` = every cycle.
+        redemptions_count (int): How many times the coupon was used (held and confirmed). Exhausted when `usageLimit >
+            0` and this reaches it.
+        created_at (str): When the resource was created (ISO 8601, UTC).
+        updated_at (str): When the resource was last updated (ISO 8601, UTC).
     """
 
     id: str
@@ -63,6 +66,7 @@ class ListCouponsResponse200DataItem:
     allowed_customer_ids: list[Any] | None
     scope: ListCouponsResponse200DataItemScope
     recurring_cycles: int | None
+    redemptions_count: int
     created_at: str
     updated_at: str
 
@@ -128,6 +132,8 @@ class ListCouponsResponse200DataItem:
         recurring_cycles: int | None
         recurring_cycles = self.recurring_cycles
 
+        redemptions_count = self.redemptions_count
+
         created_at = self.created_at
 
         updated_at = self.updated_at
@@ -156,6 +162,7 @@ class ListCouponsResponse200DataItem:
                 "allowedCustomerIds": allowed_customer_ids,
                 "scope": scope,
                 "recurringCycles": recurring_cycles,
+                "redemptionsCount": redemptions_count,
                 "createdAt": created_at,
                 "updatedAt": updated_at,
             }
@@ -287,6 +294,8 @@ class ListCouponsResponse200DataItem:
 
         recurring_cycles = _parse_recurring_cycles(d.pop("recurringCycles"))
 
+        redemptions_count = d.pop("redemptionsCount")
+
         created_at = d.pop("createdAt")
 
         updated_at = d.pop("updatedAt")
@@ -312,6 +321,7 @@ class ListCouponsResponse200DataItem:
             allowed_customer_ids=allowed_customer_ids,
             scope=scope,
             recurring_cycles=recurring_cycles,
+            redemptions_count=redemptions_count,
             created_at=created_at,
             updated_at=updated_at,
         )

@@ -11,7 +11,7 @@ T = TypeVar("T", bound="UpdateCheckoutSessionBodyUtm")
 
 @_attrs_define
 class UpdateCheckoutSessionBodyUtm:
-    """ """
+    """Marketing attribution (`source`, `medium`, `campaign`, `content`, `term`). Captured once; immutable on update."""
 
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

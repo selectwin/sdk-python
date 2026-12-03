@@ -16,9 +16,9 @@ T = TypeVar("T", bound="DeleteCheckoutSessionResponse200")
 class DeleteCheckoutSessionResponse200:
     """
     Attributes:
-        id (str): Public identifier (sess_/ckts_/ses_…)
-        resource (DeleteCheckoutSessionResponse200Resource):
-        deleted (bool):
+        id (str): Public id of the deleted resource.
+        resource (DeleteCheckoutSessionResponse200Resource): Name of the resource that was deleted.
+        deleted (bool): Always `true`: the deletion was done.
     """
 
     id: str

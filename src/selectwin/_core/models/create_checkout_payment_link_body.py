@@ -5,6 +5,7 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
+from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
@@ -27,15 +28,22 @@ T = TypeVar("T", bound="CreateCheckoutPaymentLinkBody")
 class CreateCheckoutPaymentLinkBody:
     """
     Attributes:
-        name (str):
-        items (list[CreateCheckoutPaymentLinkBodyItemsItem]):
-        discounts (list[str] | Unset):
-        custom_inputs (list[CreateCheckoutPaymentLinkBodyCustomInputsItem] | Unset):
-        expires_at (datetime.datetime | Unset):
-        available_at (datetime.datetime | Unset):
-        editable (bool | Unset):  Default: False.
-        template_id (str | Unset): Public identifier (tmpl_/ckt_…)
-        metadata (CreateCheckoutPaymentLinkBodyMetadata | Unset):
+        name (str): Link name, for your reference.
+        items (list[CreateCheckoutPaymentLinkBodyItemsItem]): The fixed cart of the link (1–100 lines).
+        discounts (list[str] | Unset): Coupon codes applied when the link opens (validated at charge time).
+        custom_inputs (list[CreateCheckoutPaymentLinkBodyCustomInputsItem] | Unset): Extra fields the checkout asks the
+            buyer (free JSON, up to 50).
+        expires_at (datetime.datetime | Unset): When the link stops opening.
+        available_at (datetime.datetime | Unset): When the link starts opening.
+        editable (bool | Unset): Whether the buyer can change the quantities. Default: False.
+        template_id (str | Unset): A checkout template of yours (look and feel); omitted = the default checkout.
+        domain_id (str | Unset): The host the URL is built on: one of your ready checkout domains. Omitted = your oldest
+            ready checkout domain, else the platform domain (`pay.selectwin.io`) when you have none.
+        integration_id (str | Unset): The integration a sale through this link belongs to (`app_…`): the checkout
+            session is stamped with it.
+        metadata (CreateCheckoutPaymentLinkBodyMetadata | Unset): Free JSON object — at most 50 keys, keys up to 40
+            characters, each value up to 500 characters (its JSON, when not a string), the whole object up to 8192 bytes as
+            JSON.
     """
 
     name: str
@@ -46,7 +54,10 @@ class CreateCheckoutPaymentLinkBody:
     available_at: datetime.datetime | Unset = UNSET
     editable: bool | Unset = False
     template_id: str | Unset = UNSET
+    domain_id: str | Unset = UNSET
+    integration_id: str | Unset = UNSET
     metadata: CreateCheckoutPaymentLinkBodyMetadata | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         name = self.name
@@ -79,12 +90,16 @@ class CreateCheckoutPaymentLinkBody:
 
         template_id = self.template_id
 
+        domain_id = self.domain_id
+
+        integration_id = self.integration_id
+
         metadata: dict[str, Any] | Unset = UNSET
         if not isinstance(self.metadata, Unset):
             metadata = self.metadata.to_dict()
 
         field_dict: dict[str, Any] = {}
-
+        field_dict.update(self.additional_properties)
         field_dict.update(
             {
                 "name": name,
@@ -103,6 +118,10 @@ class CreateCheckoutPaymentLinkBody:
             field_dict["editable"] = editable
         if template_id is not UNSET:
             field_dict["templateId"] = template_id
+        if domain_id is not UNSET:
+            field_dict["domainId"] = domain_id
+        if integration_id is not UNSET:
+            field_dict["integrationId"] = integration_id
         if metadata is not UNSET:
             field_dict["metadata"] = metadata
 
@@ -167,6 +186,10 @@ class CreateCheckoutPaymentLinkBody:
 
         template_id = d.pop("templateId", UNSET)
 
+        domain_id = d.pop("domainId", UNSET)
+
+        integration_id = d.pop("integrationId", UNSET)
+
         _metadata = d.pop("metadata", UNSET)
         metadata: CreateCheckoutPaymentLinkBodyMetadata | Unset
         if isinstance(_metadata, Unset):
@@ -183,7 +206,26 @@ class CreateCheckoutPaymentLinkBody:
             available_at=available_at,
             editable=editable,
             template_id=template_id,
+            domain_id=domain_id,
+            integration_id=integration_id,
             metadata=metadata,
         )
 
+        create_checkout_payment_link_body.additional_properties = d
         return create_checkout_payment_link_body
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

@@ -19,20 +19,20 @@ T = TypeVar("T", bound="ListProductsResponse200")
 class ListProductsResponse200:
     """
     Attributes:
-        offset (int):
-        limit (int):
-        total (int):
-        page (ListProductsResponse200Page):
-        data (list[ListProductsResponse200DataItem]):
-        has_more (bool):
+        offset (int): Offset of the first item of this page, as requested.
+        limit (int): Page size, as requested.
+        total (int): Total number of items that match the filters.
+        page (ListProductsResponse200Page): Paging cursors of the list.
+        has_more (bool): `true` when there are more items after this page.
+        data (list[ListProductsResponse200DataItem]): The items of this page.
     """
 
     offset: int
     limit: int
     total: int
     page: ListProductsResponse200Page
-    data: list[ListProductsResponse200DataItem]
     has_more: bool
+    data: list[ListProductsResponse200DataItem]
 
     def to_dict(self) -> dict[str, Any]:
         offset = self.offset
@@ -43,12 +43,12 @@ class ListProductsResponse200:
 
         page = self.page.to_dict()
 
+        has_more = self.has_more
+
         data = []
         for data_item_data in self.data:
             data_item = data_item_data.to_dict()
             data.append(data_item)
-
-        has_more = self.has_more
 
         field_dict: dict[str, Any] = {}
 
@@ -58,8 +58,8 @@ class ListProductsResponse200:
                 "limit": limit,
                 "total": total,
                 "page": page,
-                "data": data,
                 "hasMore": has_more,
+                "data": data,
             }
         )
 
@@ -81,6 +81,8 @@ class ListProductsResponse200:
 
         page = ListProductsResponse200Page.from_dict(d.pop("page"))
 
+        has_more = d.pop("hasMore")
+
         data = []
         _data = d.pop("data")
         for data_item_data in _data:
@@ -88,15 +90,13 @@ class ListProductsResponse200:
 
             data.append(data_item)
 
-        has_more = d.pop("hasMore")
-
         list_products_response_200 = cls(
             offset=offset,
             limit=limit,
             total=total,
             page=page,
-            data=data,
             has_more=has_more,
+            data=data,
         )
 
         return list_products_response_200

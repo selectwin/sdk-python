@@ -17,25 +17,27 @@ T = TypeVar("T", bound="UpdateCouponBody")
 class UpdateCouponBody:
     """
     Attributes:
-        name (str | Unset):
-        code (str | Unset):
-        type_ (UpdateCouponBodyType | Unset):
-        value (float | Unset):
-        enabled (bool | Unset):
-        min_cart_amount (int | Unset):
-        max_cart_amount (int | Unset):
-        min_cart_items (int | Unset):
-        max_cart_items (int | Unset):
-        usage_limit (int | Unset):
-        usage_quantity (int | Unset):
-        limit_one_use_per_customer (bool | Unset):
-        is_cumulative (bool | Unset):
-        init_date (datetime.datetime | Unset):
-        end_date (datetime.datetime | Unset):
-        allowed_item_ids (list[str] | Unset):
-        allowed_customer_ids (list[str] | Unset):
-        scope (UpdateCouponBodyScope | Unset):
-        recurring_cycles (int | None | Unset):
+        name (str | Unset): Coupon name, for your own reference.
+        code (str | Unset): The code the buyer types.
+        type_ (UpdateCouponBodyType | Unset): `flat` (a fixed amount) or `percentage`.
+        value (float | Unset): For `percentage`, the rate (0–100); for `flat`, the amount in reais (decimal).
+        enabled (bool | Unset): Whether the coupon can be used.
+        min_cart_amount (int | Unset): Minimum cart amount for the coupon to apply (cents).
+        max_cart_amount (int | Unset): Maximum cart amount for the coupon to apply (cents).
+        min_cart_items (int | Unset): Minimum number of items in the cart.
+        max_cart_items (int | Unset): Maximum number of items in the cart.
+        usage_limit (int | Unset): Total number of uses allowed (0 = unlimited).
+        usage_quantity (int | Unset): Uses allowed per customer (0 = unlimited).
+        limit_one_use_per_customer (bool | Unset): Each customer can use the coupon once.
+        is_cumulative (bool | Unset): Whether it can be combined with other coupons.
+        init_date (datetime.datetime | None | Unset): From when the coupon is valid; `null` clears it.
+        end_date (datetime.datetime | None | Unset): Until when the coupon is valid; `null` clears it.
+        allowed_item_ids (list[str] | Unset): Only these variants get the discount (variant ids).
+        allowed_customer_ids (list[str] | Unset): Only these customers can use the coupon.
+        scope (UpdateCouponBodyScope | Unset): On a subscription: `firstCharge` discounts only the first charge
+            (default); `recurring` is re-applied every cycle, up to `recurringCycles`.
+        recurring_cycles (int | None | Unset): With `scope=recurring`: how many cycles get the discount; `null` = every
+            cycle.
     """
 
     name: str | Unset = UNSET
@@ -51,8 +53,8 @@ class UpdateCouponBody:
     usage_quantity: int | Unset = UNSET
     limit_one_use_per_customer: bool | Unset = UNSET
     is_cumulative: bool | Unset = UNSET
-    init_date: datetime.datetime | Unset = UNSET
-    end_date: datetime.datetime | Unset = UNSET
+    init_date: datetime.datetime | None | Unset = UNSET
+    end_date: datetime.datetime | None | Unset = UNSET
     allowed_item_ids: list[str] | Unset = UNSET
     allowed_customer_ids: list[str] | Unset = UNSET
     scope: UpdateCouponBodyScope | Unset = UNSET
@@ -87,13 +89,21 @@ class UpdateCouponBody:
 
         is_cumulative = self.is_cumulative
 
-        init_date: str | Unset = UNSET
-        if not isinstance(self.init_date, Unset):
+        init_date: None | str | Unset
+        if isinstance(self.init_date, Unset):
+            init_date = UNSET
+        elif isinstance(self.init_date, datetime.datetime):
             init_date = self.init_date.isoformat()
+        else:
+            init_date = self.init_date
 
-        end_date: str | Unset = UNSET
-        if not isinstance(self.end_date, Unset):
+        end_date: None | str | Unset
+        if isinstance(self.end_date, Unset):
+            end_date = UNSET
+        elif isinstance(self.end_date, datetime.datetime):
             end_date = self.end_date.isoformat()
+        else:
+            end_date = self.end_date
 
         allowed_item_ids: list[str] | Unset = UNSET
         if not isinstance(self.allowed_item_ids, Unset):
@@ -191,19 +201,39 @@ class UpdateCouponBody:
 
         is_cumulative = d.pop("isCumulative", UNSET)
 
-        _init_date = d.pop("initDate", UNSET)
-        init_date: datetime.datetime | Unset
-        if isinstance(_init_date, Unset):
-            init_date = UNSET
-        else:
-            init_date = datetime.datetime.fromisoformat(_init_date)
+        def _parse_init_date(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                init_date_type_0 = datetime.datetime.fromisoformat(data)
 
-        _end_date = d.pop("endDate", UNSET)
-        end_date: datetime.datetime | Unset
-        if isinstance(_end_date, Unset):
-            end_date = UNSET
-        else:
-            end_date = datetime.datetime.fromisoformat(_end_date)
+                return init_date_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        init_date = _parse_init_date(d.pop("initDate", UNSET))
+
+        def _parse_end_date(data: object) -> datetime.datetime | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, str):
+                    raise TypeError()
+                end_date_type_0 = datetime.datetime.fromisoformat(data)
+
+                return end_date_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(datetime.datetime | None | Unset, data)
+
+        end_date = _parse_end_date(d.pop("endDate", UNSET))
 
         allowed_item_ids = cast(list[str], d.pop("allowedItemIds", UNSET))
 

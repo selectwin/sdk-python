@@ -6,6 +6,7 @@ import httpx
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
+from ...models.list_subscriptions_method import ListSubscriptionsMethod
 from ...models.list_subscriptions_response_200 import ListSubscriptionsResponse200
 from ...models.list_subscriptions_status import ListSubscriptionsStatus
 from ...types import UNSET, Response, Unset
@@ -22,10 +23,16 @@ def _get_kwargs(
     daterangelt: datetime.datetime | Unset = UNSET,
     daterangelte: datetime.datetime | Unset = UNSET,
     status: ListSubscriptionsStatus | Unset = UNSET,
+    method: ListSubscriptionsMethod | Unset = UNSET,
     customer_id: str | Unset = UNSET,
     customerid: str | Unset = UNSET,
     externalreference: str | Unset = UNSET,
+    customerdocument: str | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
+    if not isinstance(x_selectwin_account, Unset):
+        headers["X-Selectwin-Account"] = x_selectwin_account
 
     params: dict[str, Any] = {}
 
@@ -70,11 +77,19 @@ def _get_kwargs(
 
     params["status"] = json_status
 
+    json_method: str | Unset = UNSET
+    if not isinstance(method, Unset):
+        json_method = method.value
+
+    params["method"] = json_method
+
     params["customerId"] = customer_id
 
     params["customerid"] = customerid
 
     params["externalreference"] = externalreference
+
+    params["customerdocument"] = customerdocument
 
     params = {k: v for k, v in params.items() if v is not UNSET and v is not None}
 
@@ -84,6 +99,7 @@ def _get_kwargs(
         "params": params,
     }
 
+    _kwargs["headers"] = headers
     return _kwargs
 
 
@@ -124,9 +140,12 @@ def sync_detailed(
     daterangelt: datetime.datetime | Unset = UNSET,
     daterangelte: datetime.datetime | Unset = UNSET,
     status: ListSubscriptionsStatus | Unset = UNSET,
+    method: ListSubscriptionsMethod | Unset = UNSET,
     customer_id: str | Unset = UNSET,
     customerid: str | Unset = UNSET,
     externalreference: str | Unset = UNSET,
+    customerdocument: str | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[ListSubscriptionsResponse200]:
     """List subscriptions
 
@@ -140,9 +159,12 @@ def sync_detailed(
         daterangelt (datetime.datetime | Unset):
         daterangelte (datetime.datetime | Unset):
         status (ListSubscriptionsStatus | Unset):
+        method (ListSubscriptionsMethod | Unset):
         customer_id (str | Unset):
         customerid (str | Unset):
         externalreference (str | Unset):
+        customerdocument (str | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -162,9 +184,12 @@ def sync_detailed(
         daterangelt=daterangelt,
         daterangelte=daterangelte,
         status=status,
+        method=method,
         customer_id=customer_id,
         customerid=customerid,
         externalreference=externalreference,
+        customerdocument=customerdocument,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = client.get_httpx_client().request(
@@ -186,9 +211,12 @@ def sync(
     daterangelt: datetime.datetime | Unset = UNSET,
     daterangelte: datetime.datetime | Unset = UNSET,
     status: ListSubscriptionsStatus | Unset = UNSET,
+    method: ListSubscriptionsMethod | Unset = UNSET,
     customer_id: str | Unset = UNSET,
     customerid: str | Unset = UNSET,
     externalreference: str | Unset = UNSET,
+    customerdocument: str | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> ListSubscriptionsResponse200 | None:
     """List subscriptions
 
@@ -202,9 +230,12 @@ def sync(
         daterangelt (datetime.datetime | Unset):
         daterangelte (datetime.datetime | Unset):
         status (ListSubscriptionsStatus | Unset):
+        method (ListSubscriptionsMethod | Unset):
         customer_id (str | Unset):
         customerid (str | Unset):
         externalreference (str | Unset):
+        customerdocument (str | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -225,9 +256,12 @@ def sync(
         daterangelt=daterangelt,
         daterangelte=daterangelte,
         status=status,
+        method=method,
         customer_id=customer_id,
         customerid=customerid,
         externalreference=externalreference,
+        customerdocument=customerdocument,
+        x_selectwin_account=x_selectwin_account,
     ).parsed
 
 
@@ -243,9 +277,12 @@ async def asyncio_detailed(
     daterangelt: datetime.datetime | Unset = UNSET,
     daterangelte: datetime.datetime | Unset = UNSET,
     status: ListSubscriptionsStatus | Unset = UNSET,
+    method: ListSubscriptionsMethod | Unset = UNSET,
     customer_id: str | Unset = UNSET,
     customerid: str | Unset = UNSET,
     externalreference: str | Unset = UNSET,
+    customerdocument: str | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[ListSubscriptionsResponse200]:
     """List subscriptions
 
@@ -259,9 +296,12 @@ async def asyncio_detailed(
         daterangelt (datetime.datetime | Unset):
         daterangelte (datetime.datetime | Unset):
         status (ListSubscriptionsStatus | Unset):
+        method (ListSubscriptionsMethod | Unset):
         customer_id (str | Unset):
         customerid (str | Unset):
         externalreference (str | Unset):
+        customerdocument (str | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -281,9 +321,12 @@ async def asyncio_detailed(
         daterangelt=daterangelt,
         daterangelte=daterangelte,
         status=status,
+        method=method,
         customer_id=customer_id,
         customerid=customerid,
         externalreference=externalreference,
+        customerdocument=customerdocument,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -303,9 +346,12 @@ async def asyncio(
     daterangelt: datetime.datetime | Unset = UNSET,
     daterangelte: datetime.datetime | Unset = UNSET,
     status: ListSubscriptionsStatus | Unset = UNSET,
+    method: ListSubscriptionsMethod | Unset = UNSET,
     customer_id: str | Unset = UNSET,
     customerid: str | Unset = UNSET,
     externalreference: str | Unset = UNSET,
+    customerdocument: str | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> ListSubscriptionsResponse200 | None:
     """List subscriptions
 
@@ -319,9 +365,12 @@ async def asyncio(
         daterangelt (datetime.datetime | Unset):
         daterangelte (datetime.datetime | Unset):
         status (ListSubscriptionsStatus | Unset):
+        method (ListSubscriptionsMethod | Unset):
         customer_id (str | Unset):
         customerid (str | Unset):
         externalreference (str | Unset):
+        customerdocument (str | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -343,8 +392,11 @@ async def asyncio(
             daterangelt=daterangelt,
             daterangelte=daterangelte,
             status=status,
+            method=method,
             customer_id=customer_id,
             customerid=customerid,
             externalreference=externalreference,
+            customerdocument=customerdocument,
+            x_selectwin_account=x_selectwin_account,
         )
     ).parsed

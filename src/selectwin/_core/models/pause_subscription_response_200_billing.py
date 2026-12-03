@@ -16,14 +16,18 @@ T = TypeVar("T", bound="PauseSubscriptionResponse200Billing")
 
 @_attrs_define
 class PauseSubscriptionResponse200Billing:
-    """
+    """Billing schedule and payer address.
+
     Attributes:
-        frequency (None | str):
-        frequency_count (int | None):
-        end_date (None | str):
-        exact_day (int | None):
-        free_trial_days (int | None):
-        address (PauseSubscriptionResponse200BillingAddress):
+        frequency (None | str): Billing interval unit: `daily`, `weekly`, `monthly` or `yearly`.
+        frequency_count (int | None): How many units per cycle.
+        end_date (None | str): When the subscription ends; `null` = never.
+        exact_day (int | None): Day of the month it is billed on; `null` when not fixed.
+        free_trial_days (int | None): Length of the free trial, in days; `null` when none.
+        auto_renew (bool): Whether the subscription renews itself at the end of each period (`false` after a
+            cancellation at period end).
+        address (PauseSubscriptionResponse200BillingAddress): The payer address (used for the boleto of each cycle). All
+            fields `null` when none.
     """
 
     frequency: None | str
@@ -31,6 +35,7 @@ class PauseSubscriptionResponse200Billing:
     end_date: None | str
     exact_day: int | None
     free_trial_days: int | None
+    auto_renew: bool
     address: PauseSubscriptionResponse200BillingAddress
 
     def to_dict(self) -> dict[str, Any]:
@@ -49,6 +54,8 @@ class PauseSubscriptionResponse200Billing:
         free_trial_days: int | None
         free_trial_days = self.free_trial_days
 
+        auto_renew = self.auto_renew
+
         address = self.address.to_dict()
 
         field_dict: dict[str, Any] = {}
@@ -60,6 +67,7 @@ class PauseSubscriptionResponse200Billing:
                 "endDate": end_date,
                 "exactDay": exact_day,
                 "freeTrialDays": free_trial_days,
+                "autoRenew": auto_renew,
                 "address": address,
             }
         )
@@ -109,6 +117,8 @@ class PauseSubscriptionResponse200Billing:
 
         free_trial_days = _parse_free_trial_days(d.pop("freeTrialDays"))
 
+        auto_renew = d.pop("autoRenew")
+
         address = PauseSubscriptionResponse200BillingAddress.from_dict(d.pop("address"))
 
         pause_subscription_response_200_billing = cls(
@@ -117,6 +127,7 @@ class PauseSubscriptionResponse200Billing:
             end_date=end_date,
             exact_day=exact_day,
             free_trial_days=free_trial_days,
+            auto_renew=auto_renew,
             address=address,
         )
 

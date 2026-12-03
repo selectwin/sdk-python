@@ -29,7 +29,11 @@ def _get_kwargs(
     type_: ListCouponsType | Unset = UNSET,
     status: ListCouponsStatus | Unset = UNSET,
     dir_: ListCouponsDir | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
+    if not isinstance(x_selectwin_account, Unset):
+        headers["X-Selectwin-Account"] = x_selectwin_account
 
     params: dict[str, Any] = {}
 
@@ -100,6 +104,7 @@ def _get_kwargs(
         "params": params,
     }
 
+    _kwargs["headers"] = headers
     return _kwargs
 
 
@@ -145,6 +150,7 @@ def sync_detailed(
     type_: ListCouponsType | Unset = UNSET,
     status: ListCouponsStatus | Unset = UNSET,
     dir_: ListCouponsDir | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[ListCouponsResponse200]:
     """List coupons
 
@@ -163,6 +169,7 @@ def sync_detailed(
         type_ (ListCouponsType | Unset):
         status (ListCouponsStatus | Unset):
         dir_ (ListCouponsDir | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -187,6 +194,7 @@ def sync_detailed(
         type_=type_,
         status=status,
         dir_=dir_,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = client.get_httpx_client().request(
@@ -213,6 +221,7 @@ def sync(
     type_: ListCouponsType | Unset = UNSET,
     status: ListCouponsStatus | Unset = UNSET,
     dir_: ListCouponsDir | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> ListCouponsResponse200 | None:
     """List coupons
 
@@ -231,6 +240,7 @@ def sync(
         type_ (ListCouponsType | Unset):
         status (ListCouponsStatus | Unset):
         dir_ (ListCouponsDir | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -256,6 +266,7 @@ def sync(
         type_=type_,
         status=status,
         dir_=dir_,
+        x_selectwin_account=x_selectwin_account,
     ).parsed
 
 
@@ -276,6 +287,7 @@ async def asyncio_detailed(
     type_: ListCouponsType | Unset = UNSET,
     status: ListCouponsStatus | Unset = UNSET,
     dir_: ListCouponsDir | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[ListCouponsResponse200]:
     """List coupons
 
@@ -294,6 +306,7 @@ async def asyncio_detailed(
         type_ (ListCouponsType | Unset):
         status (ListCouponsStatus | Unset):
         dir_ (ListCouponsDir | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -318,6 +331,7 @@ async def asyncio_detailed(
         type_=type_,
         status=status,
         dir_=dir_,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -342,6 +356,7 @@ async def asyncio(
     type_: ListCouponsType | Unset = UNSET,
     status: ListCouponsStatus | Unset = UNSET,
     dir_: ListCouponsDir | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> ListCouponsResponse200 | None:
     """List coupons
 
@@ -360,6 +375,7 @@ async def asyncio(
         type_ (ListCouponsType | Unset):
         status (ListCouponsStatus | Unset):
         dir_ (ListCouponsDir | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -386,5 +402,6 @@ async def asyncio(
             type_=type_,
             status=status,
             dir_=dir_,
+            x_selectwin_account=x_selectwin_account,
         )
     ).parsed

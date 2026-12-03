@@ -12,15 +12,18 @@ from ...models.update_checkout_payment_link_patch_body import (
 from ...models.update_checkout_payment_link_patch_response_200 import (
     UpdateCheckoutPaymentLinkPatchResponse200,
 )
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     payment_link_id: str,
     *,
     body: UpdateCheckoutPaymentLinkPatchBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+    if not isinstance(x_selectwin_account, Unset):
+        headers["X-Selectwin-Account"] = x_selectwin_account
 
     _kwargs: dict[str, Any] = {
         "method": "patch",
@@ -69,11 +72,13 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: UpdateCheckoutPaymentLinkPatchBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[UpdateCheckoutPaymentLinkPatchResponse200]:
     """Update a payment link
 
     Args:
         payment_link_id (str):
+        x_selectwin_account (str | Unset):
         body (UpdateCheckoutPaymentLinkPatchBody):
 
     Raises:
@@ -87,6 +92,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         payment_link_id=payment_link_id,
         body=body,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = client.get_httpx_client().request(
@@ -101,11 +107,13 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: UpdateCheckoutPaymentLinkPatchBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> UpdateCheckoutPaymentLinkPatchResponse200 | None:
     """Update a payment link
 
     Args:
         payment_link_id (str):
+        x_selectwin_account (str | Unset):
         body (UpdateCheckoutPaymentLinkPatchBody):
 
     Raises:
@@ -120,6 +128,7 @@ def sync(
         payment_link_id=payment_link_id,
         client=client,
         body=body,
+        x_selectwin_account=x_selectwin_account,
     ).parsed
 
 
@@ -128,11 +137,13 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: UpdateCheckoutPaymentLinkPatchBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[UpdateCheckoutPaymentLinkPatchResponse200]:
     """Update a payment link
 
     Args:
         payment_link_id (str):
+        x_selectwin_account (str | Unset):
         body (UpdateCheckoutPaymentLinkPatchBody):
 
     Raises:
@@ -146,6 +157,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         payment_link_id=payment_link_id,
         body=body,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -158,11 +170,13 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: UpdateCheckoutPaymentLinkPatchBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> UpdateCheckoutPaymentLinkPatchResponse200 | None:
     """Update a payment link
 
     Args:
         payment_link_id (str):
+        x_selectwin_account (str | Unset):
         body (UpdateCheckoutPaymentLinkPatchBody):
 
     Raises:
@@ -178,5 +192,6 @@ async def asyncio(
             payment_link_id=payment_link_id,
             client=client,
             body=body,
+            x_selectwin_account=x_selectwin_account,
         )
     ).parsed

@@ -12,23 +12,23 @@ T = TypeVar("T", bound="SubmitTransactionDisputeResponse200ReceivablesType0Item"
 class SubmitTransactionDisputeResponse200ReceivablesType0Item:
     """
     Attributes:
-        id (None | str):
-        recipient (None | str):
-        split (None | str):
-        status (None | str):
-        amount (int):
-        gross_amount (int):
-        anticipation_fee (int | None):
-        installment_number (int | None):
-        description (None | str):
-        currency (None | str):
-        authorization_code (None | str):
-        paid_at (None | str):
-        refunded_at (None | str):
-        canceled_at (None | str):
-        expected_on (None | str):
-        liable (bool | None):
-        charge_processing_fee (bool | None):
+        id (None | str): Receivable id (`rec_…`).
+        recipient (None | str): The account that receives it.
+        split (None | str): The split it comes from; `null` when it is yours.
+        status (None | str): Status of the receivable.
+        amount (int): Net amount, in cents.
+        gross_amount (int): Gross amount, in cents.
+        anticipation_fee (int | None): Fee charged to anticipate it, in cents; `null` when not anticipated.
+        installment_number (int | None): Installment number it belongs to.
+        description (None | str): Description.
+        currency (None | str): Currency (ISO 4217).
+        authorization_code (None | str): Authorization code of the charge.
+        paid_at (None | str): When it was released to the recipient; `null` until then.
+        refunded_at (None | str): When it was refunded; `null` when it was not.
+        canceled_at (None | str): When it was canceled; `null` when it was not.
+        expected_on (None | str): Expected release date.
+        liable (bool | None): Whether this recipient bears the chargebacks of it.
+        charge_processing_fee (bool | None): Whether this recipient pays the processing fee.
         updated_at (None | str):
         created_at (None | str):
     """

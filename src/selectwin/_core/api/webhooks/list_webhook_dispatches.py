@@ -27,9 +27,14 @@ def _get_kwargs(
     response_status: int | Unset = UNSET,
     only_errored: bool | Unset = UNSET,
     endpoint: str | Unset = UNSET,
+    endpoint_id: str | Unset = UNSET,
     responsestatus: int | Unset = UNSET,
     onlyerrored: bool | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
+    if not isinstance(x_selectwin_account, Unset):
+        headers["X-Selectwin-Account"] = x_selectwin_account
 
     params: dict[str, Any] = {}
 
@@ -80,6 +85,8 @@ def _get_kwargs(
 
     params["endpoint"] = endpoint
 
+    params["endpointId"] = endpoint_id
+
     params["responsestatus"] = responsestatus
 
     params["onlyerrored"] = onlyerrored
@@ -92,6 +99,7 @@ def _get_kwargs(
         "params": params,
     }
 
+    _kwargs["headers"] = headers
     return _kwargs
 
 
@@ -135,8 +143,10 @@ def sync_detailed(
     response_status: int | Unset = UNSET,
     only_errored: bool | Unset = UNSET,
     endpoint: str | Unset = UNSET,
+    endpoint_id: str | Unset = UNSET,
     responsestatus: int | Unset = UNSET,
     onlyerrored: bool | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[ListWebhookDispatchesResponse200]:
     """List webhook dispatches
 
@@ -153,8 +163,10 @@ def sync_detailed(
         response_status (int | Unset):
         only_errored (bool | Unset):
         endpoint (str | Unset):
+        endpoint_id (str | Unset):
         responsestatus (int | Unset):
         onlyerrored (bool | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -177,8 +189,10 @@ def sync_detailed(
         response_status=response_status,
         only_errored=only_errored,
         endpoint=endpoint,
+        endpoint_id=endpoint_id,
         responsestatus=responsestatus,
         onlyerrored=onlyerrored,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = client.get_httpx_client().request(
@@ -203,8 +217,10 @@ def sync(
     response_status: int | Unset = UNSET,
     only_errored: bool | Unset = UNSET,
     endpoint: str | Unset = UNSET,
+    endpoint_id: str | Unset = UNSET,
     responsestatus: int | Unset = UNSET,
     onlyerrored: bool | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> ListWebhookDispatchesResponse200 | None:
     """List webhook dispatches
 
@@ -221,8 +237,10 @@ def sync(
         response_status (int | Unset):
         only_errored (bool | Unset):
         endpoint (str | Unset):
+        endpoint_id (str | Unset):
         responsestatus (int | Unset):
         onlyerrored (bool | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -246,8 +264,10 @@ def sync(
         response_status=response_status,
         only_errored=only_errored,
         endpoint=endpoint,
+        endpoint_id=endpoint_id,
         responsestatus=responsestatus,
         onlyerrored=onlyerrored,
+        x_selectwin_account=x_selectwin_account,
     ).parsed
 
 
@@ -266,8 +286,10 @@ async def asyncio_detailed(
     response_status: int | Unset = UNSET,
     only_errored: bool | Unset = UNSET,
     endpoint: str | Unset = UNSET,
+    endpoint_id: str | Unset = UNSET,
     responsestatus: int | Unset = UNSET,
     onlyerrored: bool | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[ListWebhookDispatchesResponse200]:
     """List webhook dispatches
 
@@ -284,8 +306,10 @@ async def asyncio_detailed(
         response_status (int | Unset):
         only_errored (bool | Unset):
         endpoint (str | Unset):
+        endpoint_id (str | Unset):
         responsestatus (int | Unset):
         onlyerrored (bool | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -308,8 +332,10 @@ async def asyncio_detailed(
         response_status=response_status,
         only_errored=only_errored,
         endpoint=endpoint,
+        endpoint_id=endpoint_id,
         responsestatus=responsestatus,
         onlyerrored=onlyerrored,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -332,8 +358,10 @@ async def asyncio(
     response_status: int | Unset = UNSET,
     only_errored: bool | Unset = UNSET,
     endpoint: str | Unset = UNSET,
+    endpoint_id: str | Unset = UNSET,
     responsestatus: int | Unset = UNSET,
     onlyerrored: bool | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> ListWebhookDispatchesResponse200 | None:
     """List webhook dispatches
 
@@ -350,8 +378,10 @@ async def asyncio(
         response_status (int | Unset):
         only_errored (bool | Unset):
         endpoint (str | Unset):
+        endpoint_id (str | Unset):
         responsestatus (int | Unset):
         onlyerrored (bool | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -376,7 +406,9 @@ async def asyncio(
             response_status=response_status,
             only_errored=only_errored,
             endpoint=endpoint,
+            endpoint_id=endpoint_id,
             responsestatus=responsestatus,
             onlyerrored=onlyerrored,
+            x_selectwin_account=x_selectwin_account,
         )
     ).parsed

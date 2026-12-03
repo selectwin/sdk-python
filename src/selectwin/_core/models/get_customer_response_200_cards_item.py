@@ -24,21 +24,24 @@ class GetCustomerResponse200CardsItem:
     """
     Attributes:
         id (str): Public identifier (card_…)
-        holder_name (None | str):
-        brand (str):
-        first_digits (str):
-        last_digits (str):
-        expiration_month (str):
-        expiration_year (str):
-        primary (bool):
-        active (bool):
-        valid (bool):
-        verified (bool):
-        associated (bool):
-        updated_at (str):
-        created_at (str):
-        merchant (GetCustomerResponse200CardsItemMerchant | Unset):
-        field_links (GetCustomerResponse200CardsItemLinks | Unset):
+        holder_name (None | str): Name printed on the card.
+        brand (str): Card brand (e.g. `visa`, `mastercard`).
+        first_digits (str): First six digits of the card (BIN).
+        last_digits (str): Last four digits of the card.
+        expiration_month (str): Expiry month (`MM`).
+        expiration_year (str): Expiry year (`YYYY`).
+        primary (bool): Whether this is the primary card of the customer.
+        active (bool): Whether the card can be charged.
+        valid (bool): Whether the card passed validation.
+        verified (bool): Whether the card was verified with the issuer.
+        associated (bool | None): Whether the card is linked to the customer for charging. `null` = pending: the card
+            came in through a buyer surface and has no approved charge yet.
+        updated_at (str): When the resource was last updated (ISO 8601, UTC).
+        created_at (str): When the resource was created (ISO 8601, UTC).
+        merchant (GetCustomerResponse200CardsItemMerchant | Unset): The account that owns the resource (the merchant of
+            record).
+        field_links (GetCustomerResponse200CardsItemLinks | Unset): Links to related operations, keyed by action
+            (`self`, `create`, `update`, `delete`, `list`…).
     """
 
     id: str
@@ -52,7 +55,7 @@ class GetCustomerResponse200CardsItem:
     active: bool
     valid: bool
     verified: bool
-    associated: bool
+    associated: bool | None
     updated_at: str
     created_at: str
     merchant: GetCustomerResponse200CardsItemMerchant | Unset = UNSET
@@ -82,6 +85,7 @@ class GetCustomerResponse200CardsItem:
 
         verified = self.verified
 
+        associated: bool | None
         associated = self.associated
 
         updated_at = self.updated_at
@@ -160,7 +164,12 @@ class GetCustomerResponse200CardsItem:
 
         verified = d.pop("verified")
 
-        associated = d.pop("associated")
+        def _parse_associated(data: object) -> bool | None:
+            if data is None:
+                return data
+            return cast(bool | None, data)
+
+        associated = _parse_associated(d.pop("associated"))
 
         updated_at = d.pop("updatedAt")
 

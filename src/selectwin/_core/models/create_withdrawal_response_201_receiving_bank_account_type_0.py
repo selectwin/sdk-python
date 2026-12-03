@@ -12,14 +12,14 @@ T = TypeVar("T", bound="CreateWithdrawalResponse201ReceivingBankAccountType0")
 class CreateWithdrawalResponse201ReceivingBankAccountType0:
     """
     Attributes:
-        holder_name (None | str):
-        document (None | str):
-        bank_code (None | str):
-        bank_name (None | str):
-        routing_number (None | str):
-        account_number (None | str):
-        type_ (None | str):
-        pix_key (None | str):
+        holder_name (None | str): Name of the account holder.
+        document (None | str): CPF/CNPJ of the holder.
+        bank_code (None | str): Bank code.
+        bank_name (None | str): Bank name.
+        routing_number (None | str): Branch number (agência).
+        account_number (None | str): Account number.
+        type_ (None | str): Account type.
+        pix_key (None | str): Pix key, when paid to one.
     """
 
     holder_name: None | str

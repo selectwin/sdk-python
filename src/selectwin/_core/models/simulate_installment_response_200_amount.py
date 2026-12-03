@@ -10,10 +10,11 @@ T = TypeVar("T", bound="SimulateInstallmentResponse200Amount")
 
 @_attrs_define
 class SimulateInstallmentResponse200Amount:
-    """
+    """What the buyer pays.
+
     Attributes:
-        cents (int):
-        decimal (float):
+        cents (int): In cents.
+        decimal (float): In reais (decimal).
     """
 
     cents: int

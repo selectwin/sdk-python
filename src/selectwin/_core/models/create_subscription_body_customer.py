@@ -4,6 +4,7 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
+from attrs import field as _attrs_field
 
 from ..models.create_subscription_body_customer_gender import (
     CreateSubscriptionBodyCustomerGender,
@@ -27,22 +28,26 @@ T = TypeVar("T", bound="CreateSubscriptionBodyCustomer")
 
 @_attrs_define
 class CreateSubscriptionBodyCustomer:
-    """**Regra:** Obrigatório informar `id` (cliente salvo) **OU** os dados inline `firstName` + `lastName` + `email` (a
-    API faz find-or-create). Enviar `customer: {}` é rejeitado.
+    """The buyer: a saved customer (`id`), or inline data (`firstName`, `lastName` and `email`) that is found or created.
+
+    **Rule:** Provide either `id` (a saved customer) **OR** the inline data `firstName` + `lastName` + `email` (the API
+    does find-or-create). Sending `customer: {}` is rejected.
 
         Attributes:
-            id (str | Unset): Public identifier (cus_…)
-            first_name (str | Unset):
-            last_name (str | Unset):
-            full_name (str | Unset):
-            email (str | Unset):
-            document (CreateSubscriptionBodyCustomerDocument | Unset):
-            telephone (CreateSubscriptionBodyCustomerTelephone | Unset):
-            external_reference (str | Unset):
-            gender (CreateSubscriptionBodyCustomerGender | Unset):
-            birthdate (str | Unset):
-            additional_emails (list[str] | Unset):
-            metadata (CreateSubscriptionBodyCustomerMetadata | Unset):
+            id (str | Unset): A saved customer. Without it, the buyer is found or created from the inline fields.
+            first_name (str | Unset): First name (required to create the buyer inline).
+            last_name (str | Unset): Last name (required to create the buyer inline).
+            full_name (str | Unset): Full name, as an alternative to first + last.
+            email (str | Unset): E-mail address (required to create the buyer inline).
+            document (CreateSubscriptionBodyCustomerDocument | Unset): Buyer document.
+            telephone (CreateSubscriptionBodyCustomerTelephone | Unset): Buyer phone, in parts; `line` is the whole number.
+            external_reference (str | Unset): Your own identifier for the buyer.
+            gender (CreateSubscriptionBodyCustomerGender | Unset): Gender: `male`, `female` or `other`.
+            birthdate (str | Unset): Birth date, `YYYY-MM-DD`.
+            additional_emails (list[str] | Unset): Other e-mail addresses of the buyer (up to 20).
+            metadata (CreateSubscriptionBodyCustomerMetadata | Unset): Free JSON object — at most 50 keys, keys up to 40
+                characters, each value up to 500 characters (its JSON, when not a string), the whole object up to 8192 bytes as
+                JSON.
     """
 
     id: str | Unset = UNSET
@@ -57,6 +62,7 @@ class CreateSubscriptionBodyCustomer:
     birthdate: str | Unset = UNSET
     additional_emails: list[str] | Unset = UNSET
     metadata: CreateSubscriptionBodyCustomerMetadata | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         id = self.id
@@ -94,7 +100,7 @@ class CreateSubscriptionBodyCustomer:
             metadata = self.metadata.to_dict()
 
         field_dict: dict[str, Any] = {}
-
+        field_dict.update(self.additional_properties)
         field_dict.update({})
         if id is not UNSET:
             field_dict["id"] = id
@@ -195,4 +201,21 @@ class CreateSubscriptionBodyCustomer:
             metadata=metadata,
         )
 
+        create_subscription_body_customer.additional_properties = d
         return create_subscription_body_customer
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

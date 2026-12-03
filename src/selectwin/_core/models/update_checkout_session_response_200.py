@@ -8,9 +8,6 @@ from attrs import define as _attrs_define
 from ..models.update_checkout_session_response_200_currency import (
     UpdateCheckoutSessionResponse200Currency,
 )
-from ..models.update_checkout_session_response_200_custom_inputs import (
-    UpdateCheckoutSessionResponse200CustomInputs,
-)
 from ..models.update_checkout_session_response_200_object import (
     UpdateCheckoutSessionResponse200Object,
 )
@@ -22,11 +19,20 @@ if TYPE_CHECKING:
     from ..models.update_checkout_session_response_200_address_type_0 import (
         UpdateCheckoutSessionResponse200AddressType0,
     )
+    from ..models.update_checkout_session_response_200_cookies_type_0 import (
+        UpdateCheckoutSessionResponse200CookiesType0,
+    )
     from ..models.update_checkout_session_response_200_coupons_item import (
         UpdateCheckoutSessionResponse200CouponsItem,
     )
+    from ..models.update_checkout_session_response_200_custom_fields_type_0 import (
+        UpdateCheckoutSessionResponse200CustomFieldsType0,
+    )
     from ..models.update_checkout_session_response_200_customer_type_0 import (
         UpdateCheckoutSessionResponse200CustomerType0,
+    )
+    from ..models.update_checkout_session_response_200_installments_type_0 import (
+        UpdateCheckoutSessionResponse200InstallmentsType0,
     )
     from ..models.update_checkout_session_response_200_line_items_item import (
         UpdateCheckoutSessionResponse200LineItemsItem,
@@ -58,38 +64,53 @@ T = TypeVar("T", bound="UpdateCheckoutSessionResponse200")
 class UpdateCheckoutSessionResponse200:
     """
     Attributes:
-        object_ (UpdateCheckoutSessionResponse200Object):
+        object_ (UpdateCheckoutSessionResponse200Object): Always `checkout.session`.
         id (str): Public identifier (sess_/ckts_/ses_…)
-        url (None | str):
-        status (UpdateCheckoutSessionResponse200Status):
-        ambient (str):
-        source (None | str):
-        currency (UpdateCheckoutSessionResponse200Currency):
-        line_items (list[UpdateCheckoutSessionResponse200LineItemsItem]):
-        totals (UpdateCheckoutSessionResponse200Totals):
-        coupons (list[UpdateCheckoutSessionResponse200CouponsItem]):
-        customer (None | UpdateCheckoutSessionResponse200CustomerType0):
-        address (None | UpdateCheckoutSessionResponse200AddressType0):
-        payment_methods (list[str | UpdateCheckoutSessionResponse200PaymentMethodsItemType1]):
-        payment_selection (None | UpdateCheckoutSessionResponse200PaymentSelectionType0):
-        redirect_urls (UpdateCheckoutSessionResponse200RedirectUrls):
-        utm (None | UpdateCheckoutSessionResponse200UtmType0):
-        metadata (None | UpdateCheckoutSessionResponse200MetadataType0):
-        custom_inputs (UpdateCheckoutSessionResponse200CustomInputs):
-        integration_type (None | str):
-        integration_id (None | str):
-        external_transaction_id (None | str):
-        first_initialization (bool):
-        online (bool):
-        expires_at (None | str):
-        created_at (str):
-        updated_at (str):
+        url (None | str): URL of the hosted checkout of this session; `null` when none.
+        status (UpdateCheckoutSessionResponse200Status): `active` (the buyer is in the checkout), `completed` (paid),
+            `cancelled`, `abandoned` or `expired`.
+        abandon_reason (None | str): Why the buyer left, once the session was abandoned: `early_bounce`, `tab_closed`,
+            `form_friction`, `payment_invalid_card`, `payment_abandoned` or `distracted_inactive`; `null` otherwise or when
+            it could not be told.
+        ambient (str): Environment: `live` or `sandbox`.
+        source (None | str): Where the session came from; `null` when unknown.
+        currency (UpdateCheckoutSessionResponse200Currency): Always `BRL`.
+        line_items (list[UpdateCheckoutSessionResponse200LineItemsItem]): The cart.
+        totals (UpdateCheckoutSessionResponse200Totals): The totals of the cart; all `null` when it was never priced.
+        coupons (list[UpdateCheckoutSessionResponse200CouponsItem]): Coupons applied.
+        customer (None | UpdateCheckoutSessionResponse200CustomerType0): The buyer, as filled in; `null` when nothing
+            yet.
+        address (None | UpdateCheckoutSessionResponse200AddressType0): The address, as filled in; `null` when nothing
+            yet.
+        payment_methods (list[str | UpdateCheckoutSessionResponse200PaymentMethodsItemType1]): Payment methods offered.
+        payment_selection (None | UpdateCheckoutSessionResponse200PaymentSelectionType0): The payment method the buyer
+            chose; `null` until then.
+        installments (None | UpdateCheckoutSessionResponse200InstallmentsType0): The installments chosen for this
+            session at creation; `null` = the range and the interest of your account.
+        redirect_urls (UpdateCheckoutSessionResponse200RedirectUrls): Where the buyer is sent after the payment, by
+            outcome.
+        utm (None | UpdateCheckoutSessionResponse200UtmType0): Marketing attribution; `null` when none.
+        cookies (None | UpdateCheckoutSessionResponse200CookiesType0): Tracking cookies of the buyer, keyed by cookie
+            name; `null` when none.
+        metadata (None | UpdateCheckoutSessionResponse200MetadataType0): Your key-value metadata; `null` when none.
+        custom_inputs (None): Always `null`.
+        custom_fields (None | UpdateCheckoutSessionResponse200CustomFieldsType0): Answers of the buyer to the extra
+            fields of the checkout, keyed by field id; `null` when none.
+        integration_type (None | str): Type of the integration the session belongs to; `null` when none.
+        integration_id (None | str): Public id of that integration; `null` when none.
+        external_transaction_id (None | str): Your own order id; `null` when none.
+        first_initialization (bool): Whether this is the first time the session was initialized.
+        online (bool): Whether the buyer is in the checkout right now (a fresh signal from the page).
+        expires_at (None | str): When the session expires.
+        created_at (str): When the resource was created (ISO 8601, UTC).
+        updated_at (str): When the resource was last updated (ISO 8601, UTC).
     """
 
     object_: UpdateCheckoutSessionResponse200Object
     id: str
     url: None | str
     status: UpdateCheckoutSessionResponse200Status
+    abandon_reason: None | str
     ambient: str
     source: None | str
     currency: UpdateCheckoutSessionResponse200Currency
@@ -100,10 +121,13 @@ class UpdateCheckoutSessionResponse200:
     address: None | UpdateCheckoutSessionResponse200AddressType0
     payment_methods: list[str | UpdateCheckoutSessionResponse200PaymentMethodsItemType1]
     payment_selection: None | UpdateCheckoutSessionResponse200PaymentSelectionType0
+    installments: None | UpdateCheckoutSessionResponse200InstallmentsType0
     redirect_urls: UpdateCheckoutSessionResponse200RedirectUrls
     utm: None | UpdateCheckoutSessionResponse200UtmType0
+    cookies: None | UpdateCheckoutSessionResponse200CookiesType0
     metadata: None | UpdateCheckoutSessionResponse200MetadataType0
-    custom_inputs: UpdateCheckoutSessionResponse200CustomInputs
+    custom_inputs: None
+    custom_fields: None | UpdateCheckoutSessionResponse200CustomFieldsType0
     integration_type: None | str
     integration_id: None | str
     external_transaction_id: None | str
@@ -117,8 +141,17 @@ class UpdateCheckoutSessionResponse200:
         from ..models.update_checkout_session_response_200_address_type_0 import (
             UpdateCheckoutSessionResponse200AddressType0,
         )
+        from ..models.update_checkout_session_response_200_cookies_type_0 import (
+            UpdateCheckoutSessionResponse200CookiesType0,
+        )
+        from ..models.update_checkout_session_response_200_custom_fields_type_0 import (
+            UpdateCheckoutSessionResponse200CustomFieldsType0,
+        )
         from ..models.update_checkout_session_response_200_customer_type_0 import (
             UpdateCheckoutSessionResponse200CustomerType0,
+        )
+        from ..models.update_checkout_session_response_200_installments_type_0 import (
+            UpdateCheckoutSessionResponse200InstallmentsType0,
         )
         from ..models.update_checkout_session_response_200_metadata_type_0 import (
             UpdateCheckoutSessionResponse200MetadataType0,
@@ -141,6 +174,9 @@ class UpdateCheckoutSessionResponse200:
         url = self.url
 
         status = self.status.value
+
+        abandon_reason: None | str
+        abandon_reason = self.abandon_reason
 
         ambient = self.ambient
 
@@ -194,6 +230,14 @@ class UpdateCheckoutSessionResponse200:
         else:
             payment_selection = self.payment_selection
 
+        installments: dict[str, Any] | None
+        if isinstance(
+            self.installments, UpdateCheckoutSessionResponse200InstallmentsType0
+        ):
+            installments = self.installments.to_dict()
+        else:
+            installments = self.installments
+
         redirect_urls = self.redirect_urls.to_dict()
 
         utm: dict[str, Any] | None
@@ -202,13 +246,27 @@ class UpdateCheckoutSessionResponse200:
         else:
             utm = self.utm
 
+        cookies: dict[str, Any] | None
+        if isinstance(self.cookies, UpdateCheckoutSessionResponse200CookiesType0):
+            cookies = self.cookies.to_dict()
+        else:
+            cookies = self.cookies
+
         metadata: dict[str, Any] | None
         if isinstance(self.metadata, UpdateCheckoutSessionResponse200MetadataType0):
             metadata = self.metadata.to_dict()
         else:
             metadata = self.metadata
 
-        custom_inputs = self.custom_inputs.value
+        custom_inputs = self.custom_inputs
+
+        custom_fields: dict[str, Any] | None
+        if isinstance(
+            self.custom_fields, UpdateCheckoutSessionResponse200CustomFieldsType0
+        ):
+            custom_fields = self.custom_fields.to_dict()
+        else:
+            custom_fields = self.custom_fields
 
         integration_type: None | str
         integration_type = self.integration_type
@@ -238,6 +296,7 @@ class UpdateCheckoutSessionResponse200:
                 "id": id,
                 "url": url,
                 "status": status,
+                "abandonReason": abandon_reason,
                 "ambient": ambient,
                 "source": source,
                 "currency": currency,
@@ -248,10 +307,13 @@ class UpdateCheckoutSessionResponse200:
                 "address": address,
                 "paymentMethods": payment_methods,
                 "paymentSelection": payment_selection,
+                "installments": installments,
                 "redirectUrls": redirect_urls,
                 "utm": utm,
+                "cookies": cookies,
                 "metadata": metadata,
                 "customInputs": custom_inputs,
+                "customFields": custom_fields,
                 "integrationType": integration_type,
                 "integrationId": integration_id,
                 "externalTransactionId": external_transaction_id,
@@ -270,11 +332,20 @@ class UpdateCheckoutSessionResponse200:
         from ..models.update_checkout_session_response_200_address_type_0 import (
             UpdateCheckoutSessionResponse200AddressType0,
         )
+        from ..models.update_checkout_session_response_200_cookies_type_0 import (
+            UpdateCheckoutSessionResponse200CookiesType0,
+        )
         from ..models.update_checkout_session_response_200_coupons_item import (
             UpdateCheckoutSessionResponse200CouponsItem,
         )
+        from ..models.update_checkout_session_response_200_custom_fields_type_0 import (
+            UpdateCheckoutSessionResponse200CustomFieldsType0,
+        )
         from ..models.update_checkout_session_response_200_customer_type_0 import (
             UpdateCheckoutSessionResponse200CustomerType0,
+        )
+        from ..models.update_checkout_session_response_200_installments_type_0 import (
+            UpdateCheckoutSessionResponse200InstallmentsType0,
         )
         from ..models.update_checkout_session_response_200_line_items_item import (
             UpdateCheckoutSessionResponse200LineItemsItem,
@@ -311,6 +382,13 @@ class UpdateCheckoutSessionResponse200:
         url = _parse_url(d.pop("url"))
 
         status = UpdateCheckoutSessionResponse200Status(d.pop("status"))
+
+        def _parse_abandon_reason(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        abandon_reason = _parse_abandon_reason(d.pop("abandonReason"))
 
         ambient = d.pop("ambient")
 
@@ -431,6 +509,25 @@ class UpdateCheckoutSessionResponse200:
 
         payment_selection = _parse_payment_selection(d.pop("paymentSelection"))
 
+        def _parse_installments(
+            data: object,
+        ) -> None | UpdateCheckoutSessionResponse200InstallmentsType0:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                installments_type_0 = (
+                    UpdateCheckoutSessionResponse200InstallmentsType0.from_dict(data)
+                )
+
+                return installments_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | UpdateCheckoutSessionResponse200InstallmentsType0, data)
+
+        installments = _parse_installments(d.pop("installments"))
+
         redirect_urls = UpdateCheckoutSessionResponse200RedirectUrls.from_dict(
             d.pop("redirectUrls")
         )
@@ -449,6 +546,25 @@ class UpdateCheckoutSessionResponse200:
             return cast(None | UpdateCheckoutSessionResponse200UtmType0, data)
 
         utm = _parse_utm(d.pop("utm"))
+
+        def _parse_cookies(
+            data: object,
+        ) -> None | UpdateCheckoutSessionResponse200CookiesType0:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                cookies_type_0 = UpdateCheckoutSessionResponse200CookiesType0.from_dict(
+                    data
+                )
+
+                return cookies_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | UpdateCheckoutSessionResponse200CookiesType0, data)
+
+        cookies = _parse_cookies(d.pop("cookies"))
 
         def _parse_metadata(
             data: object,
@@ -469,9 +585,26 @@ class UpdateCheckoutSessionResponse200:
 
         metadata = _parse_metadata(d.pop("metadata"))
 
-        custom_inputs = UpdateCheckoutSessionResponse200CustomInputs(
-            d.pop("customInputs")
-        )
+        custom_inputs = d.pop("customInputs")
+
+        def _parse_custom_fields(
+            data: object,
+        ) -> None | UpdateCheckoutSessionResponse200CustomFieldsType0:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                custom_fields_type_0 = (
+                    UpdateCheckoutSessionResponse200CustomFieldsType0.from_dict(data)
+                )
+
+                return custom_fields_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | UpdateCheckoutSessionResponse200CustomFieldsType0, data)
+
+        custom_fields = _parse_custom_fields(d.pop("customFields"))
 
         def _parse_integration_type(data: object) -> None | str:
             if data is None:
@@ -516,6 +649,7 @@ class UpdateCheckoutSessionResponse200:
             id=id,
             url=url,
             status=status,
+            abandon_reason=abandon_reason,
             ambient=ambient,
             source=source,
             currency=currency,
@@ -526,10 +660,13 @@ class UpdateCheckoutSessionResponse200:
             address=address,
             payment_methods=payment_methods,
             payment_selection=payment_selection,
+            installments=installments,
             redirect_urls=redirect_urls,
             utm=utm,
+            cookies=cookies,
             metadata=metadata,
             custom_inputs=custom_inputs,
+            custom_fields=custom_fields,
             integration_type=integration_type,
             integration_id=integration_id,
             external_transaction_id=external_transaction_id,

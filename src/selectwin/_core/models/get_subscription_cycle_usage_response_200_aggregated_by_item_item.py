@@ -12,11 +12,11 @@ T = TypeVar("T", bound="GetSubscriptionCycleUsageResponse200AggregatedByItemItem
 class GetSubscriptionCycleUsageResponse200AggregatedByItemItem:
     """
     Attributes:
-        item_id (str): Public identifier (sit_/item_…)
-        name (None | str):
-        meter_event_name (None | str):
-        usage (float):
-        line_amount (float):
+        item_id (str): The line item.
+        name (None | str): Item name.
+        meter_event_name (None | str): Name of the meter of the item.
+        usage (float): Aggregated usage of the cycle, in units of the meter.
+        line_amount (float): What that usage costs, in cents.
     """
 
     item_id: str

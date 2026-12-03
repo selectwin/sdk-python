@@ -10,11 +10,12 @@ T = TypeVar("T", bound="GetCheckoutSessionResponse200RedirectUrls")
 
 @_attrs_define
 class GetCheckoutSessionResponse200RedirectUrls:
-    """
+    """Where the buyer is sent after the payment, by outcome.
+
     Attributes:
-        paid (None | str):
-        refused (None | str):
-        pending (None | str):
+        paid (None | str): Where the buyer goes after a paid order.
+        refused (None | str): Where the buyer goes after a refusal.
+        pending (None | str): Where the buyer goes while the payment is pending.
     """
 
     paid: None | str

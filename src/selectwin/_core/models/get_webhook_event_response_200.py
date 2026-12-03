@@ -27,17 +27,22 @@ class GetWebhookEventResponse200:
     """
     Attributes:
         id (str): Public identifier (wbh_…)
-        type_ (str):
-        resource (str):
-        resource_id (None | str):
-        source (str):
-        delivered (bool):
-        attempts (int):
-        created_at (str):
-        data (Any | Unset):
-        dispatches (list[GetWebhookEventResponse200DispatchesItem] | Unset):
-        merchant (GetWebhookEventResponse200Merchant | Unset):
-        field_links (GetWebhookEventResponse200Links | Unset):
+        type_ (str): Event type, in the `resource.action` format.
+        resource (str): The resource the event is about (e.g. `transaction`).
+        resource_id (None | str): Public id of that resource.
+        source (str): Origin of the event on the platform.
+        delivered (bool): Whether every endpoint subscribed to it was delivered successfully.
+        attempts (int): Delivery attempts made, over all endpoints.
+        created_at (str): When the resource was created (ISO 8601, UTC).
+        data (Any | Unset): The event payload, as sent to your URL.
+        data_withheld (bool | Unset): Present when `data` is `null` because this credential cannot read the resource of
+            the event.
+        dispatches (list[GetWebhookEventResponse200DispatchesItem] | Unset): The deliveries of this event, one per
+            endpoint (single read only).
+        merchant (GetWebhookEventResponse200Merchant | Unset): The account that owns the resource (the merchant of
+            record).
+        field_links (GetWebhookEventResponse200Links | Unset): Links to related operations, keyed by action (`self`,
+            `create`, `update`, `delete`, `list`…).
     """
 
     id: str
@@ -49,6 +54,7 @@ class GetWebhookEventResponse200:
     attempts: int
     created_at: str
     data: Any | Unset = UNSET
+    data_withheld: bool | Unset = UNSET
     dispatches: list[GetWebhookEventResponse200DispatchesItem] | Unset = UNSET
     merchant: GetWebhookEventResponse200Merchant | Unset = UNSET
     field_links: GetWebhookEventResponse200Links | Unset = UNSET
@@ -72,6 +78,8 @@ class GetWebhookEventResponse200:
         created_at = self.created_at
 
         data = self.data
+
+        data_withheld = self.data_withheld
 
         dispatches: list[dict[str, Any]] | Unset = UNSET
         if not isinstance(self.dispatches, Unset):
@@ -104,6 +112,8 @@ class GetWebhookEventResponse200:
         )
         if data is not UNSET:
             field_dict["data"] = data
+        if data_withheld is not UNSET:
+            field_dict["dataWithheld"] = data_withheld
         if dispatches is not UNSET:
             field_dict["dispatches"] = dispatches
         if merchant is not UNSET:
@@ -149,6 +159,8 @@ class GetWebhookEventResponse200:
 
         data = d.pop("data", UNSET)
 
+        data_withheld = d.pop("dataWithheld", UNSET)
+
         _dispatches = d.pop("dispatches", UNSET)
         dispatches: list[GetWebhookEventResponse200DispatchesItem] | Unset = UNSET
         if _dispatches is not UNSET:
@@ -184,6 +196,7 @@ class GetWebhookEventResponse200:
             attempts=attempts,
             created_at=created_at,
             data=data,
+            data_withheld=data_withheld,
             dispatches=dispatches,
             merchant=merchant,
             field_links=field_links,

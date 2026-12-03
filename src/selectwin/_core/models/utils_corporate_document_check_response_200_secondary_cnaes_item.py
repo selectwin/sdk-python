@@ -12,8 +12,8 @@ T = TypeVar("T", bound="UtilsCorporateDocumentCheckResponse200SecondaryCnaesItem
 class UtilsCorporateDocumentCheckResponse200SecondaryCnaesItem:
     """
     Attributes:
-        code (None | str):
-        description (None | str):
+        code (None | str): Activity code.
+        description (None | str): Description.
     """
 
     code: None | str

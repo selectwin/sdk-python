@@ -18,12 +18,13 @@ T = TypeVar("T", bound="ValidateCouponResponse200")
 class ValidateCouponResponse200:
     """
     Attributes:
-        valid (bool):
-        reason (None | str):
-        code (str):
-        discount (None | ValidateCouponResponse200DiscountType0):
-        original_amount (int | None):
-        charged_amount (int | None):
+        valid (bool): Whether the coupon applies to this cart.
+        reason (None | str): Why it does not apply; `null` when valid.
+        code (str): The coupon code.
+        discount (None | ValidateCouponResponse200DiscountType0): The discount the coupon would apply; `null` when not
+            valid.
+        original_amount (int | None): Cart amount before the discount (cents).
+        charged_amount (int | None): Cart amount after the discount (cents).
     """
 
     valid: bool

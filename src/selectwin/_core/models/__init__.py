@@ -1,5 +1,31 @@
 """Contains all the data models used in inputs/outputs"""
 
+from .add_dispute_evidence_body import AddDisputeEvidenceBody
+from .add_dispute_evidence_body_documents_item import (
+    AddDisputeEvidenceBodyDocumentsItem,
+)
+from .add_dispute_evidence_body_documents_item_authentication import (
+    AddDisputeEvidenceBodyDocumentsItemAuthentication,
+)
+from .add_dispute_evidence_body_documents_item_type import (
+    AddDisputeEvidenceBodyDocumentsItemType,
+)
+from .add_dispute_evidence_response_200 import AddDisputeEvidenceResponse200
+from .add_dispute_evidence_response_200_deadline import (
+    AddDisputeEvidenceResponse200Deadline,
+)
+from .add_dispute_evidence_response_200_evidence import (
+    AddDisputeEvidenceResponse200Evidence,
+)
+from .add_dispute_evidence_response_200_outcome_type_0 import (
+    AddDisputeEvidenceResponse200OutcomeType0,
+)
+from .add_dispute_evidence_response_200_reason_category import (
+    AddDisputeEvidenceResponse200ReasonCategory,
+)
+from .add_dispute_evidence_response_200_status import (
+    AddDisputeEvidenceResponse200Status,
+)
 from .add_subscription_item_body import AddSubscriptionItemBody
 from .add_subscription_item_body_metadata import AddSubscriptionItemBodyMetadata
 from .add_subscription_item_response_201 import AddSubscriptionItemResponse201
@@ -48,7 +74,19 @@ from .add_subscription_threshold_response_201 import AddSubscriptionThresholdRes
 from .add_subscription_threshold_response_201_kind import (
     AddSubscriptionThresholdResponse201Kind,
 )
+from .assign_sub_account_plan_body import AssignSubAccountPlanBody
+from .assign_sub_account_plan_response_200 import AssignSubAccountPlanResponse200
+from .cancel_sub_account_closure_request_response_200 import (
+    CancelSubAccountClosureRequestResponse200,
+)
+from .cancel_sub_account_closure_request_response_200_blockers_item import (
+    CancelSubAccountClosureRequestResponse200BlockersItem,
+)
+from .cancel_sub_account_closure_request_response_200_status import (
+    CancelSubAccountClosureRequestResponse200Status,
+)
 from .cancel_subscription_body import CancelSubscriptionBody
+from .cancel_subscription_body_reason_code import CancelSubscriptionBodyReasonCode
 from .cancel_subscription_response_200 import CancelSubscriptionResponse200
 from .cancel_subscription_response_200_billing import (
     CancelSubscriptionResponse200Billing,
@@ -58,6 +96,15 @@ from .cancel_subscription_response_200_billing_address import (
 )
 from .cancel_subscription_response_200_callback_type_0 import (
     CancelSubscriptionResponse200CallbackType0,
+)
+from .cancel_subscription_response_200_cancellation_type_0 import (
+    CancelSubscriptionResponse200CancellationType0,
+)
+from .cancel_subscription_response_200_cancellation_type_0_canceled_by_type_0 import (
+    CancelSubscriptionResponse200CancellationType0CanceledByType0,
+)
+from .cancel_subscription_response_200_cancellation_type_0_reason_code_type_0 import (
+    CancelSubscriptionResponse200CancellationType0ReasonCodeType0,
 )
 from .cancel_subscription_response_200_current_cycle_type_0 import (
     CancelSubscriptionResponse200CurrentCycleType0,
@@ -99,6 +146,12 @@ from .cancel_subscription_response_200_merchant import (
 from .cancel_subscription_response_200_metadata_type_0 import (
     CancelSubscriptionResponse200MetadataType0,
 )
+from .cancel_subscription_response_200_renewal_terms_type_0 import (
+    CancelSubscriptionResponse200RenewalTermsType0,
+)
+from .cancel_subscription_response_200_renewal_terms_type_0_discount_method_type_0 import (
+    CancelSubscriptionResponse200RenewalTermsType0DiscountMethodType0,
+)
 from .cancel_subscription_response_200_shipping_type_0 import (
     CancelSubscriptionResponse200ShippingType0,
 )
@@ -106,9 +159,18 @@ from .cancel_subscription_response_200_splits_type_0_item import (
     CancelSubscriptionResponse200SplitsType0Item,
 )
 from .cancel_subscription_response_200_status import CancelSubscriptionResponse200Status
+from .cancel_transaction_body import CancelTransactionBody
+from .cancel_transaction_response_202 import CancelTransactionResponse202
+from .cancel_transaction_response_202_status import CancelTransactionResponse202Status
 from .capture_transaction_body import CaptureTransactionBody
 from .capture_transaction_response_202 import CaptureTransactionResponse202
 from .capture_transaction_response_202_status import CaptureTransactionResponse202Status
+from .confirm_kyc_document_upload_response_200 import (
+    ConfirmKycDocumentUploadResponse200,
+)
+from .confirm_kyc_document_upload_response_200_status import (
+    ConfirmKycDocumentUploadResponse200Status,
+)
 from .create_address_body import CreateAddressBody
 from .create_address_body_metadata import CreateAddressBodyMetadata
 from .create_address_response_201 import CreateAddressResponse201
@@ -122,7 +184,6 @@ from .create_address_response_201_metadata_type_0 import (
 )
 from .create_address_response_201_owner_type import CreateAddressResponse201OwnerType
 from .create_card_body import CreateCardBody
-from .create_card_body_expiration_year import CreateCardBodyExpirationYear
 from .create_card_response_201 import CreateCardResponse201
 from .create_card_response_201_links import CreateCardResponse201Links
 from .create_card_response_201_links_additional_property import (
@@ -160,6 +221,9 @@ from .create_checkout_session_body_coupons_item_type_1 import (
     CreateCheckoutSessionBodyCouponsItemType1,
 )
 from .create_checkout_session_body_customer import CreateCheckoutSessionBodyCustomer
+from .create_checkout_session_body_installments import (
+    CreateCheckoutSessionBodyInstallments,
+)
 from .create_checkout_session_body_items_item import CreateCheckoutSessionBodyItemsItem
 from .create_checkout_session_body_line_items_item import (
     CreateCheckoutSessionBodyLineItemsItem,
@@ -171,6 +235,9 @@ from .create_checkout_session_body_payment_methods_item_type_1 import (
 from .create_checkout_session_body_redirect_urls import (
     CreateCheckoutSessionBodyRedirectUrls,
 )
+from .create_checkout_session_body_redirect_urls_additional_property_type_1 import (
+    CreateCheckoutSessionBodyRedirectUrlsAdditionalPropertyType1,
+)
 from .create_checkout_session_body_shipping_delivery import (
     CreateCheckoutSessionBodyShippingDelivery,
 )
@@ -179,17 +246,23 @@ from .create_checkout_session_response_201 import CreateCheckoutSessionResponse2
 from .create_checkout_session_response_201_address_type_0 import (
     CreateCheckoutSessionResponse201AddressType0,
 )
+from .create_checkout_session_response_201_cookies_type_0 import (
+    CreateCheckoutSessionResponse201CookiesType0,
+)
 from .create_checkout_session_response_201_coupons_item import (
     CreateCheckoutSessionResponse201CouponsItem,
 )
 from .create_checkout_session_response_201_currency import (
     CreateCheckoutSessionResponse201Currency,
 )
-from .create_checkout_session_response_201_custom_inputs import (
-    CreateCheckoutSessionResponse201CustomInputs,
+from .create_checkout_session_response_201_custom_fields_type_0 import (
+    CreateCheckoutSessionResponse201CustomFieldsType0,
 )
 from .create_checkout_session_response_201_customer_type_0 import (
     CreateCheckoutSessionResponse201CustomerType0,
+)
+from .create_checkout_session_response_201_installments_type_0 import (
+    CreateCheckoutSessionResponse201InstallmentsType0,
 )
 from .create_checkout_session_response_201_line_items_item import (
     CreateCheckoutSessionResponse201LineItemsItem,
@@ -221,6 +294,12 @@ from .create_checkout_session_response_201_totals import (
 from .create_checkout_session_response_201_utm_type_0 import (
     CreateCheckoutSessionResponse201UtmType0,
 )
+from .create_checkout_telemetry_token_response_200 import (
+    CreateCheckoutTelemetryTokenResponse200,
+)
+from .create_checkout_telemetry_token_response_200_object import (
+    CreateCheckoutTelemetryTokenResponse200Object,
+)
 from .create_coupon_body import CreateCouponBody
 from .create_coupon_body_scope import CreateCouponBodyScope
 from .create_coupon_body_type import CreateCouponBodyType
@@ -237,8 +316,8 @@ from .create_customer_response_201 import CreateCustomerResponse201
 from .create_customer_response_201_document_type_0 import (
     CreateCustomerResponse201DocumentType0,
 )
-from .create_customer_response_201_document_type_0_type import (
-    CreateCustomerResponse201DocumentType0Type,
+from .create_customer_response_201_document_type_0_type_type_0 import (
+    CreateCustomerResponse201DocumentType0TypeType0,
 )
 from .create_customer_response_201_links import CreateCustomerResponse201Links
 from .create_customer_response_201_links_additional_property import (
@@ -251,15 +330,79 @@ from .create_customer_response_201_metadata_type_0 import (
 from .create_customer_response_201_telephone_type_0 import (
     CreateCustomerResponse201TelephoneType0,
 )
+from .create_debt_settlement_response_200 import CreateDebtSettlementResponse200
+from .create_debt_settlement_response_200_currency import (
+    CreateDebtSettlementResponse200Currency,
+)
+from .create_debt_settlement_response_200_object import (
+    CreateDebtSettlementResponse200Object,
+)
+from .create_debt_settlement_response_200_pix_type_0 import (
+    CreateDebtSettlementResponse200PixType0,
+)
+from .create_debt_settlement_response_200_status import (
+    CreateDebtSettlementResponse200Status,
+)
+from .create_kyc_document_upload_body import CreateKycDocumentUploadBody
+from .create_kyc_document_upload_body_content_type import (
+    CreateKycDocumentUploadBodyContentType,
+)
+from .create_kyc_document_upload_response_201 import CreateKycDocumentUploadResponse201
+from .create_kyc_document_upload_response_201_status import (
+    CreateKycDocumentUploadResponse201Status,
+)
+from .create_kyc_document_upload_response_201_upload import (
+    CreateKycDocumentUploadResponse201Upload,
+)
+from .create_kyc_document_upload_response_201_upload_headers import (
+    CreateKycDocumentUploadResponse201UploadHeaders,
+)
+from .create_kyc_document_upload_response_201_upload_method import (
+    CreateKycDocumentUploadResponse201UploadMethod,
+)
+from .create_marketplace_plan_body import CreateMarketplacePlanBody
+from .create_marketplace_plan_body_boleto import CreateMarketplacePlanBodyBoleto
+from .create_marketplace_plan_body_card_brand_fees_item import (
+    CreateMarketplacePlanBodyCardBrandFeesItem,
+)
+from .create_marketplace_plan_body_credit import CreateMarketplacePlanBodyCredit
+from .create_marketplace_plan_body_credit_installments_item import (
+    CreateMarketplacePlanBodyCreditInstallmentsItem,
+)
+from .create_marketplace_plan_body_debit import CreateMarketplacePlanBodyDebit
+from .create_marketplace_plan_body_pix import CreateMarketplacePlanBodyPix
+from .create_marketplace_plan_response_201 import CreateMarketplacePlanResponse201
+from .create_marketplace_plan_response_201_boleto import (
+    CreateMarketplacePlanResponse201Boleto,
+)
+from .create_marketplace_plan_response_201_card_brand_fees_type_0_item import (
+    CreateMarketplacePlanResponse201CardBrandFeesType0Item,
+)
+from .create_marketplace_plan_response_201_credit import (
+    CreateMarketplacePlanResponse201Credit,
+)
+from .create_marketplace_plan_response_201_credit_installments_type_0_item import (
+    CreateMarketplacePlanResponse201CreditInstallmentsType0Item,
+)
+from .create_marketplace_plan_response_201_debit import (
+    CreateMarketplacePlanResponse201Debit,
+)
+from .create_marketplace_plan_response_201_pix import (
+    CreateMarketplacePlanResponse201Pix,
+)
 from .create_product_body import CreateProductBody
-from .create_product_body_images_item_type_1 import CreateProductBodyImagesItemType1
+from .create_product_body_fiscal_type_0 import CreateProductBodyFiscalType0
+from .create_product_body_fiscal_type_0_kind import CreateProductBodyFiscalType0Kind
 from .create_product_body_type import CreateProductBodyType
 from .create_product_body_variants_item import CreateProductBodyVariantsItem
 from .create_product_body_variants_item_attributes import (
     CreateProductBodyVariantsItemAttributes,
 )
-from .create_product_body_variants_item_images_item_type_1 import (
-    CreateProductBodyVariantsItemImagesItemType1,
+from .create_product_body_variants_item_fiscal_type_0 import (
+    CreateProductBodyVariantsItemFiscalType0,
+)
+from .create_product_body_variants_item_fiscal_type_0_kind import (
+    CreateProductBodyVariantsItemFiscalType0Kind,
 )
 from .create_product_body_variants_item_metadata import (
     CreateProductBodyVariantsItemMetadata,
@@ -301,6 +444,12 @@ from .create_product_body_variants_item_pricing_usage_type import (
     CreateProductBodyVariantsItemPricingUsageType,
 )
 from .create_product_response_201 import CreateProductResponse201
+from .create_product_response_201_fiscal_type_0 import (
+    CreateProductResponse201FiscalType0,
+)
+from .create_product_response_201_fiscal_type_0_kind import (
+    CreateProductResponse201FiscalType0Kind,
+)
 from .create_product_response_201_images_type_0_item_type_1 import (
     CreateProductResponse201ImagesType0ItemType1,
 )
@@ -310,6 +459,12 @@ from .create_product_response_201_variants_item import (
 )
 from .create_product_response_201_variants_item_attributes_type_0 import (
     CreateProductResponse201VariantsItemAttributesType0,
+)
+from .create_product_response_201_variants_item_fiscal_type_0 import (
+    CreateProductResponse201VariantsItemFiscalType0,
+)
+from .create_product_response_201_variants_item_fiscal_type_0_kind import (
+    CreateProductResponse201VariantsItemFiscalType0Kind,
 )
 from .create_product_response_201_variants_item_images_type_0_item_type_1 import (
     CreateProductResponse201VariantsItemImagesType0ItemType1,
@@ -328,8 +483,11 @@ from .create_product_response_201_variants_item_pricing_type import (
 )
 from .create_product_variant_body import CreateProductVariantBody
 from .create_product_variant_body_attributes import CreateProductVariantBodyAttributes
-from .create_product_variant_body_images_item_type_1 import (
-    CreateProductVariantBodyImagesItemType1,
+from .create_product_variant_body_fiscal_type_0 import (
+    CreateProductVariantBodyFiscalType0,
+)
+from .create_product_variant_body_fiscal_type_0_kind import (
+    CreateProductVariantBodyFiscalType0Kind,
 )
 from .create_product_variant_body_metadata import CreateProductVariantBodyMetadata
 from .create_product_variant_body_pricing import CreateProductVariantBodyPricing
@@ -370,6 +528,12 @@ from .create_product_variant_response_201 import CreateProductVariantResponse201
 from .create_product_variant_response_201_attributes_type_0 import (
     CreateProductVariantResponse201AttributesType0,
 )
+from .create_product_variant_response_201_fiscal_type_0 import (
+    CreateProductVariantResponse201FiscalType0,
+)
+from .create_product_variant_response_201_fiscal_type_0_kind import (
+    CreateProductVariantResponse201FiscalType0Kind,
+)
 from .create_product_variant_response_201_images_type_0_item_type_1 import (
     CreateProductVariantResponse201ImagesType0ItemType1,
 )
@@ -385,10 +549,32 @@ from .create_product_variant_response_201_pricing_schema import (
 from .create_product_variant_response_201_pricing_type import (
     CreateProductVariantResponse201PricingType,
 )
+from .create_sub_account_body import CreateSubAccountBody
+from .create_sub_account_body_platform_fee import CreateSubAccountBodyPlatformFee
+from .create_sub_account_body_platform_fee_type import (
+    CreateSubAccountBodyPlatformFeeType,
+)
+from .create_sub_account_kyc_link_response_201 import CreateSubAccountKycLinkResponse201
+from .create_sub_account_kyc_link_response_201_status import (
+    CreateSubAccountKycLinkResponse201Status,
+)
+from .create_sub_account_response_201 import CreateSubAccountResponse201
+from .create_sub_account_response_201_platform_fee_type_0 import (
+    CreateSubAccountResponse201PlatformFeeType0,
+)
+from .create_sub_account_response_201_platform_fee_type_0_type import (
+    CreateSubAccountResponse201PlatformFeeType0Type,
+)
 from .create_subscription_body import CreateSubscriptionBody
 from .create_subscription_body_billing import CreateSubscriptionBodyBilling
 from .create_subscription_body_billing_address import (
     CreateSubscriptionBodyBillingAddress,
+)
+from .create_subscription_body_billing_free_trial import (
+    CreateSubscriptionBodyBillingFreeTrial,
+)
+from .create_subscription_body_billing_frequency import (
+    CreateSubscriptionBodyBillingFrequency,
 )
 from .create_subscription_body_callback import CreateSubscriptionBodyCallback
 from .create_subscription_body_customer import CreateSubscriptionBodyCustomer
@@ -408,8 +594,6 @@ from .create_subscription_body_customer_telephone import (
     CreateSubscriptionBodyCustomerTelephone,
 )
 from .create_subscription_body_discounts_item import CreateSubscriptionBodyDiscountsItem
-from .create_subscription_body_free_trial import CreateSubscriptionBodyFreeTrial
-from .create_subscription_body_frequency import CreateSubscriptionBodyFrequency
 from .create_subscription_body_geolocation import CreateSubscriptionBodyGeolocation
 from .create_subscription_body_items_item import CreateSubscriptionBodyItemsItem
 from .create_subscription_body_items_item_metadata import (
@@ -419,9 +603,6 @@ from .create_subscription_body_metadata import CreateSubscriptionBodyMetadata
 from .create_subscription_body_payment import CreateSubscriptionBodyPayment
 from .create_subscription_body_payment_billet import CreateSubscriptionBodyPaymentBillet
 from .create_subscription_body_payment_card import CreateSubscriptionBodyPaymentCard
-from .create_subscription_body_payment_card_expiration_year import (
-    CreateSubscriptionBodyPaymentCardExpirationYear,
-)
 from .create_subscription_body_payment_method import CreateSubscriptionBodyPaymentMethod
 from .create_subscription_body_payment_pix import CreateSubscriptionBodyPaymentPix
 from .create_subscription_body_shipping import CreateSubscriptionBodyShipping
@@ -438,6 +619,15 @@ from .create_subscription_response_201_billing_address import (
 )
 from .create_subscription_response_201_callback_type_0 import (
     CreateSubscriptionResponse201CallbackType0,
+)
+from .create_subscription_response_201_cancellation_type_0 import (
+    CreateSubscriptionResponse201CancellationType0,
+)
+from .create_subscription_response_201_cancellation_type_0_canceled_by_type_0 import (
+    CreateSubscriptionResponse201CancellationType0CanceledByType0,
+)
+from .create_subscription_response_201_cancellation_type_0_reason_code_type_0 import (
+    CreateSubscriptionResponse201CancellationType0ReasonCodeType0,
 )
 from .create_subscription_response_201_current_cycle_type_0 import (
     CreateSubscriptionResponse201CurrentCycleType0,
@@ -478,6 +668,12 @@ from .create_subscription_response_201_merchant import (
 )
 from .create_subscription_response_201_metadata_type_0 import (
     CreateSubscriptionResponse201MetadataType0,
+)
+from .create_subscription_response_201_renewal_terms_type_0 import (
+    CreateSubscriptionResponse201RenewalTermsType0,
+)
+from .create_subscription_response_201_renewal_terms_type_0_discount_method_type_0 import (
+    CreateSubscriptionResponse201RenewalTermsType0DiscountMethodType0,
 )
 from .create_subscription_response_201_shipping_type_0 import (
     CreateSubscriptionResponse201ShippingType0,
@@ -538,10 +734,8 @@ from .create_transaction_body_payment_billet_billing_instructions_late_fee_mode 
     CreateTransactionBodyPaymentBilletBillingInstructionsLateFeeMode,
 )
 from .create_transaction_body_payment_card import CreateTransactionBodyPaymentCard
-from .create_transaction_body_payment_card_expiration_year import (
-    CreateTransactionBodyPaymentCardExpirationYear,
-)
 from .create_transaction_body_payment_method import CreateTransactionBodyPaymentMethod
+from .create_transaction_body_payment_nupay import CreateTransactionBodyPaymentNupay
 from .create_transaction_body_payment_pix import CreateTransactionBodyPaymentPix
 from .create_transaction_body_payment_pix_billing_instructions import (
     CreateTransactionBodyPaymentPixBillingInstructions,
@@ -569,6 +763,7 @@ from .create_transaction_body_splits_item import CreateTransactionBodySplitsItem
 from .create_transaction_body_splits_item_type import (
     CreateTransactionBodySplitsItemType,
 )
+from .create_transaction_body_utm import CreateTransactionBodyUtm
 from .create_transaction_response_201 import CreateTransactionResponse201
 from .create_transaction_response_201_billing import CreateTransactionResponse201Billing
 from .create_transaction_response_201_billing_address import (
@@ -586,11 +781,23 @@ from .create_transaction_response_201_customer_type_0_document import (
 from .create_transaction_response_201_customer_type_0_telephone import (
     CreateTransactionResponse201CustomerType0Telephone,
 )
+from .create_transaction_response_201_delivery import (
+    CreateTransactionResponse201Delivery,
+)
+from .create_transaction_response_201_delivery_state import (
+    CreateTransactionResponse201DeliveryState,
+)
 from .create_transaction_response_201_discount_type_0 import (
     CreateTransactionResponse201DiscountType0,
 )
 from .create_transaction_response_201_disputes_type_0_item import (
     CreateTransactionResponse201DisputesType0Item,
+)
+from .create_transaction_response_201_disputes_type_0_item_deadline_type_0 import (
+    CreateTransactionResponse201DisputesType0ItemDeadlineType0,
+)
+from .create_transaction_response_201_disputes_type_0_item_outcome_type_0 import (
+    CreateTransactionResponse201DisputesType0ItemOutcomeType0,
 )
 from .create_transaction_response_201_items_type_0_item import (
     CreateTransactionResponse201ItemsType0Item,
@@ -604,8 +811,29 @@ from .create_transaction_response_201_merchant import (
 )
 from .create_transaction_response_201_method import CreateTransactionResponse201Method
 from .create_transaction_response_201_payment import CreateTransactionResponse201Payment
+from .create_transaction_response_201_payment_group_type_0 import (
+    CreateTransactionResponse201PaymentGroupType0,
+)
+from .create_transaction_response_201_payment_group_type_0_method import (
+    CreateTransactionResponse201PaymentGroupType0Method,
+)
+from .create_transaction_response_201_payment_group_type_0_status import (
+    CreateTransactionResponse201PaymentGroupType0Status,
+)
 from .create_transaction_response_201_payment_provider import (
     CreateTransactionResponse201PaymentProvider,
+)
+from .create_transaction_response_201_payment_refused_type_0 import (
+    CreateTransactionResponse201PaymentRefusedType0,
+)
+from .create_transaction_response_201_payment_refused_type_0_category import (
+    CreateTransactionResponse201PaymentRefusedType0Category,
+)
+from .create_transaction_response_201_payment_refused_type_0_code import (
+    CreateTransactionResponse201PaymentRefusedType0Code,
+)
+from .create_transaction_response_201_payment_refused_type_0_type import (
+    CreateTransactionResponse201PaymentRefusedType0Type,
 )
 from .create_transaction_response_201_payment_version import (
     CreateTransactionResponse201PaymentVersion,
@@ -623,6 +851,9 @@ from .create_transaction_response_201_status import CreateTransactionResponse201
 from .create_transaction_response_201_timeline_item import (
     CreateTransactionResponse201TimelineItem,
 )
+from .create_transaction_response_201_utm_type_0 import (
+    CreateTransactionResponse201UtmType0,
+)
 from .create_wallet_body import CreateWalletBody
 from .create_wallet_response_201 import CreateWalletResponse201
 from .create_wallet_response_201_links import CreateWalletResponse201Links
@@ -636,6 +867,12 @@ from .create_webhook_endpoint_body_events_item import (
 )
 from .create_webhook_endpoint_body_metadata import CreateWebhookEndpointBodyMetadata
 from .create_webhook_endpoint_response_201 import CreateWebhookEndpointResponse201
+from .create_webhook_endpoint_response_201_created_by_app_type_0 import (
+    CreateWebhookEndpointResponse201CreatedByAppType0,
+)
+from .create_webhook_endpoint_response_201_disabled_reason_type_0 import (
+    CreateWebhookEndpointResponse201DisabledReasonType0,
+)
 from .create_webhook_endpoint_response_201_links import (
     CreateWebhookEndpointResponse201Links,
 )
@@ -688,6 +925,7 @@ from .delete_customer_response_200_links_additional_property import (
     DeleteCustomerResponse200LinksAdditionalProperty,
 )
 from .delete_customer_response_200_merchant import DeleteCustomerResponse200Merchant
+from .delete_marketplace_plan_response_200 import DeleteMarketplacePlanResponse200
 from .delete_product_response_200 import DeleteProductResponse200
 from .delete_product_response_200_resource import DeleteProductResponse200Resource
 from .delete_product_variant_response_200 import DeleteProductVariantResponse200
@@ -738,9 +976,39 @@ from .get_checkout_payment_link_response_200_items_item import (
 from .get_checkout_payment_link_response_200_metadata_type_0 import (
     GetCheckoutPaymentLinkResponse200MetadataType0,
 )
+from .get_checkout_session_behavior_response_200 import (
+    GetCheckoutSessionBehaviorResponse200,
+)
+from .get_checkout_session_behavior_response_200_behavior_type_0 import (
+    GetCheckoutSessionBehaviorResponse200BehaviorType0,
+)
+from .get_checkout_session_behavior_response_200_engagement import (
+    GetCheckoutSessionBehaviorResponse200Engagement,
+)
+from .get_checkout_session_behavior_response_200_insights_type_0 import (
+    GetCheckoutSessionBehaviorResponse200InsightsType0,
+)
+from .get_checkout_session_behavior_response_200_insights_type_0_friction_points_item import (
+    GetCheckoutSessionBehaviorResponse200InsightsType0FrictionPointsItem,
+)
+from .get_checkout_session_behavior_response_200_insights_type_0_friction_points_item_severity import (
+    GetCheckoutSessionBehaviorResponse200InsightsType0FrictionPointsItemSeverity,
+)
+from .get_checkout_session_behavior_response_200_insights_type_0_recommended_action import (
+    GetCheckoutSessionBehaviorResponse200InsightsType0RecommendedAction,
+)
+from .get_checkout_session_behavior_response_200_insights_type_0_stage import (
+    GetCheckoutSessionBehaviorResponse200InsightsType0Stage,
+)
+from .get_checkout_session_behavior_response_200_object import (
+    GetCheckoutSessionBehaviorResponse200Object,
+)
 from .get_checkout_session_response_200 import GetCheckoutSessionResponse200
 from .get_checkout_session_response_200_address_type_0 import (
     GetCheckoutSessionResponse200AddressType0,
+)
+from .get_checkout_session_response_200_cookies_type_0 import (
+    GetCheckoutSessionResponse200CookiesType0,
 )
 from .get_checkout_session_response_200_coupons_item import (
     GetCheckoutSessionResponse200CouponsItem,
@@ -748,11 +1016,17 @@ from .get_checkout_session_response_200_coupons_item import (
 from .get_checkout_session_response_200_currency import (
     GetCheckoutSessionResponse200Currency,
 )
-from .get_checkout_session_response_200_custom_inputs import (
-    GetCheckoutSessionResponse200CustomInputs,
+from .get_checkout_session_response_200_custom_field_answers_type_0_item import (
+    GetCheckoutSessionResponse200CustomFieldAnswersType0Item,
+)
+from .get_checkout_session_response_200_custom_fields_type_0 import (
+    GetCheckoutSessionResponse200CustomFieldsType0,
 )
 from .get_checkout_session_response_200_customer_type_0 import (
     GetCheckoutSessionResponse200CustomerType0,
+)
+from .get_checkout_session_response_200_installments_type_0 import (
+    GetCheckoutSessionResponse200InstallmentsType0,
 )
 from .get_checkout_session_response_200_line_items_item import (
     GetCheckoutSessionResponse200LineItemsItem,
@@ -819,8 +1093,8 @@ from .get_customer_response_200_cards_item_merchant import (
 from .get_customer_response_200_document_type_0 import (
     GetCustomerResponse200DocumentType0,
 )
-from .get_customer_response_200_document_type_0_type import (
-    GetCustomerResponse200DocumentType0Type,
+from .get_customer_response_200_document_type_0_type_type_0 import (
+    GetCustomerResponse200DocumentType0TypeType0,
 )
 from .get_customer_response_200_links import GetCustomerResponse200Links
 from .get_customer_response_200_links_additional_property import (
@@ -841,6 +1115,15 @@ from .get_customer_response_200_subscriptions_item_billing_address import (
 )
 from .get_customer_response_200_subscriptions_item_callback_type_0 import (
     GetCustomerResponse200SubscriptionsItemCallbackType0,
+)
+from .get_customer_response_200_subscriptions_item_cancellation_type_0 import (
+    GetCustomerResponse200SubscriptionsItemCancellationType0,
+)
+from .get_customer_response_200_subscriptions_item_cancellation_type_0_canceled_by_type_0 import (
+    GetCustomerResponse200SubscriptionsItemCancellationType0CanceledByType0,
+)
+from .get_customer_response_200_subscriptions_item_cancellation_type_0_reason_code_type_0 import (
+    GetCustomerResponse200SubscriptionsItemCancellationType0ReasonCodeType0,
 )
 from .get_customer_response_200_subscriptions_item_current_cycle_type_0 import (
     GetCustomerResponse200SubscriptionsItemCurrentCycleType0,
@@ -884,6 +1167,12 @@ from .get_customer_response_200_subscriptions_item_merchant import (
 from .get_customer_response_200_subscriptions_item_metadata_type_0 import (
     GetCustomerResponse200SubscriptionsItemMetadataType0,
 )
+from .get_customer_response_200_subscriptions_item_renewal_terms_type_0 import (
+    GetCustomerResponse200SubscriptionsItemRenewalTermsType0,
+)
+from .get_customer_response_200_subscriptions_item_renewal_terms_type_0_discount_method_type_0 import (
+    GetCustomerResponse200SubscriptionsItemRenewalTermsType0DiscountMethodType0,
+)
 from .get_customer_response_200_subscriptions_item_shipping_type_0 import (
     GetCustomerResponse200SubscriptionsItemShippingType0,
 )
@@ -899,7 +1188,111 @@ from .get_customer_response_200_telephone_type_0 import (
 from .get_customer_response_200_transactions_item import (
     GetCustomerResponse200TransactionsItem,
 )
+from .get_customer_response_200_transactions_item_customer_type_0 import (
+    GetCustomerResponse200TransactionsItemCustomerType0,
+)
+from .get_customer_response_200_transactions_item_delivery_type_0 import (
+    GetCustomerResponse200TransactionsItemDeliveryType0,
+)
+from .get_customer_response_200_transactions_item_delivery_type_0_state import (
+    GetCustomerResponse200TransactionsItemDeliveryType0State,
+)
+from .get_customer_response_200_transactions_item_items_summary_type_0 import (
+    GetCustomerResponse200TransactionsItemItemsSummaryType0,
+)
+from .get_dispute_response_200 import GetDisputeResponse200
+from .get_dispute_response_200_deadline import GetDisputeResponse200Deadline
+from .get_dispute_response_200_evidence import GetDisputeResponse200Evidence
+from .get_dispute_response_200_outcome_type_0 import GetDisputeResponse200OutcomeType0
+from .get_dispute_response_200_reason_category import (
+    GetDisputeResponse200ReasonCategory,
+)
+from .get_dispute_response_200_status import GetDisputeResponse200Status
+from .get_kyc_document_requirements_response_200 import (
+    GetKycDocumentRequirementsResponse200,
+)
+from .get_kyc_document_requirements_response_200_capture_quality import (
+    GetKycDocumentRequirementsResponse200CaptureQuality,
+)
+from .get_kyc_document_requirements_response_200_document_type_type_0 import (
+    GetKycDocumentRequirementsResponse200DocumentTypeType0,
+)
+from .get_kyc_document_requirements_response_200_requirements_item import (
+    GetKycDocumentRequirementsResponse200RequirementsItem,
+)
+from .get_kyc_document_requirements_response_200_requirements_item_alternatives_item import (
+    GetKycDocumentRequirementsResponse200RequirementsItemAlternativesItem,
+)
+from .get_kyc_document_requirements_response_200_requirements_item_alternatives_item_documents_item import (
+    GetKycDocumentRequirementsResponse200RequirementsItemAlternativesItemDocumentsItem,
+)
+from .get_kyc_document_requirements_response_200_requirements_item_alternatives_item_documents_item_file import (
+    GetKycDocumentRequirementsResponse200RequirementsItemAlternativesItemDocumentsItemFile,
+)
+from .get_kyc_document_requirements_response_200_requirements_item_alternatives_item_documents_item_side import (
+    GetKycDocumentRequirementsResponse200RequirementsItemAlternativesItemDocumentsItemSide,
+)
+from .get_kyc_document_requirements_response_200_requirements_item_alternatives_item_documents_item_status import (
+    GetKycDocumentRequirementsResponse200RequirementsItemAlternativesItemDocumentsItemStatus,
+)
+from .get_kyc_document_requirements_response_200_requirements_item_alternatives_item_status import (
+    GetKycDocumentRequirementsResponse200RequirementsItemAlternativesItemStatus,
+)
+from .get_kyc_document_requirements_response_200_requirements_item_status import (
+    GetKycDocumentRequirementsResponse200RequirementsItemStatus,
+)
+from .get_kyc_document_requirements_response_200_requirements_item_subject import (
+    GetKycDocumentRequirementsResponse200RequirementsItemSubject,
+)
+from .get_kyc_document_requirements_response_200_unclassified_item import (
+    GetKycDocumentRequirementsResponse200UnclassifiedItem,
+)
+from .get_kyc_document_requirements_response_200_unclassified_item_status import (
+    GetKycDocumentRequirementsResponse200UnclassifiedItemStatus,
+)
+from .get_kyc_document_types_response_200 import GetKycDocumentTypesResponse200
+from .get_kyc_document_types_response_200_accepted_item import (
+    GetKycDocumentTypesResponse200AcceptedItem,
+)
+from .get_kyc_document_types_response_200_allowed_item import (
+    GetKycDocumentTypesResponse200AllowedItem,
+)
+from .get_kyc_document_types_response_200_invite_unlockable_item import (
+    GetKycDocumentTypesResponse200InviteUnlockableItem,
+)
+from .get_kyc_document_types_response_200_redeemed_invite_type_0 import (
+    GetKycDocumentTypesResponse200RedeemedInviteType0,
+)
+from .get_kyc_document_types_response_200_redeemed_invite_type_0_document_type import (
+    GetKycDocumentTypesResponse200RedeemedInviteType0DocumentType,
+)
+from .get_kyc_document_types_response_200_redeemed_invite_type_0_unlocks_item import (
+    GetKycDocumentTypesResponse200RedeemedInviteType0UnlocksItem,
+)
+from .get_marketplace_plan_response_200 import GetMarketplacePlanResponse200
+from .get_marketplace_plan_response_200_boleto import (
+    GetMarketplacePlanResponse200Boleto,
+)
+from .get_marketplace_plan_response_200_card_brand_fees_type_0_item import (
+    GetMarketplacePlanResponse200CardBrandFeesType0Item,
+)
+from .get_marketplace_plan_response_200_credit import (
+    GetMarketplacePlanResponse200Credit,
+)
+from .get_marketplace_plan_response_200_credit_installments_type_0_item import (
+    GetMarketplacePlanResponse200CreditInstallmentsType0Item,
+)
+from .get_marketplace_plan_response_200_debit import GetMarketplacePlanResponse200Debit
+from .get_marketplace_plan_response_200_pix import GetMarketplacePlanResponse200Pix
+from .get_marketplace_status_response_200 import GetMarketplaceStatusResponse200
+from .get_marketplace_status_response_200_approval_status_type_0 import (
+    GetMarketplaceStatusResponse200ApprovalStatusType0,
+)
 from .get_product_response_200 import GetProductResponse200
+from .get_product_response_200_fiscal_type_0 import GetProductResponse200FiscalType0
+from .get_product_response_200_fiscal_type_0_kind import (
+    GetProductResponse200FiscalType0Kind,
+)
 from .get_product_response_200_images_type_0_item_type_1 import (
     GetProductResponse200ImagesType0ItemType1,
 )
@@ -907,6 +1300,12 @@ from .get_product_response_200_type import GetProductResponse200Type
 from .get_product_response_200_variants_item import GetProductResponse200VariantsItem
 from .get_product_response_200_variants_item_attributes_type_0 import (
     GetProductResponse200VariantsItemAttributesType0,
+)
+from .get_product_response_200_variants_item_fiscal_type_0 import (
+    GetProductResponse200VariantsItemFiscalType0,
+)
+from .get_product_response_200_variants_item_fiscal_type_0_kind import (
+    GetProductResponse200VariantsItemFiscalType0Kind,
 )
 from .get_product_response_200_variants_item_images_type_0_item_type_1 import (
     GetProductResponse200VariantsItemImagesType0ItemType1,
@@ -927,6 +1326,12 @@ from .get_product_variant_response_200 import GetProductVariantResponse200
 from .get_product_variant_response_200_attributes_type_0 import (
     GetProductVariantResponse200AttributesType0,
 )
+from .get_product_variant_response_200_fiscal_type_0 import (
+    GetProductVariantResponse200FiscalType0,
+)
+from .get_product_variant_response_200_fiscal_type_0_kind import (
+    GetProductVariantResponse200FiscalType0Kind,
+)
 from .get_product_variant_response_200_images_type_0_item_type_1 import (
     GetProductVariantResponse200ImagesType0ItemType1,
 )
@@ -942,13 +1347,114 @@ from .get_product_variant_response_200_pricing_schema import (
 from .get_product_variant_response_200_pricing_type import (
     GetProductVariantResponse200PricingType,
 )
+from .get_public_pricing_response_200 import GetPublicPricingResponse200
+from .get_public_pricing_response_200_currency import (
+    GetPublicPricingResponse200Currency,
+)
+from .get_public_pricing_response_200_object import GetPublicPricingResponse200Object
+from .get_public_pricing_response_200_products_item import (
+    GetPublicPricingResponse200ProductsItem,
+)
+from .get_public_pricing_response_200_products_item_kind import (
+    GetPublicPricingResponse200ProductsItemKind,
+)
+from .get_public_pricing_response_200_products_item_plans_item import (
+    GetPublicPricingResponse200ProductsItemPlansItem,
+)
+from .get_public_pricing_response_200_products_item_plans_item_features import (
+    GetPublicPricingResponse200ProductsItemPlansItemFeatures,
+)
+from .get_public_pricing_response_200_products_item_plans_item_interval import (
+    GetPublicPricingResponse200ProductsItemPlansItemInterval,
+)
+from .get_public_pricing_response_200_products_item_plans_item_items_item import (
+    GetPublicPricingResponse200ProductsItemPlansItemItemsItem,
+)
+from .get_public_pricing_response_200_products_item_plans_item_items_item_meters_item import (
+    GetPublicPricingResponse200ProductsItemPlansItemItemsItemMetersItem,
+)
+from .get_public_pricing_response_200_products_item_plans_item_items_item_meters_item_overage_policy import (
+    GetPublicPricingResponse200ProductsItemPlansItemItemsItemMetersItemOveragePolicy,
+)
+from .get_public_pricing_response_200_products_item_plans_item_items_item_meters_item_unit import (
+    GetPublicPricingResponse200ProductsItemPlansItemItemsItemMetersItemUnit,
+)
+from .get_public_pricing_response_200_products_item_plans_item_items_item_plan import (
+    GetPublicPricingResponse200ProductsItemPlansItemItemsItemPlan,
+)
+from .get_public_pricing_response_200_products_item_plans_item_items_item_product import (
+    GetPublicPricingResponse200ProductsItemPlansItemItemsItemProduct,
+)
+from .get_public_pricing_response_200_products_item_plans_item_items_item_product_kind import (
+    GetPublicPricingResponse200ProductsItemPlansItemItemsItemProductKind,
+)
+from .get_public_pricing_response_200_products_item_plans_item_meters_item import (
+    GetPublicPricingResponse200ProductsItemPlansItemMetersItem,
+)
+from .get_public_pricing_response_200_products_item_plans_item_meters_item_overage_policy import (
+    GetPublicPricingResponse200ProductsItemPlansItemMetersItemOveragePolicy,
+)
+from .get_public_pricing_response_200_products_item_plans_item_meters_item_unit import (
+    GetPublicPricingResponse200ProductsItemPlansItemMetersItemUnit,
+)
 from .get_receivable_response_200 import GetReceivableResponse200
 from .get_receivable_response_200_links import GetReceivableResponse200Links
 from .get_receivable_response_200_links_additional_property import (
     GetReceivableResponse200LinksAdditionalProperty,
 )
 from .get_receivable_response_200_merchant import GetReceivableResponse200Merchant
+from .get_sub_account_closure_request_response_200 import (
+    GetSubAccountClosureRequestResponse200,
+)
+from .get_sub_account_closure_request_response_200_blockers_item import (
+    GetSubAccountClosureRequestResponse200BlockersItem,
+)
+from .get_sub_account_closure_request_response_200_status import (
+    GetSubAccountClosureRequestResponse200Status,
+)
+from .get_sub_account_kyc_link_response_200 import GetSubAccountKycLinkResponse200
+from .get_sub_account_onboarding_response_200 import GetSubAccountOnboardingResponse200
+from .get_sub_account_onboarding_response_200_documents import (
+    GetSubAccountOnboardingResponse200Documents,
+)
+from .get_sub_account_onboarding_response_200_documents_document_type_type_0 import (
+    GetSubAccountOnboardingResponse200DocumentsDocumentTypeType0,
+)
+from .get_sub_account_onboarding_response_200_documents_requirements_item import (
+    GetSubAccountOnboardingResponse200DocumentsRequirementsItem,
+)
+from .get_sub_account_onboarding_response_200_documents_requirements_item_alternatives_item import (
+    GetSubAccountOnboardingResponse200DocumentsRequirementsItemAlternativesItem,
+)
+from .get_sub_account_onboarding_response_200_documents_requirements_item_alternatives_item_documents_item import (
+    GetSubAccountOnboardingResponse200DocumentsRequirementsItemAlternativesItemDocumentsItem,
+)
+from .get_sub_account_onboarding_response_200_documents_requirements_item_subject import (
+    GetSubAccountOnboardingResponse200DocumentsRequirementsItemSubject,
+)
+from .get_sub_account_onboarding_response_200_last_status_change_type_0 import (
+    GetSubAccountOnboardingResponse200LastStatusChangeType0,
+)
+from .get_sub_account_onboarding_response_200_last_status_change_type_0_by import (
+    GetSubAccountOnboardingResponse200LastStatusChangeType0By,
+)
+from .get_sub_account_onboarding_response_200_onboarding import (
+    GetSubAccountOnboardingResponse200Onboarding,
+)
+from .get_sub_account_response_200 import GetSubAccountResponse200
+from .get_sub_account_response_200_platform_fee_type_0 import (
+    GetSubAccountResponse200PlatformFeeType0,
+)
+from .get_sub_account_response_200_platform_fee_type_0_type import (
+    GetSubAccountResponse200PlatformFeeType0Type,
+)
 from .get_subscription_cycle_response_200 import GetSubscriptionCycleResponse200
+from .get_subscription_cycle_response_200_failure_type_0 import (
+    GetSubscriptionCycleResponse200FailureType0,
+)
+from .get_subscription_cycle_response_200_failure_type_0_stage import (
+    GetSubscriptionCycleResponse200FailureType0Stage,
+)
 from .get_subscription_cycle_response_200_links import (
     GetSubscriptionCycleResponse200Links,
 )
@@ -988,6 +1494,15 @@ from .get_subscription_response_200_billing_address import (
 from .get_subscription_response_200_callback_type_0 import (
     GetSubscriptionResponse200CallbackType0,
 )
+from .get_subscription_response_200_cancellation_type_0 import (
+    GetSubscriptionResponse200CancellationType0,
+)
+from .get_subscription_response_200_cancellation_type_0_canceled_by_type_0 import (
+    GetSubscriptionResponse200CancellationType0CanceledByType0,
+)
+from .get_subscription_response_200_cancellation_type_0_reason_code_type_0 import (
+    GetSubscriptionResponse200CancellationType0ReasonCodeType0,
+)
 from .get_subscription_response_200_current_cycle_type_0 import (
     GetSubscriptionResponse200CurrentCycleType0,
 )
@@ -1024,6 +1539,12 @@ from .get_subscription_response_200_merchant import GetSubscriptionResponse200Me
 from .get_subscription_response_200_metadata_type_0 import (
     GetSubscriptionResponse200MetadataType0,
 )
+from .get_subscription_response_200_renewal_terms_type_0 import (
+    GetSubscriptionResponse200RenewalTermsType0,
+)
+from .get_subscription_response_200_renewal_terms_type_0_discount_method_type_0 import (
+    GetSubscriptionResponse200RenewalTermsType0DiscountMethodType0,
+)
 from .get_subscription_response_200_shipping_type_0 import (
     GetSubscriptionResponse200ShippingType0,
 )
@@ -1040,6 +1561,25 @@ from .get_subscription_split_response_200_links_additional_property import (
 )
 from .get_subscription_split_response_200_merchant import (
     GetSubscriptionSplitResponse200Merchant,
+)
+from .get_tokenization_config_response_200 import GetTokenizationConfigResponse200
+from .get_tokenization_config_response_200_elements import (
+    GetTokenizationConfigResponse200Elements,
+)
+from .get_tokenization_config_response_200_environment import (
+    GetTokenizationConfigResponse200Environment,
+)
+from .get_tokenization_config_response_200_tokenization import (
+    GetTokenizationConfigResponse200Tokenization,
+)
+from .get_tokenization_config_response_200_tokenization_fields import (
+    GetTokenizationConfigResponse200TokenizationFields,
+)
+from .get_tokenization_config_response_200_tokenization_headers import (
+    GetTokenizationConfigResponse200TokenizationHeaders,
+)
+from .get_tokenization_config_response_200_tokenization_method import (
+    GetTokenizationConfigResponse200TokenizationMethod,
 )
 from .get_transaction_response_200 import GetTransactionResponse200
 from .get_transaction_response_200_billing import GetTransactionResponse200Billing
@@ -1058,11 +1598,21 @@ from .get_transaction_response_200_customer_type_0_document import (
 from .get_transaction_response_200_customer_type_0_telephone import (
     GetTransactionResponse200CustomerType0Telephone,
 )
+from .get_transaction_response_200_delivery import GetTransactionResponse200Delivery
+from .get_transaction_response_200_delivery_state import (
+    GetTransactionResponse200DeliveryState,
+)
 from .get_transaction_response_200_discount_type_0 import (
     GetTransactionResponse200DiscountType0,
 )
 from .get_transaction_response_200_disputes_type_0_item import (
     GetTransactionResponse200DisputesType0Item,
+)
+from .get_transaction_response_200_disputes_type_0_item_deadline_type_0 import (
+    GetTransactionResponse200DisputesType0ItemDeadlineType0,
+)
+from .get_transaction_response_200_disputes_type_0_item_outcome_type_0 import (
+    GetTransactionResponse200DisputesType0ItemOutcomeType0,
 )
 from .get_transaction_response_200_items_type_0_item import (
     GetTransactionResponse200ItemsType0Item,
@@ -1074,8 +1624,29 @@ from .get_transaction_response_200_links_additional_property import (
 from .get_transaction_response_200_merchant import GetTransactionResponse200Merchant
 from .get_transaction_response_200_method import GetTransactionResponse200Method
 from .get_transaction_response_200_payment import GetTransactionResponse200Payment
+from .get_transaction_response_200_payment_group_type_0 import (
+    GetTransactionResponse200PaymentGroupType0,
+)
+from .get_transaction_response_200_payment_group_type_0_method import (
+    GetTransactionResponse200PaymentGroupType0Method,
+)
+from .get_transaction_response_200_payment_group_type_0_status import (
+    GetTransactionResponse200PaymentGroupType0Status,
+)
 from .get_transaction_response_200_payment_provider import (
     GetTransactionResponse200PaymentProvider,
+)
+from .get_transaction_response_200_payment_refused_type_0 import (
+    GetTransactionResponse200PaymentRefusedType0,
+)
+from .get_transaction_response_200_payment_refused_type_0_category import (
+    GetTransactionResponse200PaymentRefusedType0Category,
+)
+from .get_transaction_response_200_payment_refused_type_0_code import (
+    GetTransactionResponse200PaymentRefusedType0Code,
+)
+from .get_transaction_response_200_payment_refused_type_0_type import (
+    GetTransactionResponse200PaymentRefusedType0Type,
 )
 from .get_transaction_response_200_payment_version import (
     GetTransactionResponse200PaymentVersion,
@@ -1093,9 +1664,14 @@ from .get_transaction_response_200_status import GetTransactionResponse200Status
 from .get_transaction_response_200_timeline_item import (
     GetTransactionResponse200TimelineItem,
 )
+from .get_transaction_response_200_utm_type_0 import GetTransactionResponse200UtmType0
 from .get_variant_response_200 import GetVariantResponse200
 from .get_variant_response_200_attributes_type_0 import (
     GetVariantResponse200AttributesType0,
+)
+from .get_variant_response_200_fiscal_type_0 import GetVariantResponse200FiscalType0
+from .get_variant_response_200_fiscal_type_0_kind import (
+    GetVariantResponse200FiscalType0Kind,
 )
 from .get_variant_response_200_images_type_0_item_type_1 import (
     GetVariantResponse200ImagesType0ItemType1,
@@ -1111,6 +1687,12 @@ from .get_wallet_response_200_links_additional_property import (
 )
 from .get_wallet_response_200_merchant import GetWalletResponse200Merchant
 from .get_webhook_endpoint_response_200 import GetWebhookEndpointResponse200
+from .get_webhook_endpoint_response_200_created_by_app_type_0 import (
+    GetWebhookEndpointResponse200CreatedByAppType0,
+)
+from .get_webhook_endpoint_response_200_disabled_reason_type_0 import (
+    GetWebhookEndpointResponse200DisabledReasonType0,
+)
 from .get_webhook_endpoint_response_200_links import GetWebhookEndpointResponse200Links
 from .get_webhook_endpoint_response_200_links_additional_property import (
     GetWebhookEndpointResponse200LinksAdditionalProperty,
@@ -1171,6 +1753,12 @@ from .list_all_variants_response_200_item import ListAllVariantsResponse200Item
 from .list_all_variants_response_200_item_attributes_type_0 import (
     ListAllVariantsResponse200ItemAttributesType0,
 )
+from .list_all_variants_response_200_item_fiscal_type_0 import (
+    ListAllVariantsResponse200ItemFiscalType0,
+)
+from .list_all_variants_response_200_item_fiscal_type_0_kind import (
+    ListAllVariantsResponse200ItemFiscalType0Kind,
+)
 from .list_all_variants_response_200_item_images_type_0_item_type_1 import (
     ListAllVariantsResponse200ItemImagesType0ItemType1,
 )
@@ -1187,15 +1775,26 @@ from .list_all_variants_response_200_item_pricing_type import (
     ListAllVariantsResponse200ItemPricingType,
 )
 from .list_all_variants_sort import ListAllVariantsSort
+from .list_balance_history_bucket import ListBalanceHistoryBucket
+from .list_balance_history_direction import ListBalanceHistoryDirection
 from .list_balance_history_response_200 import ListBalanceHistoryResponse200
 from .list_balance_history_response_200_data_item import (
     ListBalanceHistoryResponse200DataItem,
+)
+from .list_balance_history_response_200_data_item_direction_type_0 import (
+    ListBalanceHistoryResponse200DataItemDirectionType0,
 )
 from .list_balance_history_response_200_data_item_new_balance import (
     ListBalanceHistoryResponse200DataItemNewBalance,
 )
 from .list_balance_history_response_200_data_item_old_balance import (
     ListBalanceHistoryResponse200DataItemOldBalance,
+)
+from .list_balance_history_response_200_data_item_source_type_0 import (
+    ListBalanceHistoryResponse200DataItemSourceType0,
+)
+from .list_balance_history_response_200_data_item_source_type_0_object import (
+    ListBalanceHistoryResponse200DataItemSourceType0Object,
 )
 from .list_balance_history_response_200_links import ListBalanceHistoryResponse200Links
 from .list_balance_history_response_200_links_additional_property import (
@@ -1247,6 +1846,21 @@ from .list_checkout_payment_links_response_200_page_offset import (
     ListCheckoutPaymentLinksResponse200PageOffset,
 )
 from .list_checkout_payment_links_status import ListCheckoutPaymentLinksStatus
+from .list_checkout_payment_links_template_id_type_1 import (
+    ListCheckoutPaymentLinksTemplateIdType1,
+)
+from .list_checkout_session_events_response_200 import (
+    ListCheckoutSessionEventsResponse200,
+)
+from .list_checkout_session_events_response_200_data_item import (
+    ListCheckoutSessionEventsResponse200DataItem,
+)
+from .list_checkout_session_events_response_200_data_item_payload_type_0 import (
+    ListCheckoutSessionEventsResponse200DataItemPayloadType0,
+)
+from .list_checkout_session_events_response_200_object import (
+    ListCheckoutSessionEventsResponse200Object,
+)
 from .list_checkout_sessions_response_200 import ListCheckoutSessionsResponse200
 from .list_checkout_sessions_response_200_data_item import (
     ListCheckoutSessionsResponse200DataItem,
@@ -1280,8 +1894,8 @@ from .list_customers_response_200_data_item import ListCustomersResponse200DataI
 from .list_customers_response_200_data_item_document_type_0 import (
     ListCustomersResponse200DataItemDocumentType0,
 )
-from .list_customers_response_200_data_item_document_type_0_type import (
-    ListCustomersResponse200DataItemDocumentType0Type,
+from .list_customers_response_200_data_item_document_type_0_type_type_0 import (
+    ListCustomersResponse200DataItemDocumentType0TypeType0,
 )
 from .list_customers_response_200_data_item_links import (
     ListCustomersResponse200DataItemLinks,
@@ -1305,12 +1919,95 @@ from .list_customers_response_200_links_additional_property import (
 from .list_customers_response_200_merchant import ListCustomersResponse200Merchant
 from .list_customers_response_200_page import ListCustomersResponse200Page
 from .list_customers_response_200_page_offset import ListCustomersResponse200PageOffset
+from .list_debt_settlements_response_200 import ListDebtSettlementsResponse200
+from .list_debt_settlements_response_200_data_item import (
+    ListDebtSettlementsResponse200DataItem,
+)
+from .list_debt_settlements_response_200_data_item_currency import (
+    ListDebtSettlementsResponse200DataItemCurrency,
+)
+from .list_debt_settlements_response_200_data_item_object import (
+    ListDebtSettlementsResponse200DataItemObject,
+)
+from .list_debt_settlements_response_200_data_item_pix_type_0 import (
+    ListDebtSettlementsResponse200DataItemPixType0,
+)
+from .list_debt_settlements_response_200_data_item_status import (
+    ListDebtSettlementsResponse200DataItemStatus,
+)
+from .list_debt_settlements_response_200_links import (
+    ListDebtSettlementsResponse200Links,
+)
+from .list_debt_settlements_response_200_links_additional_property import (
+    ListDebtSettlementsResponse200LinksAdditionalProperty,
+)
+from .list_debt_settlements_response_200_merchant import (
+    ListDebtSettlementsResponse200Merchant,
+)
+from .list_debt_settlements_response_200_page import ListDebtSettlementsResponse200Page
+from .list_debt_settlements_response_200_page_offset import (
+    ListDebtSettlementsResponse200PageOffset,
+)
+from .list_disputes_outcome import ListDisputesOutcome
+from .list_disputes_response_200 import ListDisputesResponse200
+from .list_disputes_response_200_data_item import ListDisputesResponse200DataItem
+from .list_disputes_response_200_data_item_deadline import (
+    ListDisputesResponse200DataItemDeadline,
+)
+from .list_disputes_response_200_data_item_evidence import (
+    ListDisputesResponse200DataItemEvidence,
+)
+from .list_disputes_response_200_data_item_outcome_type_0 import (
+    ListDisputesResponse200DataItemOutcomeType0,
+)
+from .list_disputes_response_200_data_item_reason_category import (
+    ListDisputesResponse200DataItemReasonCategory,
+)
+from .list_disputes_response_200_data_item_status import (
+    ListDisputesResponse200DataItemStatus,
+)
+from .list_disputes_response_200_links import ListDisputesResponse200Links
+from .list_disputes_response_200_links_additional_property import (
+    ListDisputesResponse200LinksAdditionalProperty,
+)
+from .list_disputes_response_200_merchant import ListDisputesResponse200Merchant
+from .list_disputes_response_200_page import ListDisputesResponse200Page
+from .list_disputes_response_200_page_offset import ListDisputesResponse200PageOffset
+from .list_disputes_status import ListDisputesStatus
+from .list_marketplace_plans_response_200 import ListMarketplacePlansResponse200
+from .list_marketplace_plans_response_200_data_item import (
+    ListMarketplacePlansResponse200DataItem,
+)
+from .list_marketplace_plans_response_200_data_item_boleto import (
+    ListMarketplacePlansResponse200DataItemBoleto,
+)
+from .list_marketplace_plans_response_200_data_item_card_brand_fees_type_0_item import (
+    ListMarketplacePlansResponse200DataItemCardBrandFeesType0Item,
+)
+from .list_marketplace_plans_response_200_data_item_credit import (
+    ListMarketplacePlansResponse200DataItemCredit,
+)
+from .list_marketplace_plans_response_200_data_item_credit_installments_type_0_item import (
+    ListMarketplacePlansResponse200DataItemCreditInstallmentsType0Item,
+)
+from .list_marketplace_plans_response_200_data_item_debit import (
+    ListMarketplacePlansResponse200DataItemDebit,
+)
+from .list_marketplace_plans_response_200_data_item_pix import (
+    ListMarketplacePlansResponse200DataItemPix,
+)
 from .list_product_variants_response_200 import ListProductVariantsResponse200
 from .list_product_variants_response_200_data_item import (
     ListProductVariantsResponse200DataItem,
 )
 from .list_product_variants_response_200_data_item_attributes_type_0 import (
     ListProductVariantsResponse200DataItemAttributesType0,
+)
+from .list_product_variants_response_200_data_item_fiscal_type_0 import (
+    ListProductVariantsResponse200DataItemFiscalType0,
+)
+from .list_product_variants_response_200_data_item_fiscal_type_0_kind import (
+    ListProductVariantsResponse200DataItemFiscalType0Kind,
 )
 from .list_product_variants_response_200_data_item_images_type_0_item_type_1 import (
     ListProductVariantsResponse200DataItemImagesType0ItemType1,
@@ -1333,6 +2030,12 @@ from .list_product_variants_response_200_page_offset import (
 )
 from .list_products_response_200 import ListProductsResponse200
 from .list_products_response_200_data_item import ListProductsResponse200DataItem
+from .list_products_response_200_data_item_fiscal_type_0 import (
+    ListProductsResponse200DataItemFiscalType0,
+)
+from .list_products_response_200_data_item_fiscal_type_0_kind import (
+    ListProductsResponse200DataItemFiscalType0Kind,
+)
 from .list_products_response_200_data_item_images_type_0_item_type_1 import (
     ListProductsResponse200DataItemImagesType0ItemType1,
 )
@@ -1344,6 +2047,12 @@ from .list_products_response_200_data_item_variants_item import (
 )
 from .list_products_response_200_data_item_variants_item_attributes_type_0 import (
     ListProductsResponse200DataItemVariantsItemAttributesType0,
+)
+from .list_products_response_200_data_item_variants_item_fiscal_type_0 import (
+    ListProductsResponse200DataItemVariantsItemFiscalType0,
+)
+from .list_products_response_200_data_item_variants_item_fiscal_type_0_kind import (
+    ListProductsResponse200DataItemVariantsItemFiscalType0Kind,
 )
 from .list_products_response_200_data_item_variants_item_images_type_0_item_type_1 import (
     ListProductsResponse200DataItemVariantsItemImagesType0ItemType1,
@@ -1362,6 +2071,7 @@ from .list_products_response_200_data_item_variants_item_pricing_type import (
 )
 from .list_products_response_200_page import ListProductsResponse200Page
 from .list_products_response_200_page_offset import ListProductsResponse200PageOffset
+from .list_receivables_order_by import ListReceivablesOrderBy
 from .list_receivables_released import ListReceivablesReleased
 from .list_receivables_response_200 import ListReceivablesResponse200
 from .list_receivables_response_200_data_item import ListReceivablesResponse200DataItem
@@ -1383,9 +2093,28 @@ from .list_receivables_response_200_page import ListReceivablesResponse200Page
 from .list_receivables_response_200_page_offset import (
     ListReceivablesResponse200PageOffset,
 )
+from .list_sub_accounts_plan_id_type_1 import ListSubAccountsPlanIdType1
+from .list_sub_accounts_response_200 import ListSubAccountsResponse200
+from .list_sub_accounts_response_200_data_item import ListSubAccountsResponse200DataItem
+from .list_sub_accounts_response_200_data_item_platform_fee_type_0 import (
+    ListSubAccountsResponse200DataItemPlatformFeeType0,
+)
+from .list_sub_accounts_response_200_data_item_platform_fee_type_0_type import (
+    ListSubAccountsResponse200DataItemPlatformFeeType0Type,
+)
+from .list_sub_accounts_response_200_page import ListSubAccountsResponse200Page
+from .list_sub_accounts_response_200_page_offset import (
+    ListSubAccountsResponse200PageOffset,
+)
 from .list_subscription_cycles_response_200 import ListSubscriptionCyclesResponse200
 from .list_subscription_cycles_response_200_data_item import (
     ListSubscriptionCyclesResponse200DataItem,
+)
+from .list_subscription_cycles_response_200_data_item_failure_type_0 import (
+    ListSubscriptionCyclesResponse200DataItemFailureType0,
+)
+from .list_subscription_cycles_response_200_data_item_failure_type_0_stage import (
+    ListSubscriptionCyclesResponse200DataItemFailureType0Stage,
 )
 from .list_subscription_cycles_response_200_data_item_links import (
     ListSubscriptionCyclesResponse200DataItemLinks,
@@ -1517,6 +2246,7 @@ from .list_subscription_usage_response_200_page import (
 from .list_subscription_usage_response_200_page_offset import (
     ListSubscriptionUsageResponse200PageOffset,
 )
+from .list_subscriptions_method import ListSubscriptionsMethod
 from .list_subscriptions_response_200 import ListSubscriptionsResponse200
 from .list_subscriptions_response_200_data_item import (
     ListSubscriptionsResponse200DataItem,
@@ -1529,6 +2259,15 @@ from .list_subscriptions_response_200_data_item_billing_address import (
 )
 from .list_subscriptions_response_200_data_item_callback_type_0 import (
     ListSubscriptionsResponse200DataItemCallbackType0,
+)
+from .list_subscriptions_response_200_data_item_cancellation_type_0 import (
+    ListSubscriptionsResponse200DataItemCancellationType0,
+)
+from .list_subscriptions_response_200_data_item_cancellation_type_0_canceled_by_type_0 import (
+    ListSubscriptionsResponse200DataItemCancellationType0CanceledByType0,
+)
+from .list_subscriptions_response_200_data_item_cancellation_type_0_reason_code_type_0 import (
+    ListSubscriptionsResponse200DataItemCancellationType0ReasonCodeType0,
 )
 from .list_subscriptions_response_200_data_item_current_cycle_type_0 import (
     ListSubscriptionsResponse200DataItemCurrentCycleType0,
@@ -1572,6 +2311,12 @@ from .list_subscriptions_response_200_data_item_merchant import (
 from .list_subscriptions_response_200_data_item_metadata_type_0 import (
     ListSubscriptionsResponse200DataItemMetadataType0,
 )
+from .list_subscriptions_response_200_data_item_renewal_terms_type_0 import (
+    ListSubscriptionsResponse200DataItemRenewalTermsType0,
+)
+from .list_subscriptions_response_200_data_item_renewal_terms_type_0_discount_method_type_0 import (
+    ListSubscriptionsResponse200DataItemRenewalTermsType0DiscountMethodType0,
+)
 from .list_subscriptions_response_200_data_item_shipping_type_0 import (
     ListSubscriptionsResponse200DataItemShippingType0,
 )
@@ -1593,10 +2338,29 @@ from .list_subscriptions_response_200_page_offset import (
     ListSubscriptionsResponse200PageOffset,
 )
 from .list_subscriptions_status import ListSubscriptionsStatus
+from .list_transaction_refunds_response_200 import ListTransactionRefundsResponse200
+from .list_transaction_refunds_response_200_refunds_item import (
+    ListTransactionRefundsResponse200RefundsItem,
+)
+from .list_transaction_refunds_response_200_refunds_item_status import (
+    ListTransactionRefundsResponse200RefundsItemStatus,
+)
 from .list_transactions_method import ListTransactionsMethod
 from .list_transactions_response_200 import ListTransactionsResponse200
 from .list_transactions_response_200_data_item import (
     ListTransactionsResponse200DataItem,
+)
+from .list_transactions_response_200_data_item_customer_type_0 import (
+    ListTransactionsResponse200DataItemCustomerType0,
+)
+from .list_transactions_response_200_data_item_delivery_type_0 import (
+    ListTransactionsResponse200DataItemDeliveryType0,
+)
+from .list_transactions_response_200_data_item_delivery_type_0_state import (
+    ListTransactionsResponse200DataItemDeliveryType0State,
+)
+from .list_transactions_response_200_data_item_items_summary_type_0 import (
+    ListTransactionsResponse200DataItemItemsSummaryType0,
 )
 from .list_transactions_response_200_links import ListTransactionsResponse200Links
 from .list_transactions_response_200_links_additional_property import (
@@ -1652,6 +2416,12 @@ from .list_webhook_dispatches_status import ListWebhookDispatchesStatus
 from .list_webhook_endpoints_response_200 import ListWebhookEndpointsResponse200
 from .list_webhook_endpoints_response_200_data_item import (
     ListWebhookEndpointsResponse200DataItem,
+)
+from .list_webhook_endpoints_response_200_data_item_created_by_app_type_0 import (
+    ListWebhookEndpointsResponse200DataItemCreatedByAppType0,
+)
+from .list_webhook_endpoints_response_200_data_item_disabled_reason_type_0 import (
+    ListWebhookEndpointsResponse200DataItemDisabledReasonType0,
 )
 from .list_webhook_endpoints_response_200_data_item_links import (
     ListWebhookEndpointsResponse200DataItemLinks,
@@ -1749,6 +2519,15 @@ from .pause_subscription_response_200_billing_address import (
 from .pause_subscription_response_200_callback_type_0 import (
     PauseSubscriptionResponse200CallbackType0,
 )
+from .pause_subscription_response_200_cancellation_type_0 import (
+    PauseSubscriptionResponse200CancellationType0,
+)
+from .pause_subscription_response_200_cancellation_type_0_canceled_by_type_0 import (
+    PauseSubscriptionResponse200CancellationType0CanceledByType0,
+)
+from .pause_subscription_response_200_cancellation_type_0_reason_code_type_0 import (
+    PauseSubscriptionResponse200CancellationType0ReasonCodeType0,
+)
 from .pause_subscription_response_200_current_cycle_type_0 import (
     PauseSubscriptionResponse200CurrentCycleType0,
 )
@@ -1789,6 +2568,12 @@ from .pause_subscription_response_200_merchant import (
 from .pause_subscription_response_200_metadata_type_0 import (
     PauseSubscriptionResponse200MetadataType0,
 )
+from .pause_subscription_response_200_renewal_terms_type_0 import (
+    PauseSubscriptionResponse200RenewalTermsType0,
+)
+from .pause_subscription_response_200_renewal_terms_type_0_discount_method_type_0 import (
+    PauseSubscriptionResponse200RenewalTermsType0DiscountMethodType0,
+)
 from .pause_subscription_response_200_shipping_type_0 import (
     PauseSubscriptionResponse200ShippingType0,
 )
@@ -1796,6 +2581,23 @@ from .pause_subscription_response_200_splits_type_0_item import (
     PauseSubscriptionResponse200SplitsType0Item,
 )
 from .pause_subscription_response_200_status import PauseSubscriptionResponse200Status
+from .preview_kyc_link_response_200 import PreviewKycLinkResponse200
+from .preview_kyc_link_response_200_requested_by_type_0 import (
+    PreviewKycLinkResponse200RequestedByType0,
+)
+from .receivables_schedule_response_200 import ReceivablesScheduleResponse200
+from .receivables_schedule_response_200_days_item import (
+    ReceivablesScheduleResponse200DaysItem,
+)
+from .receivables_schedule_response_200_environment import (
+    ReceivablesScheduleResponse200Environment,
+)
+from .receivables_schedule_response_200_overdue import (
+    ReceivablesScheduleResponse200Overdue,
+)
+from .receivables_schedule_response_200_totals import (
+    ReceivablesScheduleResponse200Totals,
+)
 from .record_subscription_usage_body import RecordSubscriptionUsageBody
 from .record_subscription_usage_body_action import RecordSubscriptionUsageBodyAction
 from .record_subscription_usage_body_metadata import RecordSubscriptionUsageBodyMetadata
@@ -1805,6 +2607,10 @@ from .redispatch_webhook_response_202 import RedispatchWebhookResponse202
 from .refund_transaction_body import RefundTransactionBody
 from .refund_transaction_response_202 import RefundTransactionResponse202
 from .refund_transaction_response_202_status import RefundTransactionResponse202Status
+from .reinstate_sub_account_response_200 import ReinstateSubAccountResponse200
+from .reinstate_sub_account_response_200_status import (
+    ReinstateSubAccountResponse200Status,
+)
 from .remove_subscription_item_response_200 import RemoveSubscriptionItemResponse200
 from .remove_subscription_item_response_200_links import (
     RemoveSubscriptionItemResponse200Links,
@@ -1841,6 +2647,12 @@ from .remove_subscription_threshold_response_200 import (
     RemoveSubscriptionThresholdResponse200,
 )
 from .renew_subscription_cycle_response_201 import RenewSubscriptionCycleResponse201
+from .renew_subscription_cycle_response_201_failure_type_0 import (
+    RenewSubscriptionCycleResponse201FailureType0,
+)
+from .renew_subscription_cycle_response_201_failure_type_0_stage import (
+    RenewSubscriptionCycleResponse201FailureType0Stage,
+)
 from .renew_subscription_cycle_response_201_links import (
     RenewSubscriptionCycleResponse201Links,
 )
@@ -1849,6 +2661,22 @@ from .renew_subscription_cycle_response_201_links_additional_property import (
 )
 from .renew_subscription_cycle_response_201_merchant import (
     RenewSubscriptionCycleResponse201Merchant,
+)
+from .request_sub_account_closure_body import RequestSubAccountClosureBody
+from .request_sub_account_closure_response_200 import (
+    RequestSubAccountClosureResponse200,
+)
+from .request_sub_account_closure_response_200_blockers_item import (
+    RequestSubAccountClosureResponse200BlockersItem,
+)
+from .request_sub_account_closure_response_200_status import (
+    RequestSubAccountClosureResponse200Status,
+)
+from .request_subscription_card_update_response_202 import (
+    RequestSubscriptionCardUpdateResponse202,
+)
+from .request_subscription_card_update_response_202_sent_to import (
+    RequestSubscriptionCardUpdateResponse202SentTo,
 )
 from .resend_webhook_event_response_202 import ResendWebhookEventResponse202
 from .resume_subscription_response_200 import ResumeSubscriptionResponse200
@@ -1860,6 +2688,15 @@ from .resume_subscription_response_200_billing_address import (
 )
 from .resume_subscription_response_200_callback_type_0 import (
     ResumeSubscriptionResponse200CallbackType0,
+)
+from .resume_subscription_response_200_cancellation_type_0 import (
+    ResumeSubscriptionResponse200CancellationType0,
+)
+from .resume_subscription_response_200_cancellation_type_0_canceled_by_type_0 import (
+    ResumeSubscriptionResponse200CancellationType0CanceledByType0,
+)
+from .resume_subscription_response_200_cancellation_type_0_reason_code_type_0 import (
+    ResumeSubscriptionResponse200CancellationType0ReasonCodeType0,
 )
 from .resume_subscription_response_200_current_cycle_type_0 import (
     ResumeSubscriptionResponse200CurrentCycleType0,
@@ -1901,6 +2738,12 @@ from .resume_subscription_response_200_merchant import (
 from .resume_subscription_response_200_metadata_type_0 import (
     ResumeSubscriptionResponse200MetadataType0,
 )
+from .resume_subscription_response_200_renewal_terms_type_0 import (
+    ResumeSubscriptionResponse200RenewalTermsType0,
+)
+from .resume_subscription_response_200_renewal_terms_type_0_discount_method_type_0 import (
+    ResumeSubscriptionResponse200RenewalTermsType0DiscountMethodType0,
+)
 from .resume_subscription_response_200_shipping_type_0 import (
     ResumeSubscriptionResponse200ShippingType0,
 )
@@ -1908,7 +2751,14 @@ from .resume_subscription_response_200_splits_type_0_item import (
     ResumeSubscriptionResponse200SplitsType0Item,
 )
 from .resume_subscription_response_200_status import ResumeSubscriptionResponse200Status
+from .revoke_sub_account_kyc_link_response_200 import RevokeSubAccountKycLinkResponse200
 from .rotate_webhook_secret_response_200 import RotateWebhookSecretResponse200
+from .rotate_webhook_secret_response_200_created_by_app_type_0 import (
+    RotateWebhookSecretResponse200CreatedByAppType0,
+)
+from .rotate_webhook_secret_response_200_disabled_reason_type_0 import (
+    RotateWebhookSecretResponse200DisabledReasonType0,
+)
 from .rotate_webhook_secret_response_200_links import (
     RotateWebhookSecretResponse200Links,
 )
@@ -1920,6 +2770,40 @@ from .rotate_webhook_secret_response_200_merchant import (
 )
 from .rotate_webhook_secret_response_200_metadata_type_0 import (
     RotateWebhookSecretResponse200MetadataType0,
+)
+from .search_transactions_body import SearchTransactionsBody
+from .search_transactions_body_customer import SearchTransactionsBodyCustomer
+from .search_transactions_body_method import SearchTransactionsBodyMethod
+from .search_transactions_body_status import SearchTransactionsBodyStatus
+from .search_transactions_response_200 import SearchTransactionsResponse200
+from .search_transactions_response_200_data_item import (
+    SearchTransactionsResponse200DataItem,
+)
+from .search_transactions_response_200_data_item_customer_type_0 import (
+    SearchTransactionsResponse200DataItemCustomerType0,
+)
+from .search_transactions_response_200_data_item_delivery_type_0 import (
+    SearchTransactionsResponse200DataItemDeliveryType0,
+)
+from .search_transactions_response_200_data_item_delivery_type_0_state import (
+    SearchTransactionsResponse200DataItemDeliveryType0State,
+)
+from .search_transactions_response_200_data_item_items_summary_type_0 import (
+    SearchTransactionsResponse200DataItemItemsSummaryType0,
+)
+from .search_transactions_response_200_links import SearchTransactionsResponse200Links
+from .search_transactions_response_200_links_additional_property import (
+    SearchTransactionsResponse200LinksAdditionalProperty,
+)
+from .search_transactions_response_200_merchant import (
+    SearchTransactionsResponse200Merchant,
+)
+from .search_transactions_response_200_page import SearchTransactionsResponse200Page
+from .search_transactions_response_200_page_offset import (
+    SearchTransactionsResponse200PageOffset,
+)
+from .search_transactions_response_200_searched_by_item import (
+    SearchTransactionsResponse200SearchedByItem,
 )
 from .simulate_installment_resource import SimulateInstallmentResource
 from .simulate_installment_response_200 import SimulateInstallmentResponse200
@@ -2009,6 +2893,179 @@ from .submit_checkout_payment_response_202 import SubmitCheckoutPaymentResponse2
 from .submit_checkout_payment_response_202_status import (
     SubmitCheckoutPaymentResponse202Status,
 )
+from .submit_kyc_step_1_body import SubmitKycStep1Body
+from .submit_kyc_step_1_body_document_type import SubmitKycStep1BodyDocumentType
+from .submit_kyc_step_1_response_200 import SubmitKycStep1Response200
+from .submit_kyc_step_1_response_200_legal_representative_type_0 import (
+    SubmitKycStep1Response200LegalRepresentativeType0,
+)
+from .submit_kyc_step_1_response_200_links import SubmitKycStep1Response200Links
+from .submit_kyc_step_1_response_200_onboarding import (
+    SubmitKycStep1Response200Onboarding,
+)
+from .submit_kyc_step_1_response_200_onboarding_checklist import (
+    SubmitKycStep1Response200OnboardingChecklist,
+)
+from .submit_kyc_step_1_response_200_onboarding_overview import (
+    SubmitKycStep1Response200OnboardingOverview,
+)
+from .submit_kyc_step_1_response_200_status_reason_type_0 import (
+    SubmitKycStep1Response200StatusReasonType0,
+)
+from .submit_kyc_step_1_response_200_team_managers_item import (
+    SubmitKycStep1Response200TeamManagersItem,
+)
+from .submit_kyc_step_1_response_200_team_managers_item_role import (
+    SubmitKycStep1Response200TeamManagersItemRole,
+)
+from .submit_kyc_step_2_body_type_0 import SubmitKycStep2BodyType0
+from .submit_kyc_step_2_body_type_0_address import SubmitKycStep2BodyType0Address
+from .submit_kyc_step_2_body_type_0_owner import SubmitKycStep2BodyType0Owner
+from .submit_kyc_step_2_body_type_0_owner_address import (
+    SubmitKycStep2BodyType0OwnerAddress,
+)
+from .submit_kyc_step_2_body_type_0_owner_phone import SubmitKycStep2BodyType0OwnerPhone
+from .submit_kyc_step_2_body_type_0_phone import SubmitKycStep2BodyType0Phone
+from .submit_kyc_step_2_body_type_1 import SubmitKycStep2BodyType1
+from .submit_kyc_step_2_body_type_1_address import SubmitKycStep2BodyType1Address
+from .submit_kyc_step_2_body_type_1_phone import SubmitKycStep2BodyType1Phone
+from .submit_kyc_step_2_response_200 import SubmitKycStep2Response200
+from .submit_kyc_step_2_response_200_legal_representative_type_0 import (
+    SubmitKycStep2Response200LegalRepresentativeType0,
+)
+from .submit_kyc_step_2_response_200_links import SubmitKycStep2Response200Links
+from .submit_kyc_step_2_response_200_onboarding import (
+    SubmitKycStep2Response200Onboarding,
+)
+from .submit_kyc_step_2_response_200_onboarding_checklist import (
+    SubmitKycStep2Response200OnboardingChecklist,
+)
+from .submit_kyc_step_2_response_200_onboarding_overview import (
+    SubmitKycStep2Response200OnboardingOverview,
+)
+from .submit_kyc_step_2_response_200_status_reason_type_0 import (
+    SubmitKycStep2Response200StatusReasonType0,
+)
+from .submit_kyc_step_2_response_200_team_managers_item import (
+    SubmitKycStep2Response200TeamManagersItem,
+)
+from .submit_kyc_step_2_response_200_team_managers_item_role import (
+    SubmitKycStep2Response200TeamManagersItemRole,
+)
+from .submit_kyc_step_3_body import SubmitKycStep3Body
+from .submit_kyc_step_3_body_documents_item import SubmitKycStep3BodyDocumentsItem
+from .submit_kyc_step_3_body_documents_item_document_type import (
+    SubmitKycStep3BodyDocumentsItemDocumentType,
+)
+from .submit_kyc_step_3_response_200 import SubmitKycStep3Response200
+from .submit_kyc_step_3_response_200_legal_representative_type_0 import (
+    SubmitKycStep3Response200LegalRepresentativeType0,
+)
+from .submit_kyc_step_3_response_200_links import SubmitKycStep3Response200Links
+from .submit_kyc_step_3_response_200_onboarding import (
+    SubmitKycStep3Response200Onboarding,
+)
+from .submit_kyc_step_3_response_200_onboarding_checklist import (
+    SubmitKycStep3Response200OnboardingChecklist,
+)
+from .submit_kyc_step_3_response_200_onboarding_overview import (
+    SubmitKycStep3Response200OnboardingOverview,
+)
+from .submit_kyc_step_3_response_200_status_reason_type_0 import (
+    SubmitKycStep3Response200StatusReasonType0,
+)
+from .submit_kyc_step_3_response_200_team_managers_item import (
+    SubmitKycStep3Response200TeamManagersItem,
+)
+from .submit_kyc_step_3_response_200_team_managers_item_role import (
+    SubmitKycStep3Response200TeamManagersItemRole,
+)
+from .submit_kyc_step_4_body import SubmitKycStep4Body
+from .submit_kyc_step_4_body_phone import SubmitKycStep4BodyPhone
+from .submit_kyc_step_4_response_200 import SubmitKycStep4Response200
+from .submit_kyc_step_4_response_200_legal_representative_type_0 import (
+    SubmitKycStep4Response200LegalRepresentativeType0,
+)
+from .submit_kyc_step_4_response_200_links import SubmitKycStep4Response200Links
+from .submit_kyc_step_4_response_200_onboarding import (
+    SubmitKycStep4Response200Onboarding,
+)
+from .submit_kyc_step_4_response_200_onboarding_checklist import (
+    SubmitKycStep4Response200OnboardingChecklist,
+)
+from .submit_kyc_step_4_response_200_onboarding_overview import (
+    SubmitKycStep4Response200OnboardingOverview,
+)
+from .submit_kyc_step_4_response_200_status_reason_type_0 import (
+    SubmitKycStep4Response200StatusReasonType0,
+)
+from .submit_kyc_step_4_response_200_team_managers_item import (
+    SubmitKycStep4Response200TeamManagersItem,
+)
+from .submit_kyc_step_4_response_200_team_managers_item_role import (
+    SubmitKycStep4Response200TeamManagersItemRole,
+)
+from .submit_kyc_step_5_body import SubmitKycStep5Body
+from .submit_kyc_step_5_response_200 import SubmitKycStep5Response200
+from .submit_kyc_step_5_response_200_company import SubmitKycStep5Response200Company
+from .submit_kyc_step_5_response_200_company_legal_representative_type_0 import (
+    SubmitKycStep5Response200CompanyLegalRepresentativeType0,
+)
+from .submit_kyc_step_5_response_200_company_links import (
+    SubmitKycStep5Response200CompanyLinks,
+)
+from .submit_kyc_step_5_response_200_company_onboarding import (
+    SubmitKycStep5Response200CompanyOnboarding,
+)
+from .submit_kyc_step_5_response_200_company_onboarding_checklist import (
+    SubmitKycStep5Response200CompanyOnboardingChecklist,
+)
+from .submit_kyc_step_5_response_200_company_onboarding_overview import (
+    SubmitKycStep5Response200CompanyOnboardingOverview,
+)
+from .submit_kyc_step_5_response_200_company_status_reason_type_0 import (
+    SubmitKycStep5Response200CompanyStatusReasonType0,
+)
+from .submit_kyc_step_5_response_200_company_team_managers_item import (
+    SubmitKycStep5Response200CompanyTeamManagersItem,
+)
+from .submit_kyc_step_5_response_200_company_team_managers_item_role import (
+    SubmitKycStep5Response200CompanyTeamManagersItemRole,
+)
+from .submit_kyc_step_5_response_200_wallet import SubmitKycStep5Response200Wallet
+from .submit_kyc_step_5_response_200_wallet_links import (
+    SubmitKycStep5Response200WalletLinks,
+)
+from .submit_kyc_step_5_response_200_wallet_links_additional_property import (
+    SubmitKycStep5Response200WalletLinksAdditionalProperty,
+)
+from .submit_kyc_step_5_response_200_wallet_merchant import (
+    SubmitKycStep5Response200WalletMerchant,
+)
+from .submit_kyc_step_6_body import SubmitKycStep6Body
+from .submit_kyc_step_6_response_200 import SubmitKycStep6Response200
+from .submit_kyc_step_6_response_200_legal_representative_type_0 import (
+    SubmitKycStep6Response200LegalRepresentativeType0,
+)
+from .submit_kyc_step_6_response_200_links import SubmitKycStep6Response200Links
+from .submit_kyc_step_6_response_200_onboarding import (
+    SubmitKycStep6Response200Onboarding,
+)
+from .submit_kyc_step_6_response_200_onboarding_checklist import (
+    SubmitKycStep6Response200OnboardingChecklist,
+)
+from .submit_kyc_step_6_response_200_onboarding_overview import (
+    SubmitKycStep6Response200OnboardingOverview,
+)
+from .submit_kyc_step_6_response_200_status_reason_type_0 import (
+    SubmitKycStep6Response200StatusReasonType0,
+)
+from .submit_kyc_step_6_response_200_team_managers_item import (
+    SubmitKycStep6Response200TeamManagersItem,
+)
+from .submit_kyc_step_6_response_200_team_managers_item_role import (
+    SubmitKycStep6Response200TeamManagersItemRole,
+)
 from .submit_transaction_dispute_body import SubmitTransactionDisputeBody
 from .submit_transaction_dispute_body_documents_item import (
     SubmitTransactionDisputeBodyDocumentsItem,
@@ -2038,11 +3095,23 @@ from .submit_transaction_dispute_response_200_customer_type_0_document import (
 from .submit_transaction_dispute_response_200_customer_type_0_telephone import (
     SubmitTransactionDisputeResponse200CustomerType0Telephone,
 )
+from .submit_transaction_dispute_response_200_delivery import (
+    SubmitTransactionDisputeResponse200Delivery,
+)
+from .submit_transaction_dispute_response_200_delivery_state import (
+    SubmitTransactionDisputeResponse200DeliveryState,
+)
 from .submit_transaction_dispute_response_200_discount_type_0 import (
     SubmitTransactionDisputeResponse200DiscountType0,
 )
 from .submit_transaction_dispute_response_200_disputes_type_0_item import (
     SubmitTransactionDisputeResponse200DisputesType0Item,
+)
+from .submit_transaction_dispute_response_200_disputes_type_0_item_deadline_type_0 import (
+    SubmitTransactionDisputeResponse200DisputesType0ItemDeadlineType0,
+)
+from .submit_transaction_dispute_response_200_disputes_type_0_item_outcome_type_0 import (
+    SubmitTransactionDisputeResponse200DisputesType0ItemOutcomeType0,
 )
 from .submit_transaction_dispute_response_200_items_type_0_item import (
     SubmitTransactionDisputeResponse200ItemsType0Item,
@@ -2062,8 +3131,29 @@ from .submit_transaction_dispute_response_200_method import (
 from .submit_transaction_dispute_response_200_payment import (
     SubmitTransactionDisputeResponse200Payment,
 )
+from .submit_transaction_dispute_response_200_payment_group_type_0 import (
+    SubmitTransactionDisputeResponse200PaymentGroupType0,
+)
+from .submit_transaction_dispute_response_200_payment_group_type_0_method import (
+    SubmitTransactionDisputeResponse200PaymentGroupType0Method,
+)
+from .submit_transaction_dispute_response_200_payment_group_type_0_status import (
+    SubmitTransactionDisputeResponse200PaymentGroupType0Status,
+)
 from .submit_transaction_dispute_response_200_payment_provider import (
     SubmitTransactionDisputeResponse200PaymentProvider,
+)
+from .submit_transaction_dispute_response_200_payment_refused_type_0 import (
+    SubmitTransactionDisputeResponse200PaymentRefusedType0,
+)
+from .submit_transaction_dispute_response_200_payment_refused_type_0_category import (
+    SubmitTransactionDisputeResponse200PaymentRefusedType0Category,
+)
+from .submit_transaction_dispute_response_200_payment_refused_type_0_code import (
+    SubmitTransactionDisputeResponse200PaymentRefusedType0Code,
+)
+from .submit_transaction_dispute_response_200_payment_refused_type_0_type import (
+    SubmitTransactionDisputeResponse200PaymentRefusedType0Type,
 )
 from .submit_transaction_dispute_response_200_payment_version import (
     SubmitTransactionDisputeResponse200PaymentVersion,
@@ -2083,8 +3173,67 @@ from .submit_transaction_dispute_response_200_status import (
 from .submit_transaction_dispute_response_200_timeline_item import (
     SubmitTransactionDisputeResponse200TimelineItem,
 )
-from .test_webhook_endpoint_body_type_1 import TestWebhookEndpointBodyType1
+from .submit_transaction_dispute_response_200_utm_type_0 import (
+    SubmitTransactionDisputeResponse200UtmType0,
+)
+from .suspend_sub_account_body import SuspendSubAccountBody
+from .suspend_sub_account_response_200 import SuspendSubAccountResponse200
+from .suspend_sub_account_response_200_status import SuspendSubAccountResponse200Status
+from .test_checkout_payment_link_response_200 import TestCheckoutPaymentLinkResponse200
+from .test_checkout_payment_link_response_200_items_item import (
+    TestCheckoutPaymentLinkResponse200ItemsItem,
+)
+from .test_checkout_payment_link_response_200_link import (
+    TestCheckoutPaymentLinkResponse200Link,
+)
+from .test_checkout_payment_link_response_200_link_custom_inputs_type_0_item import (
+    TestCheckoutPaymentLinkResponse200LinkCustomInputsType0Item,
+)
+from .test_checkout_payment_link_response_200_link_items_item import (
+    TestCheckoutPaymentLinkResponse200LinkItemsItem,
+)
+from .test_checkout_payment_link_response_200_link_metadata_type_0 import (
+    TestCheckoutPaymentLinkResponse200LinkMetadataType0,
+)
+from .test_checkout_payment_link_response_200_resource import (
+    TestCheckoutPaymentLinkResponse200Resource,
+)
+from .test_checkout_payment_link_response_200_warnings_item import (
+    TestCheckoutPaymentLinkResponse200WarningsItem,
+)
+from .test_checkout_payment_link_response_200_warnings_item_code import (
+    TestCheckoutPaymentLinkResponse200WarningsItemCode,
+)
+from .test_checkout_payment_link_response_201 import TestCheckoutPaymentLinkResponse201
+from .test_checkout_payment_link_response_201_items_item import (
+    TestCheckoutPaymentLinkResponse201ItemsItem,
+)
+from .test_checkout_payment_link_response_201_link import (
+    TestCheckoutPaymentLinkResponse201Link,
+)
+from .test_checkout_payment_link_response_201_link_custom_inputs_type_0_item import (
+    TestCheckoutPaymentLinkResponse201LinkCustomInputsType0Item,
+)
+from .test_checkout_payment_link_response_201_link_items_item import (
+    TestCheckoutPaymentLinkResponse201LinkItemsItem,
+)
+from .test_checkout_payment_link_response_201_link_metadata_type_0 import (
+    TestCheckoutPaymentLinkResponse201LinkMetadataType0,
+)
+from .test_checkout_payment_link_response_201_resource import (
+    TestCheckoutPaymentLinkResponse201Resource,
+)
+from .test_checkout_payment_link_response_201_warnings_item import (
+    TestCheckoutPaymentLinkResponse201WarningsItem,
+)
+from .test_checkout_payment_link_response_201_warnings_item_code import (
+    TestCheckoutPaymentLinkResponse201WarningsItemCode,
+)
+from .test_webhook_endpoint_body import TestWebhookEndpointBody
 from .test_webhook_endpoint_response_202 import TestWebhookEndpointResponse202
+from .tokenize_browser_card_body import TokenizeBrowserCardBody
+from .tokenize_browser_card_response_201 import TokenizeBrowserCardResponse201
+from .tokenize_browser_card_response_201_card import TokenizeBrowserCardResponse201Card
 from .update_address_body import UpdateAddressBody
 from .update_address_body_metadata import UpdateAddressBodyMetadata
 from .update_address_patch_body import UpdateAddressPatchBody
@@ -2177,6 +3326,9 @@ from .update_checkout_session_body_payment_methods_item_type_1 import (
 from .update_checkout_session_body_redirect_urls import (
     UpdateCheckoutSessionBodyRedirectUrls,
 )
+from .update_checkout_session_body_redirect_urls_additional_property_type_1 import (
+    UpdateCheckoutSessionBodyRedirectUrlsAdditionalPropertyType1,
+)
 from .update_checkout_session_body_shipping_delivery import (
     UpdateCheckoutSessionBodyShippingDelivery,
 )
@@ -2186,17 +3338,23 @@ from .update_checkout_session_response_200 import UpdateCheckoutSessionResponse2
 from .update_checkout_session_response_200_address_type_0 import (
     UpdateCheckoutSessionResponse200AddressType0,
 )
+from .update_checkout_session_response_200_cookies_type_0 import (
+    UpdateCheckoutSessionResponse200CookiesType0,
+)
 from .update_checkout_session_response_200_coupons_item import (
     UpdateCheckoutSessionResponse200CouponsItem,
 )
 from .update_checkout_session_response_200_currency import (
     UpdateCheckoutSessionResponse200Currency,
 )
-from .update_checkout_session_response_200_custom_inputs import (
-    UpdateCheckoutSessionResponse200CustomInputs,
+from .update_checkout_session_response_200_custom_fields_type_0 import (
+    UpdateCheckoutSessionResponse200CustomFieldsType0,
 )
 from .update_checkout_session_response_200_customer_type_0 import (
     UpdateCheckoutSessionResponse200CustomerType0,
+)
+from .update_checkout_session_response_200_installments_type_0 import (
+    UpdateCheckoutSessionResponse200InstallmentsType0,
 )
 from .update_checkout_session_response_200_line_items_item import (
     UpdateCheckoutSessionResponse200LineItemsItem,
@@ -2250,8 +3408,8 @@ from .update_customer_put_response_200 import UpdateCustomerPutResponse200
 from .update_customer_put_response_200_document_type_0 import (
     UpdateCustomerPutResponse200DocumentType0,
 )
-from .update_customer_put_response_200_document_type_0_type import (
-    UpdateCustomerPutResponse200DocumentType0Type,
+from .update_customer_put_response_200_document_type_0_type_type_0 import (
+    UpdateCustomerPutResponse200DocumentType0TypeType0,
 )
 from .update_customer_put_response_200_links import UpdateCustomerPutResponse200Links
 from .update_customer_put_response_200_links_additional_property import (
@@ -2270,8 +3428,8 @@ from .update_customer_response_200 import UpdateCustomerResponse200
 from .update_customer_response_200_document_type_0 import (
     UpdateCustomerResponse200DocumentType0,
 )
-from .update_customer_response_200_document_type_0_type import (
-    UpdateCustomerResponse200DocumentType0Type,
+from .update_customer_response_200_document_type_0_type_type_0 import (
+    UpdateCustomerResponse200DocumentType0TypeType0,
 )
 from .update_customer_response_200_links import UpdateCustomerResponse200Links
 from .update_customer_response_200_links_additional_property import (
@@ -2284,15 +3442,53 @@ from .update_customer_response_200_metadata_type_0 import (
 from .update_customer_response_200_telephone_type_0 import (
     UpdateCustomerResponse200TelephoneType0,
 )
+from .update_marketplace_plan_body import UpdateMarketplacePlanBody
+from .update_marketplace_plan_body_boleto import UpdateMarketplacePlanBodyBoleto
+from .update_marketplace_plan_body_card_brand_fees_type_0_item import (
+    UpdateMarketplacePlanBodyCardBrandFeesType0Item,
+)
+from .update_marketplace_plan_body_credit import UpdateMarketplacePlanBodyCredit
+from .update_marketplace_plan_body_credit_installments_item import (
+    UpdateMarketplacePlanBodyCreditInstallmentsItem,
+)
+from .update_marketplace_plan_body_debit import UpdateMarketplacePlanBodyDebit
+from .update_marketplace_plan_body_pix import UpdateMarketplacePlanBodyPix
+from .update_marketplace_plan_response_200 import UpdateMarketplacePlanResponse200
+from .update_marketplace_plan_response_200_boleto import (
+    UpdateMarketplacePlanResponse200Boleto,
+)
+from .update_marketplace_plan_response_200_card_brand_fees_type_0_item import (
+    UpdateMarketplacePlanResponse200CardBrandFeesType0Item,
+)
+from .update_marketplace_plan_response_200_credit import (
+    UpdateMarketplacePlanResponse200Credit,
+)
+from .update_marketplace_plan_response_200_credit_installments_type_0_item import (
+    UpdateMarketplacePlanResponse200CreditInstallmentsType0Item,
+)
+from .update_marketplace_plan_response_200_debit import (
+    UpdateMarketplacePlanResponse200Debit,
+)
+from .update_marketplace_plan_response_200_pix import (
+    UpdateMarketplacePlanResponse200Pix,
+)
 from .update_product_body import UpdateProductBody
-from .update_product_body_images_item_type_1 import UpdateProductBodyImagesItemType1
+from .update_product_body_fiscal_type_0 import UpdateProductBodyFiscalType0
+from .update_product_body_fiscal_type_0_kind import UpdateProductBodyFiscalType0Kind
 from .update_product_body_type import UpdateProductBodyType
 from .update_product_put_body import UpdateProductPutBody
-from .update_product_put_body_images_item_type_1 import (
-    UpdateProductPutBodyImagesItemType1,
+from .update_product_put_body_fiscal_type_0 import UpdateProductPutBodyFiscalType0
+from .update_product_put_body_fiscal_type_0_kind import (
+    UpdateProductPutBodyFiscalType0Kind,
 )
 from .update_product_put_body_type import UpdateProductPutBodyType
 from .update_product_put_response_200 import UpdateProductPutResponse200
+from .update_product_put_response_200_fiscal_type_0 import (
+    UpdateProductPutResponse200FiscalType0,
+)
+from .update_product_put_response_200_fiscal_type_0_kind import (
+    UpdateProductPutResponse200FiscalType0Kind,
+)
 from .update_product_put_response_200_images_type_0_item_type_1 import (
     UpdateProductPutResponse200ImagesType0ItemType1,
 )
@@ -2302,6 +3498,12 @@ from .update_product_put_response_200_variants_item import (
 )
 from .update_product_put_response_200_variants_item_attributes_type_0 import (
     UpdateProductPutResponse200VariantsItemAttributesType0,
+)
+from .update_product_put_response_200_variants_item_fiscal_type_0 import (
+    UpdateProductPutResponse200VariantsItemFiscalType0,
+)
+from .update_product_put_response_200_variants_item_fiscal_type_0_kind import (
+    UpdateProductPutResponse200VariantsItemFiscalType0Kind,
 )
 from .update_product_put_response_200_variants_item_images_type_0_item_type_1 import (
     UpdateProductPutResponse200VariantsItemImagesType0ItemType1,
@@ -2319,6 +3521,12 @@ from .update_product_put_response_200_variants_item_pricing_type import (
     UpdateProductPutResponse200VariantsItemPricingType,
 )
 from .update_product_response_200 import UpdateProductResponse200
+from .update_product_response_200_fiscal_type_0 import (
+    UpdateProductResponse200FiscalType0,
+)
+from .update_product_response_200_fiscal_type_0_kind import (
+    UpdateProductResponse200FiscalType0Kind,
+)
 from .update_product_response_200_images_type_0_item_type_1 import (
     UpdateProductResponse200ImagesType0ItemType1,
 )
@@ -2328,6 +3536,12 @@ from .update_product_response_200_variants_item import (
 )
 from .update_product_response_200_variants_item_attributes_type_0 import (
     UpdateProductResponse200VariantsItemAttributesType0,
+)
+from .update_product_response_200_variants_item_fiscal_type_0 import (
+    UpdateProductResponse200VariantsItemFiscalType0,
+)
+from .update_product_response_200_variants_item_fiscal_type_0_kind import (
+    UpdateProductResponse200VariantsItemFiscalType0Kind,
 )
 from .update_product_response_200_variants_item_images_type_0_item_type_1 import (
     UpdateProductResponse200VariantsItemImagesType0ItemType1,
@@ -2346,8 +3560,11 @@ from .update_product_response_200_variants_item_pricing_type import (
 )
 from .update_product_variant_body import UpdateProductVariantBody
 from .update_product_variant_body_attributes import UpdateProductVariantBodyAttributes
-from .update_product_variant_body_images_item_type_1 import (
-    UpdateProductVariantBodyImagesItemType1,
+from .update_product_variant_body_fiscal_type_0 import (
+    UpdateProductVariantBodyFiscalType0,
+)
+from .update_product_variant_body_fiscal_type_0_kind import (
+    UpdateProductVariantBodyFiscalType0Kind,
 )
 from .update_product_variant_body_metadata import UpdateProductVariantBodyMetadata
 from .update_product_variant_body_pricing import UpdateProductVariantBodyPricing
@@ -2388,8 +3605,11 @@ from .update_product_variant_put_body import UpdateProductVariantPutBody
 from .update_product_variant_put_body_attributes import (
     UpdateProductVariantPutBodyAttributes,
 )
-from .update_product_variant_put_body_images_item_type_1 import (
-    UpdateProductVariantPutBodyImagesItemType1,
+from .update_product_variant_put_body_fiscal_type_0 import (
+    UpdateProductVariantPutBodyFiscalType0,
+)
+from .update_product_variant_put_body_fiscal_type_0_kind import (
+    UpdateProductVariantPutBodyFiscalType0Kind,
 )
 from .update_product_variant_put_body_metadata import (
     UpdateProductVariantPutBodyMetadata,
@@ -2432,6 +3652,12 @@ from .update_product_variant_put_response_200 import UpdateProductVariantPutResp
 from .update_product_variant_put_response_200_attributes_type_0 import (
     UpdateProductVariantPutResponse200AttributesType0,
 )
+from .update_product_variant_put_response_200_fiscal_type_0 import (
+    UpdateProductVariantPutResponse200FiscalType0,
+)
+from .update_product_variant_put_response_200_fiscal_type_0_kind import (
+    UpdateProductVariantPutResponse200FiscalType0Kind,
+)
 from .update_product_variant_put_response_200_images_type_0_item_type_1 import (
     UpdateProductVariantPutResponse200ImagesType0ItemType1,
 )
@@ -2451,6 +3677,12 @@ from .update_product_variant_response_200 import UpdateProductVariantResponse200
 from .update_product_variant_response_200_attributes_type_0 import (
     UpdateProductVariantResponse200AttributesType0,
 )
+from .update_product_variant_response_200_fiscal_type_0 import (
+    UpdateProductVariantResponse200FiscalType0,
+)
+from .update_product_variant_response_200_fiscal_type_0_kind import (
+    UpdateProductVariantResponse200FiscalType0Kind,
+)
 from .update_product_variant_response_200_images_type_0_item_type_1 import (
     UpdateProductVariantResponse200ImagesType0ItemType1,
 )
@@ -2465,6 +3697,20 @@ from .update_product_variant_response_200_pricing_schema import (
 )
 from .update_product_variant_response_200_pricing_type import (
     UpdateProductVariantResponse200PricingType,
+)
+from .update_sub_account_body import UpdateSubAccountBody
+from .update_sub_account_body_platform_fee_type_0 import (
+    UpdateSubAccountBodyPlatformFeeType0,
+)
+from .update_sub_account_body_platform_fee_type_0_type import (
+    UpdateSubAccountBodyPlatformFeeType0Type,
+)
+from .update_sub_account_response_200 import UpdateSubAccountResponse200
+from .update_sub_account_response_200_platform_fee_type_0 import (
+    UpdateSubAccountResponse200PlatformFeeType0,
+)
+from .update_sub_account_response_200_platform_fee_type_0_type import (
+    UpdateSubAccountResponse200PlatformFeeType0Type,
 )
 from .update_subscription_item_body import UpdateSubscriptionItemBody
 from .update_subscription_item_put_body import UpdateSubscriptionItemPutBody
@@ -2534,6 +3780,12 @@ from .update_webhook_endpoint_body_events_item import (
 )
 from .update_webhook_endpoint_body_metadata import UpdateWebhookEndpointBodyMetadata
 from .update_webhook_endpoint_response_200 import UpdateWebhookEndpointResponse200
+from .update_webhook_endpoint_response_200_created_by_app_type_0 import (
+    UpdateWebhookEndpointResponse200CreatedByAppType0,
+)
+from .update_webhook_endpoint_response_200_disabled_reason_type_0 import (
+    UpdateWebhookEndpointResponse200DisabledReasonType0,
+)
 from .update_webhook_endpoint_response_200_links import (
     UpdateWebhookEndpointResponse200Links,
 )
@@ -2578,8 +3830,8 @@ from .utils_corporate_document_check_response_200_partners_item import (
 from .utils_corporate_document_check_response_200_secondary_cnaes_item import (
     UtilsCorporateDocumentCheckResponse200SecondaryCnaesItem,
 )
-from .utils_corporate_document_check_response_200_type import (
-    UtilsCorporateDocumentCheckResponse200Type,
+from .utils_corporate_document_check_response_200_type_type_0 import (
+    UtilsCorporateDocumentCheckResponse200TypeType0,
 )
 from .utils_metadata_response_200 import UtilsMetadataResponse200
 from .utils_metadata_response_200_data import UtilsMetadataResponse200Data
@@ -2615,6 +3867,9 @@ from .utils_types_of_refund_response_200_data_item import (
     UtilsTypesOfRefundResponse200DataItem,
 )
 from .utils_types_of_webhooks_response_200 import UtilsTypesOfWebhooksResponse200
+from .utils_types_of_webhooks_response_200_data_item import (
+    UtilsTypesOfWebhooksResponse200DataItem,
+)
 from .validate_coupon_body import ValidateCouponBody
 from .validate_coupon_response_200 import ValidateCouponResponse200
 from .validate_coupon_response_200_discount_type_0 import (
@@ -2623,11 +3878,55 @@ from .validate_coupon_response_200_discount_type_0 import (
 from .validate_coupon_response_200_discount_type_0_type import (
     ValidateCouponResponse200DiscountType0Type,
 )
+from .validate_kyc_invite_code_body import ValidateKycInviteCodeBody
+from .validate_kyc_invite_code_body_document_type import (
+    ValidateKycInviteCodeBodyDocumentType,
+)
+from .validate_kyc_invite_code_response_200 import ValidateKycInviteCodeResponse200
+from .validate_kyc_invite_code_response_200_reason_type_0 import (
+    ValidateKycInviteCodeResponse200ReasonType0,
+)
+from .validate_kyc_invite_code_response_200_unlocks_item import (
+    ValidateKycInviteCodeResponse200UnlocksItem,
+)
+from .view_kyc_onboarding_response_200 import ViewKycOnboardingResponse200
+from .view_kyc_onboarding_response_200_legal_representative_type_0 import (
+    ViewKycOnboardingResponse200LegalRepresentativeType0,
+)
+from .view_kyc_onboarding_response_200_links import ViewKycOnboardingResponse200Links
+from .view_kyc_onboarding_response_200_onboarding import (
+    ViewKycOnboardingResponse200Onboarding,
+)
+from .view_kyc_onboarding_response_200_onboarding_checklist import (
+    ViewKycOnboardingResponse200OnboardingChecklist,
+)
+from .view_kyc_onboarding_response_200_onboarding_overview import (
+    ViewKycOnboardingResponse200OnboardingOverview,
+)
+from .view_kyc_onboarding_response_200_status_reason_type_0 import (
+    ViewKycOnboardingResponse200StatusReasonType0,
+)
+from .view_kyc_onboarding_response_200_team_managers_item import (
+    ViewKycOnboardingResponse200TeamManagersItem,
+)
+from .view_kyc_onboarding_response_200_team_managers_item_role import (
+    ViewKycOnboardingResponse200TeamManagersItemRole,
+)
 from .webhook_event_payload import WebhookEventPayload
 from .webhook_event_payload_payload import WebhookEventPayloadPayload
 from .webhook_event_payload_payload_object import WebhookEventPayloadPayloadObject
 
 __all__ = (
+    "AddDisputeEvidenceBody",
+    "AddDisputeEvidenceBodyDocumentsItem",
+    "AddDisputeEvidenceBodyDocumentsItemAuthentication",
+    "AddDisputeEvidenceBodyDocumentsItemType",
+    "AddDisputeEvidenceResponse200",
+    "AddDisputeEvidenceResponse200Deadline",
+    "AddDisputeEvidenceResponse200Evidence",
+    "AddDisputeEvidenceResponse200OutcomeType0",
+    "AddDisputeEvidenceResponse200ReasonCategory",
+    "AddDisputeEvidenceResponse200Status",
     "AddSubscriptionItemBody",
     "AddSubscriptionItemBodyMetadata",
     "AddSubscriptionItemResponse201",
@@ -2650,11 +3949,20 @@ __all__ = (
     "AddSubscriptionThresholdBodyKind",
     "AddSubscriptionThresholdResponse201",
     "AddSubscriptionThresholdResponse201Kind",
+    "AssignSubAccountPlanBody",
+    "AssignSubAccountPlanResponse200",
+    "CancelSubAccountClosureRequestResponse200",
+    "CancelSubAccountClosureRequestResponse200BlockersItem",
+    "CancelSubAccountClosureRequestResponse200Status",
     "CancelSubscriptionBody",
+    "CancelSubscriptionBodyReasonCode",
     "CancelSubscriptionResponse200",
     "CancelSubscriptionResponse200Billing",
     "CancelSubscriptionResponse200BillingAddress",
     "CancelSubscriptionResponse200CallbackType0",
+    "CancelSubscriptionResponse200CancellationType0",
+    "CancelSubscriptionResponse200CancellationType0CanceledByType0",
+    "CancelSubscriptionResponse200CancellationType0ReasonCodeType0",
     "CancelSubscriptionResponse200CurrentCycleType0",
     "CancelSubscriptionResponse200Customer",
     "CancelSubscriptionResponse200CustomerDocumentType0",
@@ -2669,12 +3977,19 @@ __all__ = (
     "CancelSubscriptionResponse200LinksAdditionalProperty",
     "CancelSubscriptionResponse200Merchant",
     "CancelSubscriptionResponse200MetadataType0",
+    "CancelSubscriptionResponse200RenewalTermsType0",
+    "CancelSubscriptionResponse200RenewalTermsType0DiscountMethodType0",
     "CancelSubscriptionResponse200ShippingType0",
     "CancelSubscriptionResponse200SplitsType0Item",
     "CancelSubscriptionResponse200Status",
+    "CancelTransactionBody",
+    "CancelTransactionResponse202",
+    "CancelTransactionResponse202Status",
     "CaptureTransactionBody",
     "CaptureTransactionResponse202",
     "CaptureTransactionResponse202Status",
+    "ConfirmKycDocumentUploadResponse200",
+    "ConfirmKycDocumentUploadResponse200Status",
     "CreateAddressBody",
     "CreateAddressBodyMetadata",
     "CreateAddressResponse201",
@@ -2684,7 +3999,6 @@ __all__ = (
     "CreateAddressResponse201MetadataType0",
     "CreateAddressResponse201OwnerType",
     "CreateCardBody",
-    "CreateCardBodyExpirationYear",
     "CreateCardResponse201",
     "CreateCardResponse201Links",
     "CreateCardResponse201LinksAdditionalProperty",
@@ -2704,19 +4018,23 @@ __all__ = (
     "CreateCheckoutSessionBodyCookies",
     "CreateCheckoutSessionBodyCouponsItemType1",
     "CreateCheckoutSessionBodyCustomer",
+    "CreateCheckoutSessionBodyInstallments",
     "CreateCheckoutSessionBodyItemsItem",
     "CreateCheckoutSessionBodyLineItemsItem",
     "CreateCheckoutSessionBodyMetadata",
     "CreateCheckoutSessionBodyPaymentMethodsItemType1",
     "CreateCheckoutSessionBodyRedirectUrls",
+    "CreateCheckoutSessionBodyRedirectUrlsAdditionalPropertyType1",
     "CreateCheckoutSessionBodyShippingDelivery",
     "CreateCheckoutSessionBodyUtm",
     "CreateCheckoutSessionResponse201",
     "CreateCheckoutSessionResponse201AddressType0",
+    "CreateCheckoutSessionResponse201CookiesType0",
     "CreateCheckoutSessionResponse201CouponsItem",
     "CreateCheckoutSessionResponse201Currency",
     "CreateCheckoutSessionResponse201CustomerType0",
-    "CreateCheckoutSessionResponse201CustomInputs",
+    "CreateCheckoutSessionResponse201CustomFieldsType0",
+    "CreateCheckoutSessionResponse201InstallmentsType0",
     "CreateCheckoutSessionResponse201LineItemsItem",
     "CreateCheckoutSessionResponse201LineItemsItemMetadataType0",
     "CreateCheckoutSessionResponse201MetadataType0",
@@ -2727,6 +4045,8 @@ __all__ = (
     "CreateCheckoutSessionResponse201Status",
     "CreateCheckoutSessionResponse201Totals",
     "CreateCheckoutSessionResponse201UtmType0",
+    "CreateCheckoutTelemetryTokenResponse200",
+    "CreateCheckoutTelemetryTokenResponse200Object",
     "CreateCouponBody",
     "CreateCouponBodyScope",
     "CreateCouponBodyType",
@@ -2741,18 +4061,46 @@ __all__ = (
     "CreateCustomerBodyTelephone",
     "CreateCustomerResponse201",
     "CreateCustomerResponse201DocumentType0",
-    "CreateCustomerResponse201DocumentType0Type",
+    "CreateCustomerResponse201DocumentType0TypeType0",
     "CreateCustomerResponse201Links",
     "CreateCustomerResponse201LinksAdditionalProperty",
     "CreateCustomerResponse201Merchant",
     "CreateCustomerResponse201MetadataType0",
     "CreateCustomerResponse201TelephoneType0",
+    "CreateDebtSettlementResponse200",
+    "CreateDebtSettlementResponse200Currency",
+    "CreateDebtSettlementResponse200Object",
+    "CreateDebtSettlementResponse200PixType0",
+    "CreateDebtSettlementResponse200Status",
+    "CreateKycDocumentUploadBody",
+    "CreateKycDocumentUploadBodyContentType",
+    "CreateKycDocumentUploadResponse201",
+    "CreateKycDocumentUploadResponse201Status",
+    "CreateKycDocumentUploadResponse201Upload",
+    "CreateKycDocumentUploadResponse201UploadHeaders",
+    "CreateKycDocumentUploadResponse201UploadMethod",
+    "CreateMarketplacePlanBody",
+    "CreateMarketplacePlanBodyBoleto",
+    "CreateMarketplacePlanBodyCardBrandFeesItem",
+    "CreateMarketplacePlanBodyCredit",
+    "CreateMarketplacePlanBodyCreditInstallmentsItem",
+    "CreateMarketplacePlanBodyDebit",
+    "CreateMarketplacePlanBodyPix",
+    "CreateMarketplacePlanResponse201",
+    "CreateMarketplacePlanResponse201Boleto",
+    "CreateMarketplacePlanResponse201CardBrandFeesType0Item",
+    "CreateMarketplacePlanResponse201Credit",
+    "CreateMarketplacePlanResponse201CreditInstallmentsType0Item",
+    "CreateMarketplacePlanResponse201Debit",
+    "CreateMarketplacePlanResponse201Pix",
     "CreateProductBody",
-    "CreateProductBodyImagesItemType1",
+    "CreateProductBodyFiscalType0",
+    "CreateProductBodyFiscalType0Kind",
     "CreateProductBodyType",
     "CreateProductBodyVariantsItem",
     "CreateProductBodyVariantsItemAttributes",
-    "CreateProductBodyVariantsItemImagesItemType1",
+    "CreateProductBodyVariantsItemFiscalType0",
+    "CreateProductBodyVariantsItemFiscalType0Kind",
     "CreateProductBodyVariantsItemMetadata",
     "CreateProductBodyVariantsItemPricing",
     "CreateProductBodyVariantsItemPricingBillingFrequency",
@@ -2767,10 +4115,14 @@ __all__ = (
     "CreateProductBodyVariantsItemPricingUsageAggregation",
     "CreateProductBodyVariantsItemPricingUsageType",
     "CreateProductResponse201",
+    "CreateProductResponse201FiscalType0",
+    "CreateProductResponse201FiscalType0Kind",
     "CreateProductResponse201ImagesType0ItemType1",
     "CreateProductResponse201Type",
     "CreateProductResponse201VariantsItem",
     "CreateProductResponse201VariantsItemAttributesType0",
+    "CreateProductResponse201VariantsItemFiscalType0",
+    "CreateProductResponse201VariantsItemFiscalType0Kind",
     "CreateProductResponse201VariantsItemImagesType0ItemType1",
     "CreateProductResponse201VariantsItemMetadataType0",
     "CreateProductResponse201VariantsItemPricing",
@@ -2778,7 +4130,8 @@ __all__ = (
     "CreateProductResponse201VariantsItemPricingType",
     "CreateProductVariantBody",
     "CreateProductVariantBodyAttributes",
-    "CreateProductVariantBodyImagesItemType1",
+    "CreateProductVariantBodyFiscalType0",
+    "CreateProductVariantBodyFiscalType0Kind",
     "CreateProductVariantBodyMetadata",
     "CreateProductVariantBodyPricing",
     "CreateProductVariantBodyPricingBillingFrequency",
@@ -2794,14 +4147,26 @@ __all__ = (
     "CreateProductVariantBodyPricingUsageType",
     "CreateProductVariantResponse201",
     "CreateProductVariantResponse201AttributesType0",
+    "CreateProductVariantResponse201FiscalType0",
+    "CreateProductVariantResponse201FiscalType0Kind",
     "CreateProductVariantResponse201ImagesType0ItemType1",
     "CreateProductVariantResponse201MetadataType0",
     "CreateProductVariantResponse201Pricing",
     "CreateProductVariantResponse201PricingSchema",
     "CreateProductVariantResponse201PricingType",
+    "CreateSubAccountBody",
+    "CreateSubAccountBodyPlatformFee",
+    "CreateSubAccountBodyPlatformFeeType",
+    "CreateSubAccountKycLinkResponse201",
+    "CreateSubAccountKycLinkResponse201Status",
+    "CreateSubAccountResponse201",
+    "CreateSubAccountResponse201PlatformFeeType0",
+    "CreateSubAccountResponse201PlatformFeeType0Type",
     "CreateSubscriptionBody",
     "CreateSubscriptionBodyBilling",
     "CreateSubscriptionBodyBillingAddress",
+    "CreateSubscriptionBodyBillingFreeTrial",
+    "CreateSubscriptionBodyBillingFrequency",
     "CreateSubscriptionBodyCallback",
     "CreateSubscriptionBodyCustomer",
     "CreateSubscriptionBodyCustomerDocument",
@@ -2810,8 +4175,6 @@ __all__ = (
     "CreateSubscriptionBodyCustomerMetadata",
     "CreateSubscriptionBodyCustomerTelephone",
     "CreateSubscriptionBodyDiscountsItem",
-    "CreateSubscriptionBodyFreeTrial",
-    "CreateSubscriptionBodyFrequency",
     "CreateSubscriptionBodyGeolocation",
     "CreateSubscriptionBodyItemsItem",
     "CreateSubscriptionBodyItemsItemMetadata",
@@ -2819,7 +4182,6 @@ __all__ = (
     "CreateSubscriptionBodyPayment",
     "CreateSubscriptionBodyPaymentBillet",
     "CreateSubscriptionBodyPaymentCard",
-    "CreateSubscriptionBodyPaymentCardExpirationYear",
     "CreateSubscriptionBodyPaymentMethod",
     "CreateSubscriptionBodyPaymentPix",
     "CreateSubscriptionBodyShipping",
@@ -2829,6 +4191,9 @@ __all__ = (
     "CreateSubscriptionResponse201Billing",
     "CreateSubscriptionResponse201BillingAddress",
     "CreateSubscriptionResponse201CallbackType0",
+    "CreateSubscriptionResponse201CancellationType0",
+    "CreateSubscriptionResponse201CancellationType0CanceledByType0",
+    "CreateSubscriptionResponse201CancellationType0ReasonCodeType0",
     "CreateSubscriptionResponse201CurrentCycleType0",
     "CreateSubscriptionResponse201Customer",
     "CreateSubscriptionResponse201CustomerDocumentType0",
@@ -2843,6 +4208,8 @@ __all__ = (
     "CreateSubscriptionResponse201LinksAdditionalProperty",
     "CreateSubscriptionResponse201Merchant",
     "CreateSubscriptionResponse201MetadataType0",
+    "CreateSubscriptionResponse201RenewalTermsType0",
+    "CreateSubscriptionResponse201RenewalTermsType0DiscountMethodType0",
     "CreateSubscriptionResponse201ShippingType0",
     "CreateSubscriptionResponse201SplitsType0Item",
     "CreateSubscriptionResponse201Status",
@@ -2872,8 +4239,8 @@ __all__ = (
     "CreateTransactionBodyPaymentBilletBillingInstructionsLateFee",
     "CreateTransactionBodyPaymentBilletBillingInstructionsLateFeeMode",
     "CreateTransactionBodyPaymentCard",
-    "CreateTransactionBodyPaymentCardExpirationYear",
     "CreateTransactionBodyPaymentMethod",
+    "CreateTransactionBodyPaymentNupay",
     "CreateTransactionBodyPaymentPix",
     "CreateTransactionBodyPaymentPixBillingInstructions",
     "CreateTransactionBodyPaymentPixBillingInstructionsDiscountsItem",
@@ -2885,6 +4252,7 @@ __all__ = (
     "CreateTransactionBodyShipping",
     "CreateTransactionBodySplitsItem",
     "CreateTransactionBodySplitsItemType",
+    "CreateTransactionBodyUtm",
     "CreateTransactionResponse201",
     "CreateTransactionResponse201Billing",
     "CreateTransactionResponse201BillingAddress",
@@ -2892,21 +4260,33 @@ __all__ = (
     "CreateTransactionResponse201CustomerType0",
     "CreateTransactionResponse201CustomerType0Document",
     "CreateTransactionResponse201CustomerType0Telephone",
+    "CreateTransactionResponse201Delivery",
+    "CreateTransactionResponse201DeliveryState",
     "CreateTransactionResponse201DiscountType0",
     "CreateTransactionResponse201DisputesType0Item",
+    "CreateTransactionResponse201DisputesType0ItemDeadlineType0",
+    "CreateTransactionResponse201DisputesType0ItemOutcomeType0",
     "CreateTransactionResponse201ItemsType0Item",
     "CreateTransactionResponse201Links",
     "CreateTransactionResponse201LinksAdditionalProperty",
     "CreateTransactionResponse201Merchant",
     "CreateTransactionResponse201Method",
     "CreateTransactionResponse201Payment",
+    "CreateTransactionResponse201PaymentGroupType0",
+    "CreateTransactionResponse201PaymentGroupType0Method",
+    "CreateTransactionResponse201PaymentGroupType0Status",
     "CreateTransactionResponse201PaymentProvider",
+    "CreateTransactionResponse201PaymentRefusedType0",
+    "CreateTransactionResponse201PaymentRefusedType0Category",
+    "CreateTransactionResponse201PaymentRefusedType0Code",
+    "CreateTransactionResponse201PaymentRefusedType0Type",
     "CreateTransactionResponse201PaymentVersion",
     "CreateTransactionResponse201ReceivablesType0Item",
     "CreateTransactionResponse201RefundsType0Item",
     "CreateTransactionResponse201SplitsType0Item",
     "CreateTransactionResponse201Status",
     "CreateTransactionResponse201TimelineItem",
+    "CreateTransactionResponse201UtmType0",
     "CreateWalletBody",
     "CreateWalletResponse201",
     "CreateWalletResponse201Links",
@@ -2916,6 +4296,8 @@ __all__ = (
     "CreateWebhookEndpointBodyEventsItem",
     "CreateWebhookEndpointBodyMetadata",
     "CreateWebhookEndpointResponse201",
+    "CreateWebhookEndpointResponse201CreatedByAppType0",
+    "CreateWebhookEndpointResponse201DisabledReasonType0",
     "CreateWebhookEndpointResponse201Links",
     "CreateWebhookEndpointResponse201LinksAdditionalProperty",
     "CreateWebhookEndpointResponse201Merchant",
@@ -2944,6 +4326,7 @@ __all__ = (
     "DeleteCustomerResponse200Links",
     "DeleteCustomerResponse200LinksAdditionalProperty",
     "DeleteCustomerResponse200Merchant",
+    "DeleteMarketplacePlanResponse200",
     "DeleteProductResponse200",
     "DeleteProductResponse200Resource",
     "DeleteProductVariantResponse200",
@@ -2974,12 +4357,24 @@ __all__ = (
     "GetCheckoutPaymentLinkResponse200CustomInputsType0Item",
     "GetCheckoutPaymentLinkResponse200ItemsItem",
     "GetCheckoutPaymentLinkResponse200MetadataType0",
+    "GetCheckoutSessionBehaviorResponse200",
+    "GetCheckoutSessionBehaviorResponse200BehaviorType0",
+    "GetCheckoutSessionBehaviorResponse200Engagement",
+    "GetCheckoutSessionBehaviorResponse200InsightsType0",
+    "GetCheckoutSessionBehaviorResponse200InsightsType0FrictionPointsItem",
+    "GetCheckoutSessionBehaviorResponse200InsightsType0FrictionPointsItemSeverity",
+    "GetCheckoutSessionBehaviorResponse200InsightsType0RecommendedAction",
+    "GetCheckoutSessionBehaviorResponse200InsightsType0Stage",
+    "GetCheckoutSessionBehaviorResponse200Object",
     "GetCheckoutSessionResponse200",
     "GetCheckoutSessionResponse200AddressType0",
+    "GetCheckoutSessionResponse200CookiesType0",
     "GetCheckoutSessionResponse200CouponsItem",
     "GetCheckoutSessionResponse200Currency",
     "GetCheckoutSessionResponse200CustomerType0",
-    "GetCheckoutSessionResponse200CustomInputs",
+    "GetCheckoutSessionResponse200CustomFieldAnswersType0Item",
+    "GetCheckoutSessionResponse200CustomFieldsType0",
+    "GetCheckoutSessionResponse200InstallmentsType0",
     "GetCheckoutSessionResponse200LineItemsItem",
     "GetCheckoutSessionResponse200LineItemsItemMetadataType0",
     "GetCheckoutSessionResponse200MetadataType0",
@@ -3005,7 +4400,7 @@ __all__ = (
     "GetCustomerResponse200CardsItemLinksAdditionalProperty",
     "GetCustomerResponse200CardsItemMerchant",
     "GetCustomerResponse200DocumentType0",
-    "GetCustomerResponse200DocumentType0Type",
+    "GetCustomerResponse200DocumentType0TypeType0",
     "GetCustomerResponse200Links",
     "GetCustomerResponse200LinksAdditionalProperty",
     "GetCustomerResponse200Merchant",
@@ -3014,6 +4409,9 @@ __all__ = (
     "GetCustomerResponse200SubscriptionsItemBilling",
     "GetCustomerResponse200SubscriptionsItemBillingAddress",
     "GetCustomerResponse200SubscriptionsItemCallbackType0",
+    "GetCustomerResponse200SubscriptionsItemCancellationType0",
+    "GetCustomerResponse200SubscriptionsItemCancellationType0CanceledByType0",
+    "GetCustomerResponse200SubscriptionsItemCancellationType0ReasonCodeType0",
     "GetCustomerResponse200SubscriptionsItemCurrentCycleType0",
     "GetCustomerResponse200SubscriptionsItemCustomer",
     "GetCustomerResponse200SubscriptionsItemCustomerDocumentType0",
@@ -3028,16 +4426,62 @@ __all__ = (
     "GetCustomerResponse200SubscriptionsItemLinksAdditionalProperty",
     "GetCustomerResponse200SubscriptionsItemMerchant",
     "GetCustomerResponse200SubscriptionsItemMetadataType0",
+    "GetCustomerResponse200SubscriptionsItemRenewalTermsType0",
+    "GetCustomerResponse200SubscriptionsItemRenewalTermsType0DiscountMethodType0",
     "GetCustomerResponse200SubscriptionsItemShippingType0",
     "GetCustomerResponse200SubscriptionsItemSplitsType0Item",
     "GetCustomerResponse200SubscriptionsItemStatus",
     "GetCustomerResponse200TelephoneType0",
     "GetCustomerResponse200TransactionsItem",
+    "GetCustomerResponse200TransactionsItemCustomerType0",
+    "GetCustomerResponse200TransactionsItemDeliveryType0",
+    "GetCustomerResponse200TransactionsItemDeliveryType0State",
+    "GetCustomerResponse200TransactionsItemItemsSummaryType0",
+    "GetDisputeResponse200",
+    "GetDisputeResponse200Deadline",
+    "GetDisputeResponse200Evidence",
+    "GetDisputeResponse200OutcomeType0",
+    "GetDisputeResponse200ReasonCategory",
+    "GetDisputeResponse200Status",
+    "GetKycDocumentRequirementsResponse200",
+    "GetKycDocumentRequirementsResponse200CaptureQuality",
+    "GetKycDocumentRequirementsResponse200DocumentTypeType0",
+    "GetKycDocumentRequirementsResponse200RequirementsItem",
+    "GetKycDocumentRequirementsResponse200RequirementsItemAlternativesItem",
+    "GetKycDocumentRequirementsResponse200RequirementsItemAlternativesItemDocumentsItem",
+    "GetKycDocumentRequirementsResponse200RequirementsItemAlternativesItemDocumentsItemFile",
+    "GetKycDocumentRequirementsResponse200RequirementsItemAlternativesItemDocumentsItemSide",
+    "GetKycDocumentRequirementsResponse200RequirementsItemAlternativesItemDocumentsItemStatus",
+    "GetKycDocumentRequirementsResponse200RequirementsItemAlternativesItemStatus",
+    "GetKycDocumentRequirementsResponse200RequirementsItemStatus",
+    "GetKycDocumentRequirementsResponse200RequirementsItemSubject",
+    "GetKycDocumentRequirementsResponse200UnclassifiedItem",
+    "GetKycDocumentRequirementsResponse200UnclassifiedItemStatus",
+    "GetKycDocumentTypesResponse200",
+    "GetKycDocumentTypesResponse200AcceptedItem",
+    "GetKycDocumentTypesResponse200AllowedItem",
+    "GetKycDocumentTypesResponse200InviteUnlockableItem",
+    "GetKycDocumentTypesResponse200RedeemedInviteType0",
+    "GetKycDocumentTypesResponse200RedeemedInviteType0DocumentType",
+    "GetKycDocumentTypesResponse200RedeemedInviteType0UnlocksItem",
+    "GetMarketplacePlanResponse200",
+    "GetMarketplacePlanResponse200Boleto",
+    "GetMarketplacePlanResponse200CardBrandFeesType0Item",
+    "GetMarketplacePlanResponse200Credit",
+    "GetMarketplacePlanResponse200CreditInstallmentsType0Item",
+    "GetMarketplacePlanResponse200Debit",
+    "GetMarketplacePlanResponse200Pix",
+    "GetMarketplaceStatusResponse200",
+    "GetMarketplaceStatusResponse200ApprovalStatusType0",
     "GetProductResponse200",
+    "GetProductResponse200FiscalType0",
+    "GetProductResponse200FiscalType0Kind",
     "GetProductResponse200ImagesType0ItemType1",
     "GetProductResponse200Type",
     "GetProductResponse200VariantsItem",
     "GetProductResponse200VariantsItemAttributesType0",
+    "GetProductResponse200VariantsItemFiscalType0",
+    "GetProductResponse200VariantsItemFiscalType0Kind",
     "GetProductResponse200VariantsItemImagesType0ItemType1",
     "GetProductResponse200VariantsItemMetadataType0",
     "GetProductResponse200VariantsItemPricing",
@@ -3045,16 +4489,55 @@ __all__ = (
     "GetProductResponse200VariantsItemPricingType",
     "GetProductVariantResponse200",
     "GetProductVariantResponse200AttributesType0",
+    "GetProductVariantResponse200FiscalType0",
+    "GetProductVariantResponse200FiscalType0Kind",
     "GetProductVariantResponse200ImagesType0ItemType1",
     "GetProductVariantResponse200MetadataType0",
     "GetProductVariantResponse200Pricing",
     "GetProductVariantResponse200PricingSchema",
     "GetProductVariantResponse200PricingType",
+    "GetPublicPricingResponse200",
+    "GetPublicPricingResponse200Currency",
+    "GetPublicPricingResponse200Object",
+    "GetPublicPricingResponse200ProductsItem",
+    "GetPublicPricingResponse200ProductsItemKind",
+    "GetPublicPricingResponse200ProductsItemPlansItem",
+    "GetPublicPricingResponse200ProductsItemPlansItemFeatures",
+    "GetPublicPricingResponse200ProductsItemPlansItemInterval",
+    "GetPublicPricingResponse200ProductsItemPlansItemItemsItem",
+    "GetPublicPricingResponse200ProductsItemPlansItemItemsItemMetersItem",
+    "GetPublicPricingResponse200ProductsItemPlansItemItemsItemMetersItemOveragePolicy",
+    "GetPublicPricingResponse200ProductsItemPlansItemItemsItemMetersItemUnit",
+    "GetPublicPricingResponse200ProductsItemPlansItemItemsItemPlan",
+    "GetPublicPricingResponse200ProductsItemPlansItemItemsItemProduct",
+    "GetPublicPricingResponse200ProductsItemPlansItemItemsItemProductKind",
+    "GetPublicPricingResponse200ProductsItemPlansItemMetersItem",
+    "GetPublicPricingResponse200ProductsItemPlansItemMetersItemOveragePolicy",
+    "GetPublicPricingResponse200ProductsItemPlansItemMetersItemUnit",
     "GetReceivableResponse200",
     "GetReceivableResponse200Links",
     "GetReceivableResponse200LinksAdditionalProperty",
     "GetReceivableResponse200Merchant",
+    "GetSubAccountClosureRequestResponse200",
+    "GetSubAccountClosureRequestResponse200BlockersItem",
+    "GetSubAccountClosureRequestResponse200Status",
+    "GetSubAccountKycLinkResponse200",
+    "GetSubAccountOnboardingResponse200",
+    "GetSubAccountOnboardingResponse200Documents",
+    "GetSubAccountOnboardingResponse200DocumentsDocumentTypeType0",
+    "GetSubAccountOnboardingResponse200DocumentsRequirementsItem",
+    "GetSubAccountOnboardingResponse200DocumentsRequirementsItemAlternativesItem",
+    "GetSubAccountOnboardingResponse200DocumentsRequirementsItemAlternativesItemDocumentsItem",
+    "GetSubAccountOnboardingResponse200DocumentsRequirementsItemSubject",
+    "GetSubAccountOnboardingResponse200LastStatusChangeType0",
+    "GetSubAccountOnboardingResponse200LastStatusChangeType0By",
+    "GetSubAccountOnboardingResponse200Onboarding",
+    "GetSubAccountResponse200",
+    "GetSubAccountResponse200PlatformFeeType0",
+    "GetSubAccountResponse200PlatformFeeType0Type",
     "GetSubscriptionCycleResponse200",
+    "GetSubscriptionCycleResponse200FailureType0",
+    "GetSubscriptionCycleResponse200FailureType0Stage",
     "GetSubscriptionCycleResponse200Links",
     "GetSubscriptionCycleResponse200LinksAdditionalProperty",
     "GetSubscriptionCycleResponse200Merchant",
@@ -3070,6 +4553,9 @@ __all__ = (
     "GetSubscriptionResponse200Billing",
     "GetSubscriptionResponse200BillingAddress",
     "GetSubscriptionResponse200CallbackType0",
+    "GetSubscriptionResponse200CancellationType0",
+    "GetSubscriptionResponse200CancellationType0CanceledByType0",
+    "GetSubscriptionResponse200CancellationType0ReasonCodeType0",
     "GetSubscriptionResponse200CurrentCycleType0",
     "GetSubscriptionResponse200Customer",
     "GetSubscriptionResponse200CustomerDocumentType0",
@@ -3084,6 +4570,8 @@ __all__ = (
     "GetSubscriptionResponse200LinksAdditionalProperty",
     "GetSubscriptionResponse200Merchant",
     "GetSubscriptionResponse200MetadataType0",
+    "GetSubscriptionResponse200RenewalTermsType0",
+    "GetSubscriptionResponse200RenewalTermsType0DiscountMethodType0",
     "GetSubscriptionResponse200ShippingType0",
     "GetSubscriptionResponse200SplitsType0Item",
     "GetSubscriptionResponse200Status",
@@ -3091,6 +4579,13 @@ __all__ = (
     "GetSubscriptionSplitResponse200Links",
     "GetSubscriptionSplitResponse200LinksAdditionalProperty",
     "GetSubscriptionSplitResponse200Merchant",
+    "GetTokenizationConfigResponse200",
+    "GetTokenizationConfigResponse200Elements",
+    "GetTokenizationConfigResponse200Environment",
+    "GetTokenizationConfigResponse200Tokenization",
+    "GetTokenizationConfigResponse200TokenizationFields",
+    "GetTokenizationConfigResponse200TokenizationHeaders",
+    "GetTokenizationConfigResponse200TokenizationMethod",
     "GetTransactionResponse200",
     "GetTransactionResponse200Billing",
     "GetTransactionResponse200BillingAddress",
@@ -3098,23 +4593,37 @@ __all__ = (
     "GetTransactionResponse200CustomerType0",
     "GetTransactionResponse200CustomerType0Document",
     "GetTransactionResponse200CustomerType0Telephone",
+    "GetTransactionResponse200Delivery",
+    "GetTransactionResponse200DeliveryState",
     "GetTransactionResponse200DiscountType0",
     "GetTransactionResponse200DisputesType0Item",
+    "GetTransactionResponse200DisputesType0ItemDeadlineType0",
+    "GetTransactionResponse200DisputesType0ItemOutcomeType0",
     "GetTransactionResponse200ItemsType0Item",
     "GetTransactionResponse200Links",
     "GetTransactionResponse200LinksAdditionalProperty",
     "GetTransactionResponse200Merchant",
     "GetTransactionResponse200Method",
     "GetTransactionResponse200Payment",
+    "GetTransactionResponse200PaymentGroupType0",
+    "GetTransactionResponse200PaymentGroupType0Method",
+    "GetTransactionResponse200PaymentGroupType0Status",
     "GetTransactionResponse200PaymentProvider",
+    "GetTransactionResponse200PaymentRefusedType0",
+    "GetTransactionResponse200PaymentRefusedType0Category",
+    "GetTransactionResponse200PaymentRefusedType0Code",
+    "GetTransactionResponse200PaymentRefusedType0Type",
     "GetTransactionResponse200PaymentVersion",
     "GetTransactionResponse200ReceivablesType0Item",
     "GetTransactionResponse200RefundsType0Item",
     "GetTransactionResponse200SplitsType0Item",
     "GetTransactionResponse200Status",
     "GetTransactionResponse200TimelineItem",
+    "GetTransactionResponse200UtmType0",
     "GetVariantResponse200",
     "GetVariantResponse200AttributesType0",
+    "GetVariantResponse200FiscalType0",
+    "GetVariantResponse200FiscalType0Kind",
     "GetVariantResponse200ImagesType0ItemType1",
     "GetVariantResponse200MetadataType0",
     "GetVariantResponse200Pricing",
@@ -3125,6 +4634,8 @@ __all__ = (
     "GetWalletResponse200LinksAdditionalProperty",
     "GetWalletResponse200Merchant",
     "GetWebhookEndpointResponse200",
+    "GetWebhookEndpointResponse200CreatedByAppType0",
+    "GetWebhookEndpointResponse200DisabledReasonType0",
     "GetWebhookEndpointResponse200Links",
     "GetWebhookEndpointResponse200LinksAdditionalProperty",
     "GetWebhookEndpointResponse200Merchant",
@@ -3155,16 +4666,23 @@ __all__ = (
     "ListAddressesSort",
     "ListAllVariantsResponse200Item",
     "ListAllVariantsResponse200ItemAttributesType0",
+    "ListAllVariantsResponse200ItemFiscalType0",
+    "ListAllVariantsResponse200ItemFiscalType0Kind",
     "ListAllVariantsResponse200ItemImagesType0ItemType1",
     "ListAllVariantsResponse200ItemMetadataType0",
     "ListAllVariantsResponse200ItemPricing",
     "ListAllVariantsResponse200ItemPricingSchema",
     "ListAllVariantsResponse200ItemPricingType",
     "ListAllVariantsSort",
+    "ListBalanceHistoryBucket",
+    "ListBalanceHistoryDirection",
     "ListBalanceHistoryResponse200",
     "ListBalanceHistoryResponse200DataItem",
+    "ListBalanceHistoryResponse200DataItemDirectionType0",
     "ListBalanceHistoryResponse200DataItemNewBalance",
     "ListBalanceHistoryResponse200DataItemOldBalance",
+    "ListBalanceHistoryResponse200DataItemSourceType0",
+    "ListBalanceHistoryResponse200DataItemSourceType0Object",
     "ListBalanceHistoryResponse200Links",
     "ListBalanceHistoryResponse200LinksAdditionalProperty",
     "ListBalanceHistoryResponse200Merchant",
@@ -3189,6 +4707,11 @@ __all__ = (
     "ListCheckoutPaymentLinksResponse200Page",
     "ListCheckoutPaymentLinksResponse200PageOffset",
     "ListCheckoutPaymentLinksStatus",
+    "ListCheckoutPaymentLinksTemplateIdType1",
+    "ListCheckoutSessionEventsResponse200",
+    "ListCheckoutSessionEventsResponse200DataItem",
+    "ListCheckoutSessionEventsResponse200DataItemPayloadType0",
+    "ListCheckoutSessionEventsResponse200Object",
     "ListCheckoutSessionsResponse200",
     "ListCheckoutSessionsResponse200DataItem",
     "ListCheckoutSessionsResponse200DataItemObject",
@@ -3208,7 +4731,7 @@ __all__ = (
     "ListCustomersResponse200",
     "ListCustomersResponse200DataItem",
     "ListCustomersResponse200DataItemDocumentType0",
-    "ListCustomersResponse200DataItemDocumentType0Type",
+    "ListCustomersResponse200DataItemDocumentType0TypeType0",
     "ListCustomersResponse200DataItemLinks",
     "ListCustomersResponse200DataItemLinksAdditionalProperty",
     "ListCustomersResponse200DataItemMerchant",
@@ -3219,12 +4742,49 @@ __all__ = (
     "ListCustomersResponse200Merchant",
     "ListCustomersResponse200Page",
     "ListCustomersResponse200PageOffset",
+    "ListDebtSettlementsResponse200",
+    "ListDebtSettlementsResponse200DataItem",
+    "ListDebtSettlementsResponse200DataItemCurrency",
+    "ListDebtSettlementsResponse200DataItemObject",
+    "ListDebtSettlementsResponse200DataItemPixType0",
+    "ListDebtSettlementsResponse200DataItemStatus",
+    "ListDebtSettlementsResponse200Links",
+    "ListDebtSettlementsResponse200LinksAdditionalProperty",
+    "ListDebtSettlementsResponse200Merchant",
+    "ListDebtSettlementsResponse200Page",
+    "ListDebtSettlementsResponse200PageOffset",
+    "ListDisputesOutcome",
+    "ListDisputesResponse200",
+    "ListDisputesResponse200DataItem",
+    "ListDisputesResponse200DataItemDeadline",
+    "ListDisputesResponse200DataItemEvidence",
+    "ListDisputesResponse200DataItemOutcomeType0",
+    "ListDisputesResponse200DataItemReasonCategory",
+    "ListDisputesResponse200DataItemStatus",
+    "ListDisputesResponse200Links",
+    "ListDisputesResponse200LinksAdditionalProperty",
+    "ListDisputesResponse200Merchant",
+    "ListDisputesResponse200Page",
+    "ListDisputesResponse200PageOffset",
+    "ListDisputesStatus",
+    "ListMarketplacePlansResponse200",
+    "ListMarketplacePlansResponse200DataItem",
+    "ListMarketplacePlansResponse200DataItemBoleto",
+    "ListMarketplacePlansResponse200DataItemCardBrandFeesType0Item",
+    "ListMarketplacePlansResponse200DataItemCredit",
+    "ListMarketplacePlansResponse200DataItemCreditInstallmentsType0Item",
+    "ListMarketplacePlansResponse200DataItemDebit",
+    "ListMarketplacePlansResponse200DataItemPix",
     "ListProductsResponse200",
     "ListProductsResponse200DataItem",
+    "ListProductsResponse200DataItemFiscalType0",
+    "ListProductsResponse200DataItemFiscalType0Kind",
     "ListProductsResponse200DataItemImagesType0ItemType1",
     "ListProductsResponse200DataItemType",
     "ListProductsResponse200DataItemVariantsItem",
     "ListProductsResponse200DataItemVariantsItemAttributesType0",
+    "ListProductsResponse200DataItemVariantsItemFiscalType0",
+    "ListProductsResponse200DataItemVariantsItemFiscalType0Kind",
     "ListProductsResponse200DataItemVariantsItemImagesType0ItemType1",
     "ListProductsResponse200DataItemVariantsItemMetadataType0",
     "ListProductsResponse200DataItemVariantsItemPricing",
@@ -3235,6 +4795,8 @@ __all__ = (
     "ListProductVariantsResponse200",
     "ListProductVariantsResponse200DataItem",
     "ListProductVariantsResponse200DataItemAttributesType0",
+    "ListProductVariantsResponse200DataItemFiscalType0",
+    "ListProductVariantsResponse200DataItemFiscalType0Kind",
     "ListProductVariantsResponse200DataItemImagesType0ItemType1",
     "ListProductVariantsResponse200DataItemMetadataType0",
     "ListProductVariantsResponse200DataItemPricing",
@@ -3242,6 +4804,7 @@ __all__ = (
     "ListProductVariantsResponse200DataItemPricingType",
     "ListProductVariantsResponse200Page",
     "ListProductVariantsResponse200PageOffset",
+    "ListReceivablesOrderBy",
     "ListReceivablesReleased",
     "ListReceivablesResponse200",
     "ListReceivablesResponse200DataItem",
@@ -3253,8 +4816,17 @@ __all__ = (
     "ListReceivablesResponse200Merchant",
     "ListReceivablesResponse200Page",
     "ListReceivablesResponse200PageOffset",
+    "ListSubAccountsPlanIdType1",
+    "ListSubAccountsResponse200",
+    "ListSubAccountsResponse200DataItem",
+    "ListSubAccountsResponse200DataItemPlatformFeeType0",
+    "ListSubAccountsResponse200DataItemPlatformFeeType0Type",
+    "ListSubAccountsResponse200Page",
+    "ListSubAccountsResponse200PageOffset",
     "ListSubscriptionCyclesResponse200",
     "ListSubscriptionCyclesResponse200DataItem",
+    "ListSubscriptionCyclesResponse200DataItemFailureType0",
+    "ListSubscriptionCyclesResponse200DataItemFailureType0Stage",
     "ListSubscriptionCyclesResponse200DataItemLinks",
     "ListSubscriptionCyclesResponse200DataItemLinksAdditionalProperty",
     "ListSubscriptionCyclesResponse200DataItemMerchant",
@@ -3276,6 +4848,7 @@ __all__ = (
     "ListSubscriptionItemsResponse200Merchant",
     "ListSubscriptionItemsResponse200Page",
     "ListSubscriptionItemsResponse200PageOffset",
+    "ListSubscriptionsMethod",
     "ListSubscriptionSplitsResponse200",
     "ListSubscriptionSplitsResponse200DataItem",
     "ListSubscriptionSplitsResponse200DataItemLinks",
@@ -3291,6 +4864,9 @@ __all__ = (
     "ListSubscriptionsResponse200DataItemBilling",
     "ListSubscriptionsResponse200DataItemBillingAddress",
     "ListSubscriptionsResponse200DataItemCallbackType0",
+    "ListSubscriptionsResponse200DataItemCancellationType0",
+    "ListSubscriptionsResponse200DataItemCancellationType0CanceledByType0",
+    "ListSubscriptionsResponse200DataItemCancellationType0ReasonCodeType0",
     "ListSubscriptionsResponse200DataItemCurrentCycleType0",
     "ListSubscriptionsResponse200DataItemCustomer",
     "ListSubscriptionsResponse200DataItemCustomerDocumentType0",
@@ -3305,6 +4881,8 @@ __all__ = (
     "ListSubscriptionsResponse200DataItemLinksAdditionalProperty",
     "ListSubscriptionsResponse200DataItemMerchant",
     "ListSubscriptionsResponse200DataItemMetadataType0",
+    "ListSubscriptionsResponse200DataItemRenewalTermsType0",
+    "ListSubscriptionsResponse200DataItemRenewalTermsType0DiscountMethodType0",
     "ListSubscriptionsResponse200DataItemShippingType0",
     "ListSubscriptionsResponse200DataItemSplitsType0Item",
     "ListSubscriptionsResponse200DataItemStatus",
@@ -3329,9 +4907,16 @@ __all__ = (
     "ListSubscriptionUsageResponse200Merchant",
     "ListSubscriptionUsageResponse200Page",
     "ListSubscriptionUsageResponse200PageOffset",
+    "ListTransactionRefundsResponse200",
+    "ListTransactionRefundsResponse200RefundsItem",
+    "ListTransactionRefundsResponse200RefundsItemStatus",
     "ListTransactionsMethod",
     "ListTransactionsResponse200",
     "ListTransactionsResponse200DataItem",
+    "ListTransactionsResponse200DataItemCustomerType0",
+    "ListTransactionsResponse200DataItemDeliveryType0",
+    "ListTransactionsResponse200DataItemDeliveryType0State",
+    "ListTransactionsResponse200DataItemItemsSummaryType0",
     "ListTransactionsResponse200Links",
     "ListTransactionsResponse200LinksAdditionalProperty",
     "ListTransactionsResponse200Merchant",
@@ -3359,6 +4944,8 @@ __all__ = (
     "ListWebhookDispatchesStatus",
     "ListWebhookEndpointsResponse200",
     "ListWebhookEndpointsResponse200DataItem",
+    "ListWebhookEndpointsResponse200DataItemCreatedByAppType0",
+    "ListWebhookEndpointsResponse200DataItemDisabledReasonType0",
     "ListWebhookEndpointsResponse200DataItemLinks",
     "ListWebhookEndpointsResponse200DataItemLinksAdditionalProperty",
     "ListWebhookEndpointsResponse200DataItemMerchant",
@@ -3403,6 +4990,9 @@ __all__ = (
     "PauseSubscriptionResponse200Billing",
     "PauseSubscriptionResponse200BillingAddress",
     "PauseSubscriptionResponse200CallbackType0",
+    "PauseSubscriptionResponse200CancellationType0",
+    "PauseSubscriptionResponse200CancellationType0CanceledByType0",
+    "PauseSubscriptionResponse200CancellationType0ReasonCodeType0",
     "PauseSubscriptionResponse200CurrentCycleType0",
     "PauseSubscriptionResponse200Customer",
     "PauseSubscriptionResponse200CustomerDocumentType0",
@@ -3417,9 +5007,18 @@ __all__ = (
     "PauseSubscriptionResponse200LinksAdditionalProperty",
     "PauseSubscriptionResponse200Merchant",
     "PauseSubscriptionResponse200MetadataType0",
+    "PauseSubscriptionResponse200RenewalTermsType0",
+    "PauseSubscriptionResponse200RenewalTermsType0DiscountMethodType0",
     "PauseSubscriptionResponse200ShippingType0",
     "PauseSubscriptionResponse200SplitsType0Item",
     "PauseSubscriptionResponse200Status",
+    "PreviewKycLinkResponse200",
+    "PreviewKycLinkResponse200RequestedByType0",
+    "ReceivablesScheduleResponse200",
+    "ReceivablesScheduleResponse200DaysItem",
+    "ReceivablesScheduleResponse200Environment",
+    "ReceivablesScheduleResponse200Overdue",
+    "ReceivablesScheduleResponse200Totals",
     "RecordSubscriptionUsageBody",
     "RecordSubscriptionUsageBodyAction",
     "RecordSubscriptionUsageBodyMetadata",
@@ -3429,6 +5028,8 @@ __all__ = (
     "RefundTransactionBody",
     "RefundTransactionResponse202",
     "RefundTransactionResponse202Status",
+    "ReinstateSubAccountResponse200",
+    "ReinstateSubAccountResponse200Status",
     "RemoveSubscriptionItemResponse200",
     "RemoveSubscriptionItemResponse200Links",
     "RemoveSubscriptionItemResponse200LinksAdditionalProperty",
@@ -3443,14 +5044,25 @@ __all__ = (
     "RemoveSubscriptionSplitResponse200SplitsItemMerchant",
     "RemoveSubscriptionThresholdResponse200",
     "RenewSubscriptionCycleResponse201",
+    "RenewSubscriptionCycleResponse201FailureType0",
+    "RenewSubscriptionCycleResponse201FailureType0Stage",
     "RenewSubscriptionCycleResponse201Links",
     "RenewSubscriptionCycleResponse201LinksAdditionalProperty",
     "RenewSubscriptionCycleResponse201Merchant",
+    "RequestSubAccountClosureBody",
+    "RequestSubAccountClosureResponse200",
+    "RequestSubAccountClosureResponse200BlockersItem",
+    "RequestSubAccountClosureResponse200Status",
+    "RequestSubscriptionCardUpdateResponse202",
+    "RequestSubscriptionCardUpdateResponse202SentTo",
     "ResendWebhookEventResponse202",
     "ResumeSubscriptionResponse200",
     "ResumeSubscriptionResponse200Billing",
     "ResumeSubscriptionResponse200BillingAddress",
     "ResumeSubscriptionResponse200CallbackType0",
+    "ResumeSubscriptionResponse200CancellationType0",
+    "ResumeSubscriptionResponse200CancellationType0CanceledByType0",
+    "ResumeSubscriptionResponse200CancellationType0ReasonCodeType0",
     "ResumeSubscriptionResponse200CurrentCycleType0",
     "ResumeSubscriptionResponse200Customer",
     "ResumeSubscriptionResponse200CustomerDocumentType0",
@@ -3465,14 +5077,35 @@ __all__ = (
     "ResumeSubscriptionResponse200LinksAdditionalProperty",
     "ResumeSubscriptionResponse200Merchant",
     "ResumeSubscriptionResponse200MetadataType0",
+    "ResumeSubscriptionResponse200RenewalTermsType0",
+    "ResumeSubscriptionResponse200RenewalTermsType0DiscountMethodType0",
     "ResumeSubscriptionResponse200ShippingType0",
     "ResumeSubscriptionResponse200SplitsType0Item",
     "ResumeSubscriptionResponse200Status",
+    "RevokeSubAccountKycLinkResponse200",
     "RotateWebhookSecretResponse200",
+    "RotateWebhookSecretResponse200CreatedByAppType0",
+    "RotateWebhookSecretResponse200DisabledReasonType0",
     "RotateWebhookSecretResponse200Links",
     "RotateWebhookSecretResponse200LinksAdditionalProperty",
     "RotateWebhookSecretResponse200Merchant",
     "RotateWebhookSecretResponse200MetadataType0",
+    "SearchTransactionsBody",
+    "SearchTransactionsBodyCustomer",
+    "SearchTransactionsBodyMethod",
+    "SearchTransactionsBodyStatus",
+    "SearchTransactionsResponse200",
+    "SearchTransactionsResponse200DataItem",
+    "SearchTransactionsResponse200DataItemCustomerType0",
+    "SearchTransactionsResponse200DataItemDeliveryType0",
+    "SearchTransactionsResponse200DataItemDeliveryType0State",
+    "SearchTransactionsResponse200DataItemItemsSummaryType0",
+    "SearchTransactionsResponse200Links",
+    "SearchTransactionsResponse200LinksAdditionalProperty",
+    "SearchTransactionsResponse200Merchant",
+    "SearchTransactionsResponse200Page",
+    "SearchTransactionsResponse200PageOffset",
+    "SearchTransactionsResponse200SearchedByItem",
     "SimulateInstallmentResource",
     "SimulateInstallmentResponse200",
     "SimulateInstallmentResponse200Amount",
@@ -3509,6 +5142,83 @@ __all__ = (
     "SubmitCheckoutPaymentBodyPaymentMethod",
     "SubmitCheckoutPaymentResponse202",
     "SubmitCheckoutPaymentResponse202Status",
+    "SubmitKycStep1Body",
+    "SubmitKycStep1BodyDocumentType",
+    "SubmitKycStep1Response200",
+    "SubmitKycStep1Response200LegalRepresentativeType0",
+    "SubmitKycStep1Response200Links",
+    "SubmitKycStep1Response200Onboarding",
+    "SubmitKycStep1Response200OnboardingChecklist",
+    "SubmitKycStep1Response200OnboardingOverview",
+    "SubmitKycStep1Response200StatusReasonType0",
+    "SubmitKycStep1Response200TeamManagersItem",
+    "SubmitKycStep1Response200TeamManagersItemRole",
+    "SubmitKycStep2BodyType0",
+    "SubmitKycStep2BodyType0Address",
+    "SubmitKycStep2BodyType0Owner",
+    "SubmitKycStep2BodyType0OwnerAddress",
+    "SubmitKycStep2BodyType0OwnerPhone",
+    "SubmitKycStep2BodyType0Phone",
+    "SubmitKycStep2BodyType1",
+    "SubmitKycStep2BodyType1Address",
+    "SubmitKycStep2BodyType1Phone",
+    "SubmitKycStep2Response200",
+    "SubmitKycStep2Response200LegalRepresentativeType0",
+    "SubmitKycStep2Response200Links",
+    "SubmitKycStep2Response200Onboarding",
+    "SubmitKycStep2Response200OnboardingChecklist",
+    "SubmitKycStep2Response200OnboardingOverview",
+    "SubmitKycStep2Response200StatusReasonType0",
+    "SubmitKycStep2Response200TeamManagersItem",
+    "SubmitKycStep2Response200TeamManagersItemRole",
+    "SubmitKycStep3Body",
+    "SubmitKycStep3BodyDocumentsItem",
+    "SubmitKycStep3BodyDocumentsItemDocumentType",
+    "SubmitKycStep3Response200",
+    "SubmitKycStep3Response200LegalRepresentativeType0",
+    "SubmitKycStep3Response200Links",
+    "SubmitKycStep3Response200Onboarding",
+    "SubmitKycStep3Response200OnboardingChecklist",
+    "SubmitKycStep3Response200OnboardingOverview",
+    "SubmitKycStep3Response200StatusReasonType0",
+    "SubmitKycStep3Response200TeamManagersItem",
+    "SubmitKycStep3Response200TeamManagersItemRole",
+    "SubmitKycStep4Body",
+    "SubmitKycStep4BodyPhone",
+    "SubmitKycStep4Response200",
+    "SubmitKycStep4Response200LegalRepresentativeType0",
+    "SubmitKycStep4Response200Links",
+    "SubmitKycStep4Response200Onboarding",
+    "SubmitKycStep4Response200OnboardingChecklist",
+    "SubmitKycStep4Response200OnboardingOverview",
+    "SubmitKycStep4Response200StatusReasonType0",
+    "SubmitKycStep4Response200TeamManagersItem",
+    "SubmitKycStep4Response200TeamManagersItemRole",
+    "SubmitKycStep5Body",
+    "SubmitKycStep5Response200",
+    "SubmitKycStep5Response200Company",
+    "SubmitKycStep5Response200CompanyLegalRepresentativeType0",
+    "SubmitKycStep5Response200CompanyLinks",
+    "SubmitKycStep5Response200CompanyOnboarding",
+    "SubmitKycStep5Response200CompanyOnboardingChecklist",
+    "SubmitKycStep5Response200CompanyOnboardingOverview",
+    "SubmitKycStep5Response200CompanyStatusReasonType0",
+    "SubmitKycStep5Response200CompanyTeamManagersItem",
+    "SubmitKycStep5Response200CompanyTeamManagersItemRole",
+    "SubmitKycStep5Response200Wallet",
+    "SubmitKycStep5Response200WalletLinks",
+    "SubmitKycStep5Response200WalletLinksAdditionalProperty",
+    "SubmitKycStep5Response200WalletMerchant",
+    "SubmitKycStep6Body",
+    "SubmitKycStep6Response200",
+    "SubmitKycStep6Response200LegalRepresentativeType0",
+    "SubmitKycStep6Response200Links",
+    "SubmitKycStep6Response200Onboarding",
+    "SubmitKycStep6Response200OnboardingChecklist",
+    "SubmitKycStep6Response200OnboardingOverview",
+    "SubmitKycStep6Response200StatusReasonType0",
+    "SubmitKycStep6Response200TeamManagersItem",
+    "SubmitKycStep6Response200TeamManagersItemRole",
     "SubmitTransactionDisputeBody",
     "SubmitTransactionDisputeBodyDocumentsItem",
     "SubmitTransactionDisputeBodyDocumentsItemAuthentication",
@@ -3520,23 +5230,59 @@ __all__ = (
     "SubmitTransactionDisputeResponse200CustomerType0",
     "SubmitTransactionDisputeResponse200CustomerType0Document",
     "SubmitTransactionDisputeResponse200CustomerType0Telephone",
+    "SubmitTransactionDisputeResponse200Delivery",
+    "SubmitTransactionDisputeResponse200DeliveryState",
     "SubmitTransactionDisputeResponse200DiscountType0",
     "SubmitTransactionDisputeResponse200DisputesType0Item",
+    "SubmitTransactionDisputeResponse200DisputesType0ItemDeadlineType0",
+    "SubmitTransactionDisputeResponse200DisputesType0ItemOutcomeType0",
     "SubmitTransactionDisputeResponse200ItemsType0Item",
     "SubmitTransactionDisputeResponse200Links",
     "SubmitTransactionDisputeResponse200LinksAdditionalProperty",
     "SubmitTransactionDisputeResponse200Merchant",
     "SubmitTransactionDisputeResponse200Method",
     "SubmitTransactionDisputeResponse200Payment",
+    "SubmitTransactionDisputeResponse200PaymentGroupType0",
+    "SubmitTransactionDisputeResponse200PaymentGroupType0Method",
+    "SubmitTransactionDisputeResponse200PaymentGroupType0Status",
     "SubmitTransactionDisputeResponse200PaymentProvider",
+    "SubmitTransactionDisputeResponse200PaymentRefusedType0",
+    "SubmitTransactionDisputeResponse200PaymentRefusedType0Category",
+    "SubmitTransactionDisputeResponse200PaymentRefusedType0Code",
+    "SubmitTransactionDisputeResponse200PaymentRefusedType0Type",
     "SubmitTransactionDisputeResponse200PaymentVersion",
     "SubmitTransactionDisputeResponse200ReceivablesType0Item",
     "SubmitTransactionDisputeResponse200RefundsType0Item",
     "SubmitTransactionDisputeResponse200SplitsType0Item",
     "SubmitTransactionDisputeResponse200Status",
     "SubmitTransactionDisputeResponse200TimelineItem",
-    "TestWebhookEndpointBodyType1",
+    "SubmitTransactionDisputeResponse200UtmType0",
+    "SuspendSubAccountBody",
+    "SuspendSubAccountResponse200",
+    "SuspendSubAccountResponse200Status",
+    "TestCheckoutPaymentLinkResponse200",
+    "TestCheckoutPaymentLinkResponse200ItemsItem",
+    "TestCheckoutPaymentLinkResponse200Link",
+    "TestCheckoutPaymentLinkResponse200LinkCustomInputsType0Item",
+    "TestCheckoutPaymentLinkResponse200LinkItemsItem",
+    "TestCheckoutPaymentLinkResponse200LinkMetadataType0",
+    "TestCheckoutPaymentLinkResponse200Resource",
+    "TestCheckoutPaymentLinkResponse200WarningsItem",
+    "TestCheckoutPaymentLinkResponse200WarningsItemCode",
+    "TestCheckoutPaymentLinkResponse201",
+    "TestCheckoutPaymentLinkResponse201ItemsItem",
+    "TestCheckoutPaymentLinkResponse201Link",
+    "TestCheckoutPaymentLinkResponse201LinkCustomInputsType0Item",
+    "TestCheckoutPaymentLinkResponse201LinkItemsItem",
+    "TestCheckoutPaymentLinkResponse201LinkMetadataType0",
+    "TestCheckoutPaymentLinkResponse201Resource",
+    "TestCheckoutPaymentLinkResponse201WarningsItem",
+    "TestCheckoutPaymentLinkResponse201WarningsItemCode",
+    "TestWebhookEndpointBody",
     "TestWebhookEndpointResponse202",
+    "TokenizeBrowserCardBody",
+    "TokenizeBrowserCardResponse201",
+    "TokenizeBrowserCardResponse201Card",
     "UpdateAddressBody",
     "UpdateAddressBodyMetadata",
     "UpdateAddressPatchBody",
@@ -3581,15 +5327,18 @@ __all__ = (
     "UpdateCheckoutSessionBodyMetadata",
     "UpdateCheckoutSessionBodyPaymentMethodsItemType1",
     "UpdateCheckoutSessionBodyRedirectUrls",
+    "UpdateCheckoutSessionBodyRedirectUrlsAdditionalPropertyType1",
     "UpdateCheckoutSessionBodyShippingDelivery",
     "UpdateCheckoutSessionBodyStatus",
     "UpdateCheckoutSessionBodyUtm",
     "UpdateCheckoutSessionResponse200",
     "UpdateCheckoutSessionResponse200AddressType0",
+    "UpdateCheckoutSessionResponse200CookiesType0",
     "UpdateCheckoutSessionResponse200CouponsItem",
     "UpdateCheckoutSessionResponse200Currency",
     "UpdateCheckoutSessionResponse200CustomerType0",
-    "UpdateCheckoutSessionResponse200CustomInputs",
+    "UpdateCheckoutSessionResponse200CustomFieldsType0",
+    "UpdateCheckoutSessionResponse200InstallmentsType0",
     "UpdateCheckoutSessionResponse200LineItemsItem",
     "UpdateCheckoutSessionResponse200LineItemsItemMetadataType0",
     "UpdateCheckoutSessionResponse200MetadataType0",
@@ -3620,7 +5369,7 @@ __all__ = (
     "UpdateCustomerPutBodyTelephone",
     "UpdateCustomerPutResponse200",
     "UpdateCustomerPutResponse200DocumentType0",
-    "UpdateCustomerPutResponse200DocumentType0Type",
+    "UpdateCustomerPutResponse200DocumentType0TypeType0",
     "UpdateCustomerPutResponse200Links",
     "UpdateCustomerPutResponse200LinksAdditionalProperty",
     "UpdateCustomerPutResponse200Merchant",
@@ -3628,33 +5377,57 @@ __all__ = (
     "UpdateCustomerPutResponse200TelephoneType0",
     "UpdateCustomerResponse200",
     "UpdateCustomerResponse200DocumentType0",
-    "UpdateCustomerResponse200DocumentType0Type",
+    "UpdateCustomerResponse200DocumentType0TypeType0",
     "UpdateCustomerResponse200Links",
     "UpdateCustomerResponse200LinksAdditionalProperty",
     "UpdateCustomerResponse200Merchant",
     "UpdateCustomerResponse200MetadataType0",
     "UpdateCustomerResponse200TelephoneType0",
+    "UpdateMarketplacePlanBody",
+    "UpdateMarketplacePlanBodyBoleto",
+    "UpdateMarketplacePlanBodyCardBrandFeesType0Item",
+    "UpdateMarketplacePlanBodyCredit",
+    "UpdateMarketplacePlanBodyCreditInstallmentsItem",
+    "UpdateMarketplacePlanBodyDebit",
+    "UpdateMarketplacePlanBodyPix",
+    "UpdateMarketplacePlanResponse200",
+    "UpdateMarketplacePlanResponse200Boleto",
+    "UpdateMarketplacePlanResponse200CardBrandFeesType0Item",
+    "UpdateMarketplacePlanResponse200Credit",
+    "UpdateMarketplacePlanResponse200CreditInstallmentsType0Item",
+    "UpdateMarketplacePlanResponse200Debit",
+    "UpdateMarketplacePlanResponse200Pix",
     "UpdateProductBody",
-    "UpdateProductBodyImagesItemType1",
+    "UpdateProductBodyFiscalType0",
+    "UpdateProductBodyFiscalType0Kind",
     "UpdateProductBodyType",
     "UpdateProductPutBody",
-    "UpdateProductPutBodyImagesItemType1",
+    "UpdateProductPutBodyFiscalType0",
+    "UpdateProductPutBodyFiscalType0Kind",
     "UpdateProductPutBodyType",
     "UpdateProductPutResponse200",
+    "UpdateProductPutResponse200FiscalType0",
+    "UpdateProductPutResponse200FiscalType0Kind",
     "UpdateProductPutResponse200ImagesType0ItemType1",
     "UpdateProductPutResponse200Type",
     "UpdateProductPutResponse200VariantsItem",
     "UpdateProductPutResponse200VariantsItemAttributesType0",
+    "UpdateProductPutResponse200VariantsItemFiscalType0",
+    "UpdateProductPutResponse200VariantsItemFiscalType0Kind",
     "UpdateProductPutResponse200VariantsItemImagesType0ItemType1",
     "UpdateProductPutResponse200VariantsItemMetadataType0",
     "UpdateProductPutResponse200VariantsItemPricing",
     "UpdateProductPutResponse200VariantsItemPricingSchema",
     "UpdateProductPutResponse200VariantsItemPricingType",
     "UpdateProductResponse200",
+    "UpdateProductResponse200FiscalType0",
+    "UpdateProductResponse200FiscalType0Kind",
     "UpdateProductResponse200ImagesType0ItemType1",
     "UpdateProductResponse200Type",
     "UpdateProductResponse200VariantsItem",
     "UpdateProductResponse200VariantsItemAttributesType0",
+    "UpdateProductResponse200VariantsItemFiscalType0",
+    "UpdateProductResponse200VariantsItemFiscalType0Kind",
     "UpdateProductResponse200VariantsItemImagesType0ItemType1",
     "UpdateProductResponse200VariantsItemMetadataType0",
     "UpdateProductResponse200VariantsItemPricing",
@@ -3662,7 +5435,8 @@ __all__ = (
     "UpdateProductResponse200VariantsItemPricingType",
     "UpdateProductVariantBody",
     "UpdateProductVariantBodyAttributes",
-    "UpdateProductVariantBodyImagesItemType1",
+    "UpdateProductVariantBodyFiscalType0",
+    "UpdateProductVariantBodyFiscalType0Kind",
     "UpdateProductVariantBodyMetadata",
     "UpdateProductVariantBodyPricing",
     "UpdateProductVariantBodyPricingBillingFrequency",
@@ -3678,7 +5452,8 @@ __all__ = (
     "UpdateProductVariantBodyPricingUsageType",
     "UpdateProductVariantPutBody",
     "UpdateProductVariantPutBodyAttributes",
-    "UpdateProductVariantPutBodyImagesItemType1",
+    "UpdateProductVariantPutBodyFiscalType0",
+    "UpdateProductVariantPutBodyFiscalType0Kind",
     "UpdateProductVariantPutBodyMetadata",
     "UpdateProductVariantPutBodyPricing",
     "UpdateProductVariantPutBodyPricingBillingFrequency",
@@ -3694,6 +5469,8 @@ __all__ = (
     "UpdateProductVariantPutBodyPricingUsageType",
     "UpdateProductVariantPutResponse200",
     "UpdateProductVariantPutResponse200AttributesType0",
+    "UpdateProductVariantPutResponse200FiscalType0",
+    "UpdateProductVariantPutResponse200FiscalType0Kind",
     "UpdateProductVariantPutResponse200ImagesType0ItemType1",
     "UpdateProductVariantPutResponse200MetadataType0",
     "UpdateProductVariantPutResponse200Pricing",
@@ -3701,11 +5478,19 @@ __all__ = (
     "UpdateProductVariantPutResponse200PricingType",
     "UpdateProductVariantResponse200",
     "UpdateProductVariantResponse200AttributesType0",
+    "UpdateProductVariantResponse200FiscalType0",
+    "UpdateProductVariantResponse200FiscalType0Kind",
     "UpdateProductVariantResponse200ImagesType0ItemType1",
     "UpdateProductVariantResponse200MetadataType0",
     "UpdateProductVariantResponse200Pricing",
     "UpdateProductVariantResponse200PricingSchema",
     "UpdateProductVariantResponse200PricingType",
+    "UpdateSubAccountBody",
+    "UpdateSubAccountBodyPlatformFeeType0",
+    "UpdateSubAccountBodyPlatformFeeType0Type",
+    "UpdateSubAccountResponse200",
+    "UpdateSubAccountResponse200PlatformFeeType0",
+    "UpdateSubAccountResponse200PlatformFeeType0Type",
     "UpdateSubscriptionItemBody",
     "UpdateSubscriptionItemPutBody",
     "UpdateSubscriptionItemPutResponse200",
@@ -3736,6 +5521,8 @@ __all__ = (
     "UpdateWebhookEndpointBodyEventsItem",
     "UpdateWebhookEndpointBodyMetadata",
     "UpdateWebhookEndpointResponse200",
+    "UpdateWebhookEndpointResponse200CreatedByAppType0",
+    "UpdateWebhookEndpointResponse200DisabledReasonType0",
     "UpdateWebhookEndpointResponse200Links",
     "UpdateWebhookEndpointResponse200LinksAdditionalProperty",
     "UpdateWebhookEndpointResponse200Merchant",
@@ -3752,7 +5539,7 @@ __all__ = (
     "UtilsCorporateDocumentCheckResponse200Merchant",
     "UtilsCorporateDocumentCheckResponse200PartnersItem",
     "UtilsCorporateDocumentCheckResponse200SecondaryCnaesItem",
-    "UtilsCorporateDocumentCheckResponse200Type",
+    "UtilsCorporateDocumentCheckResponse200TypeType0",
     "UtilsMetadataResponse200",
     "UtilsMetadataResponse200Data",
     "UtilsPostcodeValidationResponse200",
@@ -3769,10 +5556,25 @@ __all__ = (
     "UtilsTypesOfRefundResponse200",
     "UtilsTypesOfRefundResponse200DataItem",
     "UtilsTypesOfWebhooksResponse200",
+    "UtilsTypesOfWebhooksResponse200DataItem",
     "ValidateCouponBody",
     "ValidateCouponResponse200",
     "ValidateCouponResponse200DiscountType0",
     "ValidateCouponResponse200DiscountType0Type",
+    "ValidateKycInviteCodeBody",
+    "ValidateKycInviteCodeBodyDocumentType",
+    "ValidateKycInviteCodeResponse200",
+    "ValidateKycInviteCodeResponse200ReasonType0",
+    "ValidateKycInviteCodeResponse200UnlocksItem",
+    "ViewKycOnboardingResponse200",
+    "ViewKycOnboardingResponse200LegalRepresentativeType0",
+    "ViewKycOnboardingResponse200Links",
+    "ViewKycOnboardingResponse200Onboarding",
+    "ViewKycOnboardingResponse200OnboardingChecklist",
+    "ViewKycOnboardingResponse200OnboardingOverview",
+    "ViewKycOnboardingResponse200StatusReasonType0",
+    "ViewKycOnboardingResponse200TeamManagersItem",
+    "ViewKycOnboardingResponse200TeamManagersItemRole",
     "WebhookEventPayload",
     "WebhookEventPayloadPayload",
     "WebhookEventPayloadPayloadObject",

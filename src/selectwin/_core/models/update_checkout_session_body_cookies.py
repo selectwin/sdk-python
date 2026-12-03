@@ -11,7 +11,7 @@ T = TypeVar("T", bound="UpdateCheckoutSessionBodyCookies")
 
 @_attrs_define
 class UpdateCheckoutSessionBodyCookies:
-    """ """
+    """Tracking cookies of the buyer, keyed by cookie name (`_fbp`, `_fbc`, `_ga`, `gclid`…), for pixel attribution."""
 
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

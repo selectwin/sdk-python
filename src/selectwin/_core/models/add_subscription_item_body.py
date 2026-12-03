@@ -4,6 +4,7 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar
 
 from attrs import define as _attrs_define
+from attrs import field as _attrs_field
 
 from ..types import UNSET, Unset
 
@@ -20,11 +21,13 @@ T = TypeVar("T", bound="AddSubscriptionItemBody")
 class AddSubscriptionItemBody:
     """
     Attributes:
-        variant_id (str): Public identifier (var_/prv_…)
-        quantity (int | Unset):  Default: 1.
-        description (str | Unset):
-        external_reference (str | Unset):
-        metadata (AddSubscriptionItemBodyMetadata | Unset):
+        variant_id (str): A recurring variant of your catalog — the price comes from it.
+        quantity (int | Unset): Quantity. Default: 1.
+        description (str | Unset): Your note on the item.
+        external_reference (str | Unset): Your own identifier for the item.
+        metadata (AddSubscriptionItemBodyMetadata | Unset): Free JSON object — at most 50 keys, keys up to 40
+            characters, each value up to 500 characters (its JSON, when not a string), the whole object up to 8192 bytes as
+            JSON.
     """
 
     variant_id: str
@@ -32,6 +35,7 @@ class AddSubscriptionItemBody:
     description: str | Unset = UNSET
     external_reference: str | Unset = UNSET
     metadata: AddSubscriptionItemBodyMetadata | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         variant_id = self.variant_id
@@ -47,7 +51,7 @@ class AddSubscriptionItemBody:
             metadata = self.metadata.to_dict()
 
         field_dict: dict[str, Any] = {}
-
+        field_dict.update(self.additional_properties)
         field_dict.update(
             {
                 "variantId": variant_id,
@@ -94,4 +98,21 @@ class AddSubscriptionItemBody:
             metadata=metadata,
         )
 
+        add_subscription_item_body.additional_properties = d
         return add_subscription_item_body
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

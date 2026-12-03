@@ -10,12 +10,13 @@ T = TypeVar("T", bound="ListCardsResponse200PageOffset")
 
 @_attrs_define
 class ListCardsResponse200PageOffset:
-    """
+    """The `offset` to request the first, previous, next and last pages.
+
     Attributes:
-        first (int):
-        prev (int):
-        next_ (int):
-        last (int):
+        first (int): Offset of the first page.
+        prev (int): Offset of the previous page (0 on the first page).
+        next_ (int): Offset of the next page (stays on this page when it is the last one).
+        last (int): Offset of the last page.
     """
 
     first: int

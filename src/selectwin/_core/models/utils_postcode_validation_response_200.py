@@ -23,16 +23,18 @@ T = TypeVar("T", bound="UtilsPostcodeValidationResponse200")
 class UtilsPostcodeValidationResponse200:
     """
     Attributes:
-        valid (bool):
-        postcode (str):
-        country (str):
-        street (None | str):
-        complement (None | str):
-        district (None | str):
-        city (None | str):
-        state (None | str):
-        address (None | UtilsPostcodeValidationResponse200AddressType0):
-        merchant (UtilsPostcodeValidationResponse200Merchant | Unset):
+        valid (bool): Whether the postal code is valid.
+        postcode (str): The postal code, digits only.
+        country (str): Country code.
+        street (None | str): Street name; `null` when not resolved.
+        complement (None | str): Complement of the street; `null` when not resolved.
+        district (None | str): District / neighbourhood; `null` when not resolved.
+        city (None | str): City; `null` when not resolved.
+        state (None | str): State (two-letter code); `null` when not resolved.
+        address (None | UtilsPostcodeValidationResponse200AddressType0): The same address, nested; `null` when the
+            lookup did not resolve.
+        merchant (UtilsPostcodeValidationResponse200Merchant | Unset): The account that owns the resource (the merchant
+            of record).
     """
 
     valid: bool

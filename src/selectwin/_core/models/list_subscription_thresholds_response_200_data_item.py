@@ -17,12 +17,13 @@ class ListSubscriptionThresholdsResponse200DataItem:
     """
     Attributes:
         id (str): Public identifier (sbt_…)
-        kind (ListSubscriptionThresholdsResponse200DataItemKind):
-        value (int):
-        enabled (bool):
-        item_id (None | str): Public identifier (sit_/item_…)
-        created_at (str):
-        updated_at (str):
+        kind (ListSubscriptionThresholdsResponse200DataItemKind): What is measured: `amount` (cents) or `quantity`
+            (units).
+        value (int): The threshold that triggers a charge.
+        enabled (bool): Whether the threshold is active.
+        item_id (None | str): The line item; `null` = the whole subscription.
+        created_at (str): When the resource was created (ISO 8601, UTC).
+        updated_at (str): When the resource was last updated (ISO 8601, UTC).
     """
 
     id: str

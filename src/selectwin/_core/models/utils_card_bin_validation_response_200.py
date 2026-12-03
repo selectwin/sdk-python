@@ -26,14 +26,17 @@ T = TypeVar("T", bound="UtilsCardBinValidationResponse200")
 class UtilsCardBinValidationResponse200:
     """
     Attributes:
-        valid (bool):
-        bin_ (str):
-        brand (str):
-        length (int):
-        luhn_valid (bool | None):
-        intel (None | UtilsCardBinValidationResponse200IntelType0):
-        merchant (UtilsCardBinValidationResponse200Merchant | Unset):
-        field_links (UtilsCardBinValidationResponse200Links | Unset):
+        valid (bool): Whether the BIN belongs to a known brand.
+        bin_ (str): The BIN (first digits) that was checked.
+        brand (str): Card brand detected (e.g. `visa`, `mastercard`).
+        length (int): Number of digits received.
+        luhn_valid (bool | None): Whether the whole number passes the Luhn check; `null` when only a BIN was sent.
+        intel (None | UtilsCardBinValidationResponse200IntelType0): Issuer registry data; `null` unless `lookup=true`
+            and the registry answered.
+        merchant (UtilsCardBinValidationResponse200Merchant | Unset): The account that owns the resource (the merchant
+            of record).
+        field_links (UtilsCardBinValidationResponse200Links | Unset): Links to related operations, keyed by action
+            (`self`, `create`, `update`, `delete`, `list`…).
     """
 
     valid: bool

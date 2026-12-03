@@ -16,11 +16,13 @@ T = TypeVar("T", bound="ListWebhookDispatchesResponse200Page")
 
 @_attrs_define
 class ListWebhookDispatchesResponse200Page:
-    """
+    """Paging cursors of the list.
+
     Attributes:
-        offset (ListWebhookDispatchesResponse200PageOffset):
-        current (int):
-        total (int):
+        offset (ListWebhookDispatchesResponse200PageOffset): The `offset` to request the first, previous, next and last
+            pages.
+        current (int): Current page number (1-based).
+        total (int): Total number of pages.
     """
 
     offset: ListWebhookDispatchesResponse200PageOffset

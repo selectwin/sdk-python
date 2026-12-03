@@ -9,13 +9,18 @@ from ...client import AuthenticatedClient, Client
 from ...models.delete_product_variant_response_200 import (
     DeleteProductVariantResponse200,
 )
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     product_id: str,
     variant_id: str,
+    *,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
+    if not isinstance(x_selectwin_account, Unset):
+        headers["X-Selectwin-Account"] = x_selectwin_account
 
     _kwargs: dict[str, Any] = {
         "method": "delete",
@@ -25,6 +30,7 @@ def _get_kwargs(
         ),
     }
 
+    _kwargs["headers"] = headers
     return _kwargs
 
 
@@ -58,12 +64,14 @@ def sync_detailed(
     variant_id: str,
     *,
     client: AuthenticatedClient | Client,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[DeleteProductVariantResponse200]:
     """Delete a product variant
 
     Args:
         product_id (str):
         variant_id (str):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -76,6 +84,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         product_id=product_id,
         variant_id=variant_id,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = client.get_httpx_client().request(
@@ -90,12 +99,14 @@ def sync(
     variant_id: str,
     *,
     client: AuthenticatedClient | Client,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> DeleteProductVariantResponse200 | None:
     """Delete a product variant
 
     Args:
         product_id (str):
         variant_id (str):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -109,6 +120,7 @@ def sync(
         product_id=product_id,
         variant_id=variant_id,
         client=client,
+        x_selectwin_account=x_selectwin_account,
     ).parsed
 
 
@@ -117,12 +129,14 @@ async def asyncio_detailed(
     variant_id: str,
     *,
     client: AuthenticatedClient | Client,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[DeleteProductVariantResponse200]:
     """Delete a product variant
 
     Args:
         product_id (str):
         variant_id (str):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -135,6 +149,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         product_id=product_id,
         variant_id=variant_id,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -147,12 +162,14 @@ async def asyncio(
     variant_id: str,
     *,
     client: AuthenticatedClient | Client,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> DeleteProductVariantResponse200 | None:
     """Delete a product variant
 
     Args:
         product_id (str):
         variant_id (str):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -167,5 +184,6 @@ async def asyncio(
             product_id=product_id,
             variant_id=variant_id,
             client=client,
+            x_selectwin_account=x_selectwin_account,
         )
     ).parsed

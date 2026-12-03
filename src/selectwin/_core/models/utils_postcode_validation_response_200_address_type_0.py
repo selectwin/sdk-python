@@ -10,14 +10,15 @@ T = TypeVar("T", bound="UtilsPostcodeValidationResponse200AddressType0")
 
 @_attrs_define
 class UtilsPostcodeValidationResponse200AddressType0:
-    """
+    """The address of the postal code.
+
     Attributes:
-        postcode (str):
-        street (None | str):
-        complement (None | str):
-        district (None | str):
-        city (str):
-        state (str):
+        postcode (str): Postal code, digits only.
+        street (None | str): Street name; `null` for a postal code that covers a whole city.
+        complement (None | str): Complement of the street (e.g. the side of the street).
+        district (None | str): District / neighbourhood.
+        city (str): City.
+        state (str): State (two-letter code).
     """
 
     postcode: str

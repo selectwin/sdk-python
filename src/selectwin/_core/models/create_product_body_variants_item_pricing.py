@@ -4,6 +4,7 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
+from attrs import field as _attrs_field
 
 from ..models.create_product_body_variants_item_pricing_billing_frequency import (
     CreateProductBodyVariantsItemPricingBillingFrequency,
@@ -45,31 +46,42 @@ T = TypeVar("T", bound="CreateProductBodyVariantsItemPricing")
 
 @_attrs_define
 class CreateProductBodyVariantsItemPricing:
-    """
+    """Price and billing model of the variant.
+
     Attributes:
-        unit_price (int | Unset):
-        old_price (int | Unset):
-        cost_per_item (int | Unset):
+        unit_price (int | Unset): Unit price, in cents (minimum 500 for `unit`; not used by `tiered`).
+        old_price (int | Unset): The price before a discount, in cents — shown struck through.
+        cost_per_item (int | Unset): Your cost per unit, in cents (for your margin reports).
         currency (str | Unset): ISO 4217 currency code Default: 'BRL'.
-        schema (CreateProductBodyVariantsItemPricingSchema | Unset):  Default:
+        schema (CreateProductBodyVariantsItemPricingSchema | Unset): How the price is computed: `unit` (price ×
+            quantity), `tiered` (by quantity tiers) or `package` (per block of units). Default:
             CreateProductBodyVariantsItemPricingSchema.UNIT.
-        type_ (CreateProductBodyVariantsItemPricingType | Unset):  Default:
-            CreateProductBodyVariantsItemPricingType.ONETIME.
-        days_trial (int | Unset):
-        billing_type (CreateProductBodyVariantsItemPricingBillingType | Unset):
-        billing_frequency (CreateProductBodyVariantsItemPricingBillingFrequency | Unset):
-        billing_frequency_count (int | Unset):
-        billing_exact_day (int | Unset):
-        cycles (int | None | Unset):
-        trial_interval (CreateProductBodyVariantsItemPricingTrialInterval | Unset):
-        trial_interval_count (int | Unset):
-        tiers_mode (CreateProductBodyVariantsItemPricingTiersMode | Unset):
-        tiers (list[CreateProductBodyVariantsItemPricingTiersItem] | Unset):
-        transform_quantity (CreateProductBodyVariantsItemPricingTransformQuantity | Unset):
-        usage_type (CreateProductBodyVariantsItemPricingUsageType | Unset):  Default:
-            CreateProductBodyVariantsItemPricingUsageType.LICENSED.
-        usage_aggregation (CreateProductBodyVariantsItemPricingUsageAggregation | Unset):
-        meter_event_name (str | Unset):
+        type_ (CreateProductBodyVariantsItemPricingType | Unset): `oneTime` (a sale) or `recurring` (a subscription
+            plan). Default: CreateProductBodyVariantsItemPricingType.ONETIME.
+        days_trial (int | Unset): Free-trial length of a recurring plan, in days.
+        billing_type (CreateProductBodyVariantsItemPricingBillingType | Unset): When a cycle is charged: `prepaid` (at
+            the start), `postpaid` (at the end) or `exactday` (on `billingExactDay`).
+        billing_frequency (CreateProductBodyVariantsItemPricingBillingFrequency | Unset): Billing interval unit.
+        billing_frequency_count (int | Unset): How many `billingFrequency` units per cycle.
+        billing_exact_day (int | Unset): Day of the month the cycle is charged (`billingType=exactday`).
+        cycles (int | None | Unset): Number of cycles before the subscription ends; `null` = until canceled.
+        trial_interval (CreateProductBodyVariantsItemPricingTrialInterval | Unset): Unit of the trial length.
+        trial_interval_count (int | Unset): Trial length, in `trialInterval` units.
+        tiers_mode (CreateProductBodyVariantsItemPricingTiersMode | Unset): `graduated`: each tier prices its own units;
+            `volume`: the tier reached prices all the units.
+        tiers (list[CreateProductBodyVariantsItemPricingTiersItem] | Unset): The price tiers (`schema=tiered`), in
+            ascending order of `upTo`.
+        transform_quantity (CreateProductBodyVariantsItemPricingTransformQuantity | Unset): For `schema=package`: how
+            many units make one block, and how a partial block is rounded.
+        usage_type (CreateProductBodyVariantsItemPricingUsageType | Unset): `licensed` (a fixed quantity) or `metered`
+            (charged by the usage you report). Default: CreateProductBodyVariantsItemPricingUsageType.LICENSED.
+        usage_aggregation (CreateProductBodyVariantsItemPricingUsageAggregation | Unset): How the usage records of a
+            cycle are aggregated: `sum`, `max`, `lastDuringPeriod` or `lastEver`.
+        meter_event_name (str | Unset): Name of the usage meter you report to (`metered` only).
+        renewal_shipping (bool | Unset): Recurring plans: charge the shipping quoted at the checkout on EVERY renewal
+            (default `true`).
+        renewal_method_discount (bool | Unset): Recurring plans: extend the payment-method discount of the checkout to
+            the renewals charged by the same method (default `false`).
     """
 
     unit_price: int | Unset = UNSET
@@ -104,6 +116,9 @@ class CreateProductBodyVariantsItemPricing:
         UNSET
     )
     meter_event_name: str | Unset = UNSET
+    renewal_shipping: bool | Unset = UNSET
+    renewal_method_discount: bool | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         unit_price = self.unit_price
@@ -173,8 +188,12 @@ class CreateProductBodyVariantsItemPricing:
 
         meter_event_name = self.meter_event_name
 
-        field_dict: dict[str, Any] = {}
+        renewal_shipping = self.renewal_shipping
 
+        renewal_method_discount = self.renewal_method_discount
+
+        field_dict: dict[str, Any] = {}
+        field_dict.update(self.additional_properties)
         field_dict.update({})
         if unit_price is not UNSET:
             field_dict["unitPrice"] = unit_price
@@ -216,6 +235,10 @@ class CreateProductBodyVariantsItemPricing:
             field_dict["usageAggregation"] = usage_aggregation
         if meter_event_name is not UNSET:
             field_dict["meterEventName"] = meter_event_name
+        if renewal_shipping is not UNSET:
+            field_dict["renewalShipping"] = renewal_shipping
+        if renewal_method_discount is not UNSET:
+            field_dict["renewalMethodDiscount"] = renewal_method_discount
 
         return field_dict
 
@@ -344,6 +367,10 @@ class CreateProductBodyVariantsItemPricing:
 
         meter_event_name = d.pop("meterEventName", UNSET)
 
+        renewal_shipping = d.pop("renewalShipping", UNSET)
+
+        renewal_method_discount = d.pop("renewalMethodDiscount", UNSET)
+
         create_product_body_variants_item_pricing = cls(
             unit_price=unit_price,
             old_price=old_price,
@@ -365,6 +392,25 @@ class CreateProductBodyVariantsItemPricing:
             usage_type=usage_type,
             usage_aggregation=usage_aggregation,
             meter_event_name=meter_event_name,
+            renewal_shipping=renewal_shipping,
+            renewal_method_discount=renewal_method_discount,
         )
 
+        create_product_body_variants_item_pricing.additional_properties = d
         return create_product_body_variants_item_pricing
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

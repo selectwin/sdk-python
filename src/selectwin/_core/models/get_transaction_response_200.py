@@ -19,6 +19,9 @@ if TYPE_CHECKING:
     from ..models.get_transaction_response_200_customer_type_0 import (
         GetTransactionResponse200CustomerType0,
     )
+    from ..models.get_transaction_response_200_delivery import (
+        GetTransactionResponse200Delivery,
+    )
     from ..models.get_transaction_response_200_discount_type_0 import (
         GetTransactionResponse200DiscountType0,
     )
@@ -37,6 +40,9 @@ if TYPE_CHECKING:
     from ..models.get_transaction_response_200_payment import (
         GetTransactionResponse200Payment,
     )
+    from ..models.get_transaction_response_200_payment_group_type_0 import (
+        GetTransactionResponse200PaymentGroupType0,
+    )
     from ..models.get_transaction_response_200_receivables_type_0_item import (
         GetTransactionResponse200ReceivablesType0Item,
     )
@@ -49,6 +55,9 @@ if TYPE_CHECKING:
     from ..models.get_transaction_response_200_timeline_item import (
         GetTransactionResponse200TimelineItem,
     )
+    from ..models.get_transaction_response_200_utm_type_0 import (
+        GetTransactionResponse200UtmType0,
+    )
 
 
 T = TypeVar("T", bound="GetTransactionResponse200")
@@ -59,36 +68,61 @@ class GetTransactionResponse200:
     """
     Attributes:
         id (str): Public identifier (tra_/trx_…)
-        custom_id (None | str):
-        amount (int):
-        original_amount (int):
-        fees (int):
-        net (int):
-        status (GetTransactionResponse200Status):
-        method (GetTransactionResponse200Method):
-        currency (str):
-        payment (GetTransactionResponse200Payment):
-        discount (GetTransactionResponse200DiscountType0 | None):
-        discounts (list[Any] | None):
-        customer (GetTransactionResponse200CustomerType0 | None):
-        billing (GetTransactionResponse200Billing):
-        external_reference (None | str):
-        shippable (bool):
-        spplited (bool):
-        items (list[GetTransactionResponse200ItemsType0Item] | None):
-        receivables (list[GetTransactionResponse200ReceivablesType0Item] | None):
-        splits (list[GetTransactionResponse200SplitsType0Item] | None):
-        refunds (list[GetTransactionResponse200RefundsType0Item] | None):
-        disputes (list[GetTransactionResponse200DisputesType0Item] | None):
-        timeline (list[GetTransactionResponse200TimelineItem]):
-        callback (GetTransactionResponse200CallbackType0 | None):
-        processing_time_ms (int | None):
-        updated_at (str):
-        created_at (str):
-        shipping (Any | Unset):
-        metadata (Any | Unset):
-        merchant (GetTransactionResponse200Merchant | Unset):
-        field_links (GetTransactionResponse200Links | Unset):
+        custom_id (None | str): Your custom id of the charge: prefix + base + suffix, as configured in
+            `/v1/companies/configs`; `null` on old charges.
+        amount (int): Amount charged, in cents (after discounts).
+        original_amount (int): Amount before discounts, in cents.
+        fees (int): Total fees withheld, in cents.
+        net (int): What you receive: `amount − fees`, in cents.
+        refunded_amount (int): How much of this charge was already refunded, in cents (the settled refunds).
+        refundable_amount (int): How much can still be refunded, in cents: the rest of `amount` while the charge is
+            `approved` (or `pre-authorized`), otherwise 0.
+        status (GetTransactionResponse200Status): Status of the charge. Creation is asynchronous: the outcome arrives by
+            webhook.
+        method (GetTransactionResponse200Method): Payment method.
+        currency (str): Currency (ISO 4217).
+        source (None | str): Where the sale came from: `direct` (the checkout page of your site), `link` (a payment
+            link), `api`, `checkout`, `subscription`, `upsell`, `platform-billing`, or the text your integration sent;
+            `null` when it was not recorded (old sales).
+        checkout_session_id (None | str): The checkout session the sale came from; `null` when it did not come from one.
+        payment_link_id (None | str): The payment link the sale came from; `null` when it did not come from one.
+        payment (GetTransactionResponse200Payment): How the charge is paid: the Pix code, the boleto, the card used, the
+            refusal.
+        discount (GetTransactionResponse200DiscountType0 | None): Discount applied to the charge; `null` when none.
+        discounts (list[Any] | None): The coupons applied; `null` when none.
+        customer (GetTransactionResponse200CustomerType0 | None): The buyer; `null` when none.
+        billing (GetTransactionResponse200Billing): Billing block.
+        external_reference (None | str): Your own identifier for the charge; `null` when none.
+        shippable (bool): Whether the sale has physical items to ship.
+        delivery (GetTransactionResponse200Delivery): The delivery of the sale, derived from `shippable` and the
+            tracking recorded in `shipping`. An approved sale of a physical item without tracking turns `late` after 5 days.
+        spplited (bool): Whether the charge was split with other accounts (see `splits`). The name keeps its historical
+            spelling.
+        items (list[GetTransactionResponse200ItemsType0Item] | None): Cart items; `null` when the charge had none.
+        receivables (list[GetTransactionResponse200ReceivablesType0Item] | None): The receivables of this charge, one
+            per installment and recipient; `null` when none yet.
+        splits (list[GetTransactionResponse200SplitsType0Item] | None): The shares of this charge routed to other
+            accounts; `null` when not split.
+        refunds (list[GetTransactionResponse200RefundsType0Item] | None): The refunds issued against this charge; `null`
+            when none.
+        disputes (list[GetTransactionResponse200DisputesType0Item] | None): The disputes of this charge; `null` when
+            none.
+        timeline (list[GetTransactionResponse200TimelineItem]): History of the charge (status changes and notes), oldest
+            first.
+        callback (GetTransactionResponse200CallbackType0 | None): Webhook override of this charge; `null` when none.
+        utm (GetTransactionResponse200UtmType0 | None): Marketing attribution of the sale; `null` when it has none.
+        processing_time_ms (int | None): Time from the creation to the first payment result, in milliseconds; `null`
+            until then.
+        updated_at (str): When the resource was last updated (ISO 8601, UTC).
+        created_at (str): When the resource was created (ISO 8601, UTC).
+        payment_group (GetTransactionResponse200PaymentGroupType0 | None | Unset): Combined payment: this charge is ONE
+            PART of an order paid with two cards or card + Pix. `null` = ordinary sale.
+        shipping (Any | None | Unset): Shipping snapshot, as sent; `null` when none.
+        metadata (Any | None | Unset): Your key-value metadata; `null` when none.
+        merchant (GetTransactionResponse200Merchant | Unset): The account that owns the resource (the merchant of
+            record).
+        field_links (GetTransactionResponse200Links | Unset): Links to related operations, keyed by action (`self`,
+            `create`, `update`, `delete`, `list`…).
     """
 
     id: str
@@ -97,9 +131,14 @@ class GetTransactionResponse200:
     original_amount: int
     fees: int
     net: int
+    refunded_amount: int
+    refundable_amount: int
     status: GetTransactionResponse200Status
     method: GetTransactionResponse200Method
     currency: str
+    source: None | str
+    checkout_session_id: None | str
+    payment_link_id: None | str
     payment: GetTransactionResponse200Payment
     discount: GetTransactionResponse200DiscountType0 | None
     discounts: list[Any] | None
@@ -107,6 +146,7 @@ class GetTransactionResponse200:
     billing: GetTransactionResponse200Billing
     external_reference: None | str
     shippable: bool
+    delivery: GetTransactionResponse200Delivery
     spplited: bool
     items: list[GetTransactionResponse200ItemsType0Item] | None
     receivables: list[GetTransactionResponse200ReceivablesType0Item] | None
@@ -115,11 +155,13 @@ class GetTransactionResponse200:
     disputes: list[GetTransactionResponse200DisputesType0Item] | None
     timeline: list[GetTransactionResponse200TimelineItem]
     callback: GetTransactionResponse200CallbackType0 | None
+    utm: GetTransactionResponse200UtmType0 | None
     processing_time_ms: int | None
     updated_at: str
     created_at: str
-    shipping: Any | Unset = UNSET
-    metadata: Any | Unset = UNSET
+    payment_group: GetTransactionResponse200PaymentGroupType0 | None | Unset = UNSET
+    shipping: Any | None | Unset = UNSET
+    metadata: Any | None | Unset = UNSET
     merchant: GetTransactionResponse200Merchant | Unset = UNSET
     field_links: GetTransactionResponse200Links | Unset = UNSET
 
@@ -132,6 +174,12 @@ class GetTransactionResponse200:
         )
         from ..models.get_transaction_response_200_discount_type_0 import (
             GetTransactionResponse200DiscountType0,
+        )
+        from ..models.get_transaction_response_200_payment_group_type_0 import (
+            GetTransactionResponse200PaymentGroupType0,
+        )
+        from ..models.get_transaction_response_200_utm_type_0 import (
+            GetTransactionResponse200UtmType0,
         )
 
         id = self.id
@@ -147,11 +195,24 @@ class GetTransactionResponse200:
 
         net = self.net
 
+        refunded_amount = self.refunded_amount
+
+        refundable_amount = self.refundable_amount
+
         status = self.status.value
 
         method = self.method.value
 
         currency = self.currency
+
+        source: None | str
+        source = self.source
+
+        checkout_session_id: None | str
+        checkout_session_id = self.checkout_session_id
+
+        payment_link_id: None | str
+        payment_link_id = self.payment_link_id
 
         payment = self.payment.to_dict()
 
@@ -180,6 +241,8 @@ class GetTransactionResponse200:
         external_reference = self.external_reference
 
         shippable = self.shippable
+
+        delivery = self.delivery.to_dict()
 
         spplited = self.spplited
 
@@ -244,6 +307,12 @@ class GetTransactionResponse200:
         else:
             callback = self.callback
 
+        utm: dict[str, Any] | None
+        if isinstance(self.utm, GetTransactionResponse200UtmType0):
+            utm = self.utm.to_dict()
+        else:
+            utm = self.utm
+
         processing_time_ms: int | None
         processing_time_ms = self.processing_time_ms
 
@@ -251,9 +320,25 @@ class GetTransactionResponse200:
 
         created_at = self.created_at
 
-        shipping = self.shipping
+        payment_group: dict[str, Any] | None | Unset
+        if isinstance(self.payment_group, Unset):
+            payment_group = UNSET
+        elif isinstance(self.payment_group, GetTransactionResponse200PaymentGroupType0):
+            payment_group = self.payment_group.to_dict()
+        else:
+            payment_group = self.payment_group
 
-        metadata = self.metadata
+        shipping: Any | None | Unset
+        if isinstance(self.shipping, Unset):
+            shipping = UNSET
+        else:
+            shipping = self.shipping
+
+        metadata: Any | None | Unset
+        if isinstance(self.metadata, Unset):
+            metadata = UNSET
+        else:
+            metadata = self.metadata
 
         merchant: dict[str, Any] | Unset = UNSET
         if not isinstance(self.merchant, Unset):
@@ -273,9 +358,14 @@ class GetTransactionResponse200:
                 "originalAmount": original_amount,
                 "fees": fees,
                 "net": net,
+                "refundedAmount": refunded_amount,
+                "refundableAmount": refundable_amount,
                 "status": status,
                 "method": method,
                 "currency": currency,
+                "source": source,
+                "checkoutSessionId": checkout_session_id,
+                "paymentLinkId": payment_link_id,
                 "payment": payment,
                 "discount": discount,
                 "discounts": discounts,
@@ -283,6 +373,7 @@ class GetTransactionResponse200:
                 "billing": billing,
                 "externalReference": external_reference,
                 "shippable": shippable,
+                "delivery": delivery,
                 "spplited": spplited,
                 "items": items,
                 "receivables": receivables,
@@ -291,11 +382,14 @@ class GetTransactionResponse200:
                 "disputes": disputes,
                 "timeline": timeline,
                 "callback": callback,
+                "utm": utm,
                 "processingTimeMs": processing_time_ms,
                 "updatedAt": updated_at,
                 "createdAt": created_at,
             }
         )
+        if payment_group is not UNSET:
+            field_dict["paymentGroup"] = payment_group
         if shipping is not UNSET:
             field_dict["shipping"] = shipping
         if metadata is not UNSET:
@@ -318,6 +412,9 @@ class GetTransactionResponse200:
         from ..models.get_transaction_response_200_customer_type_0 import (
             GetTransactionResponse200CustomerType0,
         )
+        from ..models.get_transaction_response_200_delivery import (
+            GetTransactionResponse200Delivery,
+        )
         from ..models.get_transaction_response_200_discount_type_0 import (
             GetTransactionResponse200DiscountType0,
         )
@@ -336,6 +433,9 @@ class GetTransactionResponse200:
         from ..models.get_transaction_response_200_payment import (
             GetTransactionResponse200Payment,
         )
+        from ..models.get_transaction_response_200_payment_group_type_0 import (
+            GetTransactionResponse200PaymentGroupType0,
+        )
         from ..models.get_transaction_response_200_receivables_type_0_item import (
             GetTransactionResponse200ReceivablesType0Item,
         )
@@ -347,6 +447,9 @@ class GetTransactionResponse200:
         )
         from ..models.get_transaction_response_200_timeline_item import (
             GetTransactionResponse200TimelineItem,
+        )
+        from ..models.get_transaction_response_200_utm_type_0 import (
+            GetTransactionResponse200UtmType0,
         )
 
         d = dict(src_dict)
@@ -367,11 +470,36 @@ class GetTransactionResponse200:
 
         net = d.pop("net")
 
+        refunded_amount = d.pop("refundedAmount")
+
+        refundable_amount = d.pop("refundableAmount")
+
         status = GetTransactionResponse200Status(d.pop("status"))
 
         method = GetTransactionResponse200Method(d.pop("method"))
 
         currency = d.pop("currency")
+
+        def _parse_source(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        source = _parse_source(d.pop("source"))
+
+        def _parse_checkout_session_id(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        checkout_session_id = _parse_checkout_session_id(d.pop("checkoutSessionId"))
+
+        def _parse_payment_link_id(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        payment_link_id = _parse_payment_link_id(d.pop("paymentLinkId"))
 
         payment = GetTransactionResponse200Payment.from_dict(d.pop("payment"))
 
@@ -434,6 +562,8 @@ class GetTransactionResponse200:
         external_reference = _parse_external_reference(d.pop("externalReference"))
 
         shippable = d.pop("shippable")
+
+        delivery = GetTransactionResponse200Delivery.from_dict(d.pop("delivery"))
 
         spplited = d.pop("spplited")
 
@@ -595,6 +725,21 @@ class GetTransactionResponse200:
 
         callback = _parse_callback(d.pop("callback"))
 
+        def _parse_utm(data: object) -> GetTransactionResponse200UtmType0 | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                utm_type_0 = GetTransactionResponse200UtmType0.from_dict(data)
+
+                return utm_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(GetTransactionResponse200UtmType0 | None, data)
+
+        utm = _parse_utm(d.pop("utm"))
+
         def _parse_processing_time_ms(data: object) -> int | None:
             if data is None:
                 return data
@@ -606,9 +751,44 @@ class GetTransactionResponse200:
 
         created_at = d.pop("createdAt")
 
-        shipping = d.pop("shipping", UNSET)
+        def _parse_payment_group(
+            data: object,
+        ) -> GetTransactionResponse200PaymentGroupType0 | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                payment_group_type_0 = (
+                    GetTransactionResponse200PaymentGroupType0.from_dict(data)
+                )
 
-        metadata = d.pop("metadata", UNSET)
+                return payment_group_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(GetTransactionResponse200PaymentGroupType0 | None | Unset, data)
+
+        payment_group = _parse_payment_group(d.pop("paymentGroup", UNSET))
+
+        def _parse_shipping(data: object) -> Any | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Any | None | Unset, data)
+
+        shipping = _parse_shipping(d.pop("shipping", UNSET))
+
+        def _parse_metadata(data: object) -> Any | None | Unset:
+            if data is None:
+                return data
+            if isinstance(data, Unset):
+                return data
+            return cast(Any | None | Unset, data)
+
+        metadata = _parse_metadata(d.pop("metadata", UNSET))
 
         _merchant = d.pop("merchant", UNSET)
         merchant: GetTransactionResponse200Merchant | Unset
@@ -631,9 +811,14 @@ class GetTransactionResponse200:
             original_amount=original_amount,
             fees=fees,
             net=net,
+            refunded_amount=refunded_amount,
+            refundable_amount=refundable_amount,
             status=status,
             method=method,
             currency=currency,
+            source=source,
+            checkout_session_id=checkout_session_id,
+            payment_link_id=payment_link_id,
             payment=payment,
             discount=discount,
             discounts=discounts,
@@ -641,6 +826,7 @@ class GetTransactionResponse200:
             billing=billing,
             external_reference=external_reference,
             shippable=shippable,
+            delivery=delivery,
             spplited=spplited,
             items=items,
             receivables=receivables,
@@ -649,9 +835,11 @@ class GetTransactionResponse200:
             disputes=disputes,
             timeline=timeline,
             callback=callback,
+            utm=utm,
             processing_time_ms=processing_time_ms,
             updated_at=updated_at,
             created_at=created_at,
+            payment_group=payment_group,
             shipping=shipping,
             metadata=metadata,
             merchant=merchant,

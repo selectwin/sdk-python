@@ -12,8 +12,8 @@ T = TypeVar("T", bound="SubmitTransactionDisputeResponse200CallbackType0")
 class SubmitTransactionDisputeResponse200CallbackType0:
     """
     Attributes:
-        webhook_url (None | str):
-        active (bool | None):
+        webhook_url (None | str): URL that receives the webhooks of this charge.
+        active (bool | None): Whether the override is active.
     """
 
     webhook_url: None | str

@@ -12,10 +12,10 @@ T = TypeVar("T", bound="GetTransactionResponse200TimelineItem")
 class GetTransactionResponse200TimelineItem:
     """
     Attributes:
-        id (None | str):
-        message (None | str):
-        details (None | str):
-        type_ (None | str):
+        id (None | str): Entry id.
+        message (None | str): What happened.
+        details (None | str): Details of the entry.
+        type_ (None | str): Kind of entry.
         updated_at (None | str):
         created_at (None | str):
     """

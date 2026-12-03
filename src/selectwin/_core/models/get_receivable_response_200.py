@@ -22,31 +22,36 @@ class GetReceivableResponse200:
     """
     Attributes:
         id (str): Public identifier (rec_…)
-        transaction_id (None | str): Public identifier (tra_/trx_…)
-        recipient (None | str):
-        split (None | str):
-        status (str):
-        amount (int):
-        gross_amount (int):
-        antecipation_fee (float | None):
-        installment_number (int | None):
-        currency (str):
-        description (None | str):
-        authorization_code (None | str):
-        liable (bool | None):
-        released (bool | None):
-        expected_on (None | str):
-        paid_at (None | str):
-        refunded_at (None | str):
-        canceled_at (None | str):
-        charged_back_at (None | str):
-        disputed_at (None | str):
-        fraud_cheking_at (None | str):
-        charge_processing_fee (bool | None):
-        created_at (str):
-        updated_at (str):
-        merchant (GetReceivableResponse200Merchant | Unset):
-        field_links (GetReceivableResponse200Links | Unset):
+        transaction_id (None | str): The charge the receivable comes from.
+        recipient (None | str): The account that receives it (`bus_…`).
+        split (None | str): The split it comes from; `null` when it is the seller's own.
+        status (str): Status: `pending` (waiting for the release date), `paid` (released to the balance), `canceled`,
+            `refunded`, `chargeback`…
+        amount (int): Net amount, in cents (what reaches the balance).
+        gross_amount (int): Gross amount, in cents (before fees).
+        antecipation_fee (float | None): Fee charged to anticipate it, in cents; `null` when not anticipated. The name
+            keeps its historical spelling.
+        installment_number (int | None): Installment of the charge it belongs to; `null` for a single payment.
+        currency (str): Currency (ISO 4217).
+        description (None | str): Description; `null` when none.
+        authorization_code (None | str): Authorization code of the charge; `null` for Pix/boleto.
+        liable (bool | None): Whether the recipient bears the chargebacks of it.
+        released (bool | None): Whether it was released to the available balance.
+        expected_on (None | str): Expected release date.
+        paid_at (None | str): When it was released to the balance; `null` until then.
+        refunded_at (None | str): When it was refunded; `null` when it was not.
+        canceled_at (None | str): When it was canceled; `null` when it was not.
+        charged_back_at (None | str): When it was charged back; `null` when it was not.
+        disputed_at (None | str): When it entered a dispute; `null` when it did not.
+        fraud_cheking_at (None | str): When it was held for fraud review; `null` when it was not. The name keeps its
+            historical spelling.
+        charge_processing_fee (bool | None): Whether the recipient pays the processing fee of it.
+        created_at (str): When the resource was created (ISO 8601, UTC).
+        updated_at (str): When the resource was last updated (ISO 8601, UTC).
+        merchant (GetReceivableResponse200Merchant | Unset): The account that owns the resource (the merchant of
+            record).
+        field_links (GetReceivableResponse200Links | Unset): Links to related operations, keyed by action (`self`,
+            `create`, `update`, `delete`, `list`…).
     """
 
     id: str

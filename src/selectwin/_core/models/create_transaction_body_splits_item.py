@@ -4,6 +4,7 @@ from collections.abc import Mapping
 from typing import Any, TypeVar
 
 from attrs import define as _attrs_define
+from attrs import field as _attrs_field
 
 from ..models.create_transaction_body_splits_item_type import (
     CreateTransactionBodySplitsItemType,
@@ -15,13 +16,14 @@ T = TypeVar("T", bound="CreateTransactionBodySplitsItem")
 
 @_attrs_define
 class CreateTransactionBodySplitsItem:
-    """
+    """A share of this charge routed to another account: `recipientId` + `amountCents`, or `recipient` + `type` + `value`.
+
     Attributes:
-        recipient_id (str | Unset): Public identifier (prefix_value)
-        recipient (str | Unset): Public identifier (prefix_value)
-        amount_cents (int | Unset):
-        type_ (CreateTransactionBodySplitsItemType | Unset):
-        value (float | Unset):
+        recipient_id (str | Unset): The account that receives this share (`bus_…`).
+        recipient (str | Unset): Alias of `recipientId`.
+        amount_cents (int | Unset): A fixed share, in cents.
+        type_ (CreateTransactionBodySplitsItemType | Unset): `percentage` or `flat` (with `value`).
+        value (float | Unset): The percentage (0–100) or the flat amount in reais, per `type`.
     """
 
     recipient_id: str | Unset = UNSET
@@ -29,6 +31,7 @@ class CreateTransactionBodySplitsItem:
     amount_cents: int | Unset = UNSET
     type_: CreateTransactionBodySplitsItemType | Unset = UNSET
     value: float | Unset = UNSET
+    additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         recipient_id = self.recipient_id
@@ -44,7 +47,7 @@ class CreateTransactionBodySplitsItem:
         value = self.value
 
         field_dict: dict[str, Any] = {}
-
+        field_dict.update(self.additional_properties)
         field_dict.update({})
         if recipient_id is not UNSET:
             field_dict["recipientId"] = recipient_id
@@ -85,4 +88,21 @@ class CreateTransactionBodySplitsItem:
             value=value,
         )
 
+        create_transaction_body_splits_item.additional_properties = d
         return create_transaction_body_splits_item
+
+    @property
+    def additional_keys(self) -> list[str]:
+        return list(self.additional_properties.keys())
+
+    def __getitem__(self, key: str) -> Any:
+        return self.additional_properties[key]
+
+    def __setitem__(self, key: str, value: Any) -> None:
+        self.additional_properties[key] = value
+
+    def __delitem__(self, key: str) -> None:
+        del self.additional_properties[key]
+
+    def __contains__(self, key: str) -> bool:
+        return key in self.additional_properties

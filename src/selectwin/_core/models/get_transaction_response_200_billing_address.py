@@ -10,25 +10,26 @@ T = TypeVar("T", bound="GetTransactionResponse200BillingAddress")
 
 @_attrs_define
 class GetTransactionResponse200BillingAddress:
-    """
+    """The payer address.
+
     Attributes:
-        id (None | str):
-        owner_id (None | str):
-        owner_type (None | str):
-        street (None | str):
-        number (None | str):
-        complement (None | str):
-        district (None | str):
-        city (None | str):
-        state (None | str):
-        postcode (None | str):
-        country (None | str):
-        latitude (float | None | str):
-        longitude (float | None | str):
-        line (None | str):
-        line1 (None | str):
-        line2 (None | str):
-        line3 (None | str):
+        id (None | str): Address id; `null` when the address was not saved.
+        owner_id (None | str): Public id of the owner of the address.
+        owner_type (None | str): Who owns the address (`customer`, `company`…).
+        street (None | str): Street name.
+        number (None | str): Street number.
+        complement (None | str): Address line 2 (apartment, suite, block…).
+        district (None | str): District / neighbourhood.
+        city (None | str): City.
+        state (None | str): State (two-letter code).
+        postcode (None | str): Postal code (CEP), digits only.
+        country (None | str): Country code (ISO 3166-1).
+        latitude (float | None | str): Latitude; `null` when unknown.
+        longitude (float | None | str): Longitude; `null` when unknown.
+        line (None | str): The whole address in one line.
+        line1 (None | str): First line: street and number.
+        line2 (None | str): Second line: district.
+        line3 (None | str): Third line: city, state and postal code.
         updated_at (None | str):
         created_at (None | str):
     """

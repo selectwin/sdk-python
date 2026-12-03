@@ -13,12 +13,12 @@ class ListSubscriptionUsageResponse200DataItem:
     """
     Attributes:
         id (str): Public identifier (usg_…)
-        item_id (None | str): Public identifier (sit_/item_…)
-        meter_event_name (None | str):
-        quantity (int):
-        action (str):
-        occurred_at (str):
-        created_at (str):
+        item_id (None | str): The line item the usage was recorded on.
+        meter_event_name (None | str): Name of the meter of the item.
+        quantity (int): The usage recorded.
+        action (str): `increment` or `set`.
+        occurred_at (str): When the usage happened.
+        created_at (str): When the resource was created (ISO 8601, UTC).
     """
 
     id: str

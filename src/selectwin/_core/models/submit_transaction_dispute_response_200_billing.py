@@ -16,9 +16,10 @@ T = TypeVar("T", bound="SubmitTransactionDisputeResponse200Billing")
 
 @_attrs_define
 class SubmitTransactionDisputeResponse200Billing:
-    """
+    """Billing block.
+
     Attributes:
-        address (SubmitTransactionDisputeResponse200BillingAddress):
+        address (SubmitTransactionDisputeResponse200BillingAddress): The payer address.
     """
 
     address: SubmitTransactionDisputeResponse200BillingAddress

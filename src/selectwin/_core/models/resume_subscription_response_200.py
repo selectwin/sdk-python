@@ -17,6 +17,9 @@ if TYPE_CHECKING:
     from ..models.resume_subscription_response_200_callback_type_0 import (
         ResumeSubscriptionResponse200CallbackType0,
     )
+    from ..models.resume_subscription_response_200_cancellation_type_0 import (
+        ResumeSubscriptionResponse200CancellationType0,
+    )
     from ..models.resume_subscription_response_200_current_cycle_type_0 import (
         ResumeSubscriptionResponse200CurrentCycleType0,
     )
@@ -41,6 +44,9 @@ if TYPE_CHECKING:
     from ..models.resume_subscription_response_200_metadata_type_0 import (
         ResumeSubscriptionResponse200MetadataType0,
     )
+    from ..models.resume_subscription_response_200_renewal_terms_type_0 import (
+        ResumeSubscriptionResponse200RenewalTermsType0,
+    )
     from ..models.resume_subscription_response_200_shipping_type_0 import (
         ResumeSubscriptionResponse200ShippingType0,
     )
@@ -57,28 +63,41 @@ class ResumeSubscriptionResponse200:
     """
     Attributes:
         id (str): Public identifier (subs_/sub_…)
-        status (ResumeSubscriptionResponse200Status):
-        currency (None | str):
-        method (None | str):
-        type_ (None | str):
-        current_cycle (None | ResumeSubscriptionResponse200CurrentCycleType0):
-        customer (ResumeSubscriptionResponse200Customer):
-        billing (ResumeSubscriptionResponse200Billing):
-        discount (None | ResumeSubscriptionResponse200DiscountType0):
-        discounts (list[Any] | None):
-        shippable (bool):
-        shipping (None | ResumeSubscriptionResponse200ShippingType0):
-        spplited (bool):
-        splits (list[ResumeSubscriptionResponse200SplitsType0Item] | None):
-        items (list[ResumeSubscriptionResponse200ItemsItem]):
-        callback (None | ResumeSubscriptionResponse200CallbackType0):
-        geolocation (None | ResumeSubscriptionResponse200GeolocationType0):
-        external_reference (None | str):
-        metadata (None | ResumeSubscriptionResponse200MetadataType0):
-        updated_at (str):
-        created_at (str):
-        merchant (ResumeSubscriptionResponse200Merchant | Unset):
-        field_links (ResumeSubscriptionResponse200Links | Unset):
+        status (ResumeSubscriptionResponse200Status): Status: `active`, `trialing`, `pending`, `paused`, `pastdue`,
+            `unpaid` or `canceled`.
+        currency (None | str): Currency (ISO 4217).
+        method (None | str): How the cycles are charged: `credit`, `pix` or `billet`.
+        type_ (None | str): Subscription type: `prepaid` (each period is charged at its start) or `postpaid` (each
+            period is charged at its end); old subscriptions may show `exactday`.
+        current_cycle (None | ResumeSubscriptionResponse200CurrentCycleType0): The current billing cycle; `null` when
+            there is none.
+        customer (ResumeSubscriptionResponse200Customer): The buyer.
+        billing (ResumeSubscriptionResponse200Billing): Billing schedule and payer address.
+        canceled_at (None | str): When the subscription was terminated; `null` while it is alive.
+        cancellation (None | ResumeSubscriptionResponse200CancellationType0): Why it was canceled; `null` while nobody
+            asked to cancel it.
+        discount (None | ResumeSubscriptionResponse200DiscountType0): Discount applied; `null` when none.
+        discounts (list[Any] | None): The coupons applied; `null` when none.
+        renewal_terms (None | ResumeSubscriptionResponse200RenewalTermsType0): What each renewal charges besides the
+            items, frozen at creation; `null` = nothing frozen (renewals charge items minus coupons).
+        shippable (bool): Whether the subscription has physical items to ship.
+        shipping (None | ResumeSubscriptionResponse200ShippingType0): Shipping snapshot, as sent; `null` when none.
+        spplited (bool): Whether the cycle charges are split with other accounts (see `splits`). The name keeps its
+            historical spelling.
+        splits (list[ResumeSubscriptionResponse200SplitsType0Item] | None): Revenue shares of every cycle charge; `null`
+            when none.
+        items (list[ResumeSubscriptionResponse200ItemsItem]): The line items.
+        callback (None | ResumeSubscriptionResponse200CallbackType0): Webhook override; `null` when none.
+        geolocation (None | ResumeSubscriptionResponse200GeolocationType0): Device and location signals of the buyer, as
+            sent; `null` when none.
+        external_reference (None | str): Your own identifier for the subscription; `null` when none.
+        metadata (None | ResumeSubscriptionResponse200MetadataType0): Your key-value metadata; `null` when none.
+        updated_at (str): When the resource was last updated (ISO 8601, UTC).
+        created_at (str): When the resource was created (ISO 8601, UTC).
+        merchant (ResumeSubscriptionResponse200Merchant | Unset): The account that owns the resource (the merchant of
+            record).
+        field_links (ResumeSubscriptionResponse200Links | Unset): Links to related operations, keyed by action (`self`,
+            `create`, `update`, `delete`, `list`…).
     """
 
     id: str
@@ -89,8 +108,11 @@ class ResumeSubscriptionResponse200:
     current_cycle: None | ResumeSubscriptionResponse200CurrentCycleType0
     customer: ResumeSubscriptionResponse200Customer
     billing: ResumeSubscriptionResponse200Billing
+    canceled_at: None | str
+    cancellation: None | ResumeSubscriptionResponse200CancellationType0
     discount: None | ResumeSubscriptionResponse200DiscountType0
     discounts: list[Any] | None
+    renewal_terms: None | ResumeSubscriptionResponse200RenewalTermsType0
     shippable: bool
     shipping: None | ResumeSubscriptionResponse200ShippingType0
     spplited: bool
@@ -109,6 +131,9 @@ class ResumeSubscriptionResponse200:
         from ..models.resume_subscription_response_200_callback_type_0 import (
             ResumeSubscriptionResponse200CallbackType0,
         )
+        from ..models.resume_subscription_response_200_cancellation_type_0 import (
+            ResumeSubscriptionResponse200CancellationType0,
+        )
         from ..models.resume_subscription_response_200_current_cycle_type_0 import (
             ResumeSubscriptionResponse200CurrentCycleType0,
         )
@@ -120,6 +145,9 @@ class ResumeSubscriptionResponse200:
         )
         from ..models.resume_subscription_response_200_metadata_type_0 import (
             ResumeSubscriptionResponse200MetadataType0,
+        )
+        from ..models.resume_subscription_response_200_renewal_terms_type_0 import (
+            ResumeSubscriptionResponse200RenewalTermsType0,
         )
         from ..models.resume_subscription_response_200_shipping_type_0 import (
             ResumeSubscriptionResponse200ShippingType0,
@@ -150,6 +178,17 @@ class ResumeSubscriptionResponse200:
 
         billing = self.billing.to_dict()
 
+        canceled_at: None | str
+        canceled_at = self.canceled_at
+
+        cancellation: dict[str, Any] | None
+        if isinstance(
+            self.cancellation, ResumeSubscriptionResponse200CancellationType0
+        ):
+            cancellation = self.cancellation.to_dict()
+        else:
+            cancellation = self.cancellation
+
         discount: dict[str, Any] | None
         if isinstance(self.discount, ResumeSubscriptionResponse200DiscountType0):
             discount = self.discount.to_dict()
@@ -162,6 +201,14 @@ class ResumeSubscriptionResponse200:
 
         else:
             discounts = self.discounts
+
+        renewal_terms: dict[str, Any] | None
+        if isinstance(
+            self.renewal_terms, ResumeSubscriptionResponse200RenewalTermsType0
+        ):
+            renewal_terms = self.renewal_terms.to_dict()
+        else:
+            renewal_terms = self.renewal_terms
 
         shippable = self.shippable
 
@@ -233,8 +280,11 @@ class ResumeSubscriptionResponse200:
                 "currentCycle": current_cycle,
                 "customer": customer,
                 "billing": billing,
+                "canceledAt": canceled_at,
+                "cancellation": cancellation,
                 "discount": discount,
                 "discounts": discounts,
+                "renewalTerms": renewal_terms,
                 "shippable": shippable,
                 "shipping": shipping,
                 "spplited": spplited,
@@ -263,6 +313,9 @@ class ResumeSubscriptionResponse200:
         from ..models.resume_subscription_response_200_callback_type_0 import (
             ResumeSubscriptionResponse200CallbackType0,
         )
+        from ..models.resume_subscription_response_200_cancellation_type_0 import (
+            ResumeSubscriptionResponse200CancellationType0,
+        )
         from ..models.resume_subscription_response_200_current_cycle_type_0 import (
             ResumeSubscriptionResponse200CurrentCycleType0,
         )
@@ -286,6 +339,9 @@ class ResumeSubscriptionResponse200:
         )
         from ..models.resume_subscription_response_200_metadata_type_0 import (
             ResumeSubscriptionResponse200MetadataType0,
+        )
+        from ..models.resume_subscription_response_200_renewal_terms_type_0 import (
+            ResumeSubscriptionResponse200RenewalTermsType0,
         )
         from ..models.resume_subscription_response_200_shipping_type_0 import (
             ResumeSubscriptionResponse200ShippingType0,
@@ -343,6 +399,32 @@ class ResumeSubscriptionResponse200:
 
         billing = ResumeSubscriptionResponse200Billing.from_dict(d.pop("billing"))
 
+        def _parse_canceled_at(data: object) -> None | str:
+            if data is None:
+                return data
+            return cast(None | str, data)
+
+        canceled_at = _parse_canceled_at(d.pop("canceledAt"))
+
+        def _parse_cancellation(
+            data: object,
+        ) -> None | ResumeSubscriptionResponse200CancellationType0:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                cancellation_type_0 = (
+                    ResumeSubscriptionResponse200CancellationType0.from_dict(data)
+                )
+
+                return cancellation_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | ResumeSubscriptionResponse200CancellationType0, data)
+
+        cancellation = _parse_cancellation(d.pop("cancellation"))
+
         def _parse_discount(
             data: object,
         ) -> None | ResumeSubscriptionResponse200DiscountType0:
@@ -376,6 +458,25 @@ class ResumeSubscriptionResponse200:
             return cast(list[Any] | None, data)
 
         discounts = _parse_discounts(d.pop("discounts"))
+
+        def _parse_renewal_terms(
+            data: object,
+        ) -> None | ResumeSubscriptionResponse200RenewalTermsType0:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, dict):
+                    raise TypeError()
+                renewal_terms_type_0 = (
+                    ResumeSubscriptionResponse200RenewalTermsType0.from_dict(data)
+                )
+
+                return renewal_terms_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(None | ResumeSubscriptionResponse200RenewalTermsType0, data)
+
+        renewal_terms = _parse_renewal_terms(d.pop("renewalTerms"))
 
         shippable = d.pop("shippable")
 
@@ -526,8 +627,11 @@ class ResumeSubscriptionResponse200:
             current_cycle=current_cycle,
             customer=customer,
             billing=billing,
+            canceled_at=canceled_at,
+            cancellation=cancellation,
             discount=discount,
             discounts=discounts,
+            renewal_terms=renewal_terms,
             shippable=shippable,
             shipping=shipping,
             spplited=spplited,

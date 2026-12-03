@@ -7,13 +7,18 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.get_subscription_item_response_200 import GetSubscriptionItemResponse200
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     subscription_id: str,
     item_id: str,
+    *,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
+    if not isinstance(x_selectwin_account, Unset):
+        headers["X-Selectwin-Account"] = x_selectwin_account
 
     _kwargs: dict[str, Any] = {
         "method": "get",
@@ -23,6 +28,7 @@ def _get_kwargs(
         ),
     }
 
+    _kwargs["headers"] = headers
     return _kwargs
 
 
@@ -56,12 +62,14 @@ def sync_detailed(
     item_id: str,
     *,
     client: AuthenticatedClient | Client,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[GetSubscriptionItemResponse200]:
     """Retrieve a line item
 
     Args:
         subscription_id (str):
         item_id (str):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -74,6 +82,7 @@ def sync_detailed(
     kwargs = _get_kwargs(
         subscription_id=subscription_id,
         item_id=item_id,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = client.get_httpx_client().request(
@@ -88,12 +97,14 @@ def sync(
     item_id: str,
     *,
     client: AuthenticatedClient | Client,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> GetSubscriptionItemResponse200 | None:
     """Retrieve a line item
 
     Args:
         subscription_id (str):
         item_id (str):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -107,6 +118,7 @@ def sync(
         subscription_id=subscription_id,
         item_id=item_id,
         client=client,
+        x_selectwin_account=x_selectwin_account,
     ).parsed
 
 
@@ -115,12 +127,14 @@ async def asyncio_detailed(
     item_id: str,
     *,
     client: AuthenticatedClient | Client,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[GetSubscriptionItemResponse200]:
     """Retrieve a line item
 
     Args:
         subscription_id (str):
         item_id (str):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -133,6 +147,7 @@ async def asyncio_detailed(
     kwargs = _get_kwargs(
         subscription_id=subscription_id,
         item_id=item_id,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -145,12 +160,14 @@ async def asyncio(
     item_id: str,
     *,
     client: AuthenticatedClient | Client,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> GetSubscriptionItemResponse200 | None:
     """Retrieve a line item
 
     Args:
         subscription_id (str):
         item_id (str):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -165,5 +182,6 @@ async def asyncio(
             subscription_id=subscription_id,
             item_id=item_id,
             client=client,
+            x_selectwin_account=x_selectwin_account,
         )
     ).parsed

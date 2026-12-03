@@ -18,13 +18,14 @@ T = TypeVar("T", bound="GetSubscriptionCycleUsageResponse200")
 class GetSubscriptionCycleUsageResponse200:
     """
     Attributes:
-        cycle_id (str): Public identifier (scy_/cycle_…)
-        window_start (None | str):
-        window_end (None | str):
-        billed_amount (float | None):
-        currency (None | str):
-        aggregated_by_item (list[GetSubscriptionCycleUsageResponse200AggregatedByItemItem]):
-        total_usage_amount (float):
+        cycle_id (str): The cycle.
+        window_start (None | str): Start of the usage window.
+        window_end (None | str): End of the usage window.
+        billed_amount (float | None): What the cycle was charged, in cents; `null` until charged.
+        currency (None | str): Currency (ISO 4217).
+        aggregated_by_item (list[GetSubscriptionCycleUsageResponse200AggregatedByItemItem]): Usage and amount per line
+            item.
+        total_usage_amount (float): Sum of the usage amounts of the cycle, in cents.
     """
 
     cycle_id: str

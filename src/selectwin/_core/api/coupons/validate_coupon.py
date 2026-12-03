@@ -7,14 +7,17 @@ from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.validate_coupon_body import ValidateCouponBody
 from ...models.validate_coupon_response_200 import ValidateCouponResponse200
-from ...types import Response
+from ...types import UNSET, Response, Unset
 
 
 def _get_kwargs(
     *,
     body: ValidateCouponBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> dict[str, Any]:
     headers: dict[str, Any] = {}
+    if not isinstance(x_selectwin_account, Unset):
+        headers["X-Selectwin-Account"] = x_selectwin_account
 
     _kwargs: dict[str, Any] = {
         "method": "post",
@@ -58,10 +61,12 @@ def sync_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: ValidateCouponBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[ValidateCouponResponse200]:
     """Validate a coupon against a cart (preview the discount)
 
     Args:
+        x_selectwin_account (str | Unset):
         body (ValidateCouponBody):
 
     Raises:
@@ -74,6 +79,7 @@ def sync_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = client.get_httpx_client().request(
@@ -87,10 +93,12 @@ def sync(
     *,
     client: AuthenticatedClient | Client,
     body: ValidateCouponBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> ValidateCouponResponse200 | None:
     """Validate a coupon against a cart (preview the discount)
 
     Args:
+        x_selectwin_account (str | Unset):
         body (ValidateCouponBody):
 
     Raises:
@@ -104,6 +112,7 @@ def sync(
     return sync_detailed(
         client=client,
         body=body,
+        x_selectwin_account=x_selectwin_account,
     ).parsed
 
 
@@ -111,10 +120,12 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient | Client,
     body: ValidateCouponBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[ValidateCouponResponse200]:
     """Validate a coupon against a cart (preview the discount)
 
     Args:
+        x_selectwin_account (str | Unset):
         body (ValidateCouponBody):
 
     Raises:
@@ -127,6 +138,7 @@ async def asyncio_detailed(
 
     kwargs = _get_kwargs(
         body=body,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -138,10 +150,12 @@ async def asyncio(
     *,
     client: AuthenticatedClient | Client,
     body: ValidateCouponBody,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> ValidateCouponResponse200 | None:
     """Validate a coupon against a cart (preview the discount)
 
     Args:
+        x_selectwin_account (str | Unset):
         body (ValidateCouponBody):
 
     Raises:
@@ -156,5 +170,6 @@ async def asyncio(
         await asyncio_detailed(
             client=client,
             body=body,
+            x_selectwin_account=x_selectwin_account,
         )
     ).parsed

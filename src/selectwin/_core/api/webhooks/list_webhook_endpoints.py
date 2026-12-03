@@ -25,7 +25,11 @@ def _get_kwargs(
     name: str | Unset = UNSET,
     endpoint: str | Unset = UNSET,
     status: str | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
+    if not isinstance(x_selectwin_account, Unset):
+        headers["X-Selectwin-Account"] = x_selectwin_account
 
     params: dict[str, Any] = {}
 
@@ -78,6 +82,7 @@ def _get_kwargs(
         "params": params,
     }
 
+    _kwargs["headers"] = headers
     return _kwargs
 
 
@@ -120,6 +125,7 @@ def sync_detailed(
     name: str | Unset = UNSET,
     endpoint: str | Unset = UNSET,
     status: str | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[ListWebhookEndpointsResponse200]:
     """List webhook endpoints
 
@@ -135,6 +141,7 @@ def sync_detailed(
         name (str | Unset):
         endpoint (str | Unset):
         status (str | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -156,6 +163,7 @@ def sync_detailed(
         name=name,
         endpoint=endpoint,
         status=status,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = client.get_httpx_client().request(
@@ -179,6 +187,7 @@ def sync(
     name: str | Unset = UNSET,
     endpoint: str | Unset = UNSET,
     status: str | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> ListWebhookEndpointsResponse200 | None:
     """List webhook endpoints
 
@@ -194,6 +203,7 @@ def sync(
         name (str | Unset):
         endpoint (str | Unset):
         status (str | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -216,6 +226,7 @@ def sync(
         name=name,
         endpoint=endpoint,
         status=status,
+        x_selectwin_account=x_selectwin_account,
     ).parsed
 
 
@@ -233,6 +244,7 @@ async def asyncio_detailed(
     name: str | Unset = UNSET,
     endpoint: str | Unset = UNSET,
     status: str | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[ListWebhookEndpointsResponse200]:
     """List webhook endpoints
 
@@ -248,6 +260,7 @@ async def asyncio_detailed(
         name (str | Unset):
         endpoint (str | Unset):
         status (str | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -269,6 +282,7 @@ async def asyncio_detailed(
         name=name,
         endpoint=endpoint,
         status=status,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -290,6 +304,7 @@ async def asyncio(
     name: str | Unset = UNSET,
     endpoint: str | Unset = UNSET,
     status: str | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> ListWebhookEndpointsResponse200 | None:
     """List webhook endpoints
 
@@ -305,6 +320,7 @@ async def asyncio(
         name (str | Unset):
         endpoint (str | Unset):
         status (str | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -328,5 +344,6 @@ async def asyncio(
             name=name,
             endpoint=endpoint,
             status=status,
+            x_selectwin_account=x_selectwin_account,
         )
     ).parsed

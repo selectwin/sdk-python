@@ -21,7 +21,11 @@ def _get_kwargs(
     daterangelt: datetime.datetime | Unset = UNSET,
     daterangelte: datetime.datetime | Unset = UNSET,
     id: str | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
+    if not isinstance(x_selectwin_account, Unset):
+        headers["X-Selectwin-Account"] = x_selectwin_account
 
     params: dict[str, Any] = {}
 
@@ -70,6 +74,7 @@ def _get_kwargs(
         "params": params,
     }
 
+    _kwargs["headers"] = headers
     return _kwargs
 
 
@@ -110,6 +115,7 @@ def sync_detailed(
     daterangelt: datetime.datetime | Unset = UNSET,
     daterangelte: datetime.datetime | Unset = UNSET,
     id: str | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[ListWalletsResponse200]:
     """List payout wallets
 
@@ -123,6 +129,7 @@ def sync_detailed(
         daterangelt (datetime.datetime | Unset):
         daterangelte (datetime.datetime | Unset):
         id (str | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -142,6 +149,7 @@ def sync_detailed(
         daterangelt=daterangelt,
         daterangelte=daterangelte,
         id=id,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = client.get_httpx_client().request(
@@ -163,6 +171,7 @@ def sync(
     daterangelt: datetime.datetime | Unset = UNSET,
     daterangelte: datetime.datetime | Unset = UNSET,
     id: str | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> ListWalletsResponse200 | None:
     """List payout wallets
 
@@ -176,6 +185,7 @@ def sync(
         daterangelt (datetime.datetime | Unset):
         daterangelte (datetime.datetime | Unset):
         id (str | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -196,6 +206,7 @@ def sync(
         daterangelt=daterangelt,
         daterangelte=daterangelte,
         id=id,
+        x_selectwin_account=x_selectwin_account,
     ).parsed
 
 
@@ -211,6 +222,7 @@ async def asyncio_detailed(
     daterangelt: datetime.datetime | Unset = UNSET,
     daterangelte: datetime.datetime | Unset = UNSET,
     id: str | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[ListWalletsResponse200]:
     """List payout wallets
 
@@ -224,6 +236,7 @@ async def asyncio_detailed(
         daterangelt (datetime.datetime | Unset):
         daterangelte (datetime.datetime | Unset):
         id (str | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -243,6 +256,7 @@ async def asyncio_detailed(
         daterangelt=daterangelt,
         daterangelte=daterangelte,
         id=id,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -262,6 +276,7 @@ async def asyncio(
     daterangelt: datetime.datetime | Unset = UNSET,
     daterangelte: datetime.datetime | Unset = UNSET,
     id: str | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> ListWalletsResponse200 | None:
     """List payout wallets
 
@@ -275,6 +290,7 @@ async def asyncio(
         daterangelt (datetime.datetime | Unset):
         daterangelte (datetime.datetime | Unset):
         id (str | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -296,5 +312,6 @@ async def asyncio(
             daterangelt=daterangelt,
             daterangelte=daterangelte,
             id=id,
+            x_selectwin_account=x_selectwin_account,
         )
     ).parsed

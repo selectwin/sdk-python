@@ -26,7 +26,11 @@ def _get_kwargs(
     sku: str | Unset = UNSET,
     currency: str | Unset = UNSET,
     enabled: bool | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> dict[str, Any]:
+    headers: dict[str, Any] = {}
+    if not isinstance(x_selectwin_account, Unset):
+        headers["X-Selectwin-Account"] = x_selectwin_account
 
     params: dict[str, Any] = {}
 
@@ -83,6 +87,7 @@ def _get_kwargs(
         "params": params,
     }
 
+    _kwargs["headers"] = headers
     return _kwargs
 
 
@@ -127,6 +132,7 @@ def sync_detailed(
     sku: str | Unset = UNSET,
     currency: str | Unset = UNSET,
     enabled: bool | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[ListProductVariantsResponse200]:
     """List product variants
 
@@ -144,6 +150,7 @@ def sync_detailed(
         sku (str | Unset):
         currency (str | Unset):
         enabled (bool | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -167,6 +174,7 @@ def sync_detailed(
         sku=sku,
         currency=currency,
         enabled=enabled,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = client.get_httpx_client().request(
@@ -192,6 +200,7 @@ def sync(
     sku: str | Unset = UNSET,
     currency: str | Unset = UNSET,
     enabled: bool | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> ListProductVariantsResponse200 | None:
     """List product variants
 
@@ -209,6 +218,7 @@ def sync(
         sku (str | Unset):
         currency (str | Unset):
         enabled (bool | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -233,6 +243,7 @@ def sync(
         sku=sku,
         currency=currency,
         enabled=enabled,
+        x_selectwin_account=x_selectwin_account,
     ).parsed
 
 
@@ -252,6 +263,7 @@ async def asyncio_detailed(
     sku: str | Unset = UNSET,
     currency: str | Unset = UNSET,
     enabled: bool | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> Response[ListProductVariantsResponse200]:
     """List product variants
 
@@ -269,6 +281,7 @@ async def asyncio_detailed(
         sku (str | Unset):
         currency (str | Unset):
         enabled (bool | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -292,6 +305,7 @@ async def asyncio_detailed(
         sku=sku,
         currency=currency,
         enabled=enabled,
+        x_selectwin_account=x_selectwin_account,
     )
 
     response = await client.get_async_httpx_client().request(**kwargs)
@@ -315,6 +329,7 @@ async def asyncio(
     sku: str | Unset = UNSET,
     currency: str | Unset = UNSET,
     enabled: bool | Unset = UNSET,
+    x_selectwin_account: str | Unset = UNSET,
 ) -> ListProductVariantsResponse200 | None:
     """List product variants
 
@@ -332,6 +347,7 @@ async def asyncio(
         sku (str | Unset):
         currency (str | Unset):
         enabled (bool | Unset):
+        x_selectwin_account (str | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -357,5 +373,6 @@ async def asyncio(
             sku=sku,
             currency=currency,
             enabled=enabled,
+            x_selectwin_account=x_selectwin_account,
         )
     ).parsed

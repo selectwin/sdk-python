@@ -10,11 +10,12 @@ T = TypeVar("T", bound="SubmitTransactionDisputeResponse200LinksAdditionalProper
 
 @_attrs_define
 class SubmitTransactionDisputeResponse200LinksAdditionalProperty:
-    """
+    """A link to a related operation.
+
     Attributes:
-        href (str):
-        method (str):
-        description (str):
+        href (str): Absolute URL of the operation.
+        method (str): HTTP method of the operation.
+        description (str): What the operation does.
     """
 
     href: str

@@ -17,7 +17,8 @@ class SubmitCheckoutPaymentResponse202:
     """
     Attributes:
         job_id (str): Public identifier (payjob_…)
-        status (SubmitCheckoutPaymentResponse202Status):
+        status (SubmitCheckoutPaymentResponse202Status): State of the payment job: `pending`, `processing`,
+            `requiresAction`, `completed` or `failed`.
         session_id (str): Public identifier (sess_/ckts_/ses_…)
     """
 

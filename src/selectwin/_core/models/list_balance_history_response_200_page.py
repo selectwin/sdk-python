@@ -16,11 +16,13 @@ T = TypeVar("T", bound="ListBalanceHistoryResponse200Page")
 
 @_attrs_define
 class ListBalanceHistoryResponse200Page:
-    """
+    """Paging cursors of the list.
+
     Attributes:
-        offset (ListBalanceHistoryResponse200PageOffset):
-        current (int):
-        total (int):
+        offset (ListBalanceHistoryResponse200PageOffset): The `offset` to request the first, previous, next and last
+            pages.
+        current (int): Current page number (1-based).
+        total (int): Total number of pages.
     """
 
     offset: ListBalanceHistoryResponse200PageOffset

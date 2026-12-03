@@ -25,6 +25,7 @@ WEBHOOK_EVENT_TYPES: Tuple[str, ...] = (
     'transaction.fraud-review',
     'transaction.pending',
     'transaction.pre-authorized',
+    'transaction.refund-failed',
     'transaction.refunded',
     'transaction.unauthorized',
     'customer.address.created',
@@ -65,6 +66,7 @@ WEBHOOK_EVENT_TYPES: Tuple[str, ...] = (
     'seller.blocked',
     'seller.created',
     'seller.disabled',
+    'seller.kycRequired',
     'seller.refused',
     'seller.reinstated',
     'seller.updated',
@@ -87,6 +89,23 @@ WEBHOOK_EVENT_TYPES: Tuple[str, ...] = (
     'checkout.session.reactivated',
     'checkout.session.recovered',
     'checkout.session.updated',
+    'anticipation.canceled',
+    'anticipation.executed',
+    'anticipation.rejected',
+    'anticipation.requested',
+    'coupon.created',
+    'coupon.disabled',
+    'coupon.updated',
+    'dispute.lost',
+    'dispute.opened',
+    'dispute.won',
+    'fiscal-document.authorized',
+    'product.created',
+    'product.deleted',
+    'product.updated',
+    'variant.created',
+    'variant.deleted',
+    'variant.updated',
 )
 
 #: Union of every `resource.action` webhook event type.
@@ -101,6 +120,7 @@ WebhookEventType = Literal[
     'transaction.fraud-review',
     'transaction.pending',
     'transaction.pre-authorized',
+    'transaction.refund-failed',
     'transaction.refunded',
     'transaction.unauthorized',
     'customer.address.created',
@@ -141,6 +161,7 @@ WebhookEventType = Literal[
     'seller.blocked',
     'seller.created',
     'seller.disabled',
+    'seller.kycRequired',
     'seller.refused',
     'seller.reinstated',
     'seller.updated',
@@ -163,6 +184,23 @@ WebhookEventType = Literal[
     'checkout.session.reactivated',
     'checkout.session.recovered',
     'checkout.session.updated',
+    'anticipation.canceled',
+    'anticipation.executed',
+    'anticipation.rejected',
+    'anticipation.requested',
+    'coupon.created',
+    'coupon.disabled',
+    'coupon.updated',
+    'dispute.lost',
+    'dispute.opened',
+    'dispute.won',
+    'fiscal-document.authorized',
+    'product.created',
+    'product.deleted',
+    'product.updated',
+    'variant.created',
+    'variant.deleted',
+    'variant.updated',
 ]
 
 #: `transaction.*` event types.
@@ -177,6 +215,7 @@ TransactionEventType = Literal[
     'transaction.fraud-review',
     'transaction.pending',
     'transaction.pre-authorized',
+    'transaction.refund-failed',
     'transaction.refunded',
     'transaction.unauthorized',
 ]
@@ -241,6 +280,7 @@ SellerEventType = Literal[
     'seller.blocked',
     'seller.created',
     'seller.disabled',
+    'seller.kycRequired',
     'seller.refused',
     'seller.reinstated',
     'seller.updated',
@@ -275,6 +315,47 @@ CheckoutEventType = Literal[
     'checkout.session.reactivated',
     'checkout.session.recovered',
     'checkout.session.updated',
+]
+
+#: `anticipation.*` event types.
+AnticipationEventType = Literal[
+    'anticipation.canceled',
+    'anticipation.executed',
+    'anticipation.rejected',
+    'anticipation.requested',
+]
+
+#: `coupon.*` event types.
+CouponEventType = Literal[
+    'coupon.created',
+    'coupon.disabled',
+    'coupon.updated',
+]
+
+#: `dispute.*` event types.
+DisputeEventType = Literal[
+    'dispute.lost',
+    'dispute.opened',
+    'dispute.won',
+]
+
+#: `fiscal-document.*` event types.
+FiscalDocumentEventType = Literal[
+    'fiscal-document.authorized',
+]
+
+#: `product.*` event types.
+ProductEventType = Literal[
+    'product.created',
+    'product.deleted',
+    'product.updated',
+]
+
+#: `variant.*` event types.
+VariantEventType = Literal[
+    'variant.created',
+    'variant.deleted',
+    'variant.updated',
 ]
 
 _WEBHOOK_EVENT_TYPE_SET = frozenset(WEBHOOK_EVENT_TYPES)

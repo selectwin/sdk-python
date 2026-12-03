@@ -24,20 +24,23 @@ class ListWalletsResponse200DataItem:
     """
     Attributes:
         id (str): Public identifier (wall_…)
-        name (str):
-        holder_name (str):
-        bank_name (None | str):
-        bank_code (None | str):
-        routing_number (None | str):
-        account_number (None | str):
-        account_type (str):
-        pix_key (None | str):
-        primary (bool):
-        enabled (bool):
-        created_at (str):
-        updated_at (str):
-        merchant (ListWalletsResponse200DataItemMerchant | Unset):
-        field_links (ListWalletsResponse200DataItemLinks | Unset):
+        name (str): Name of the bank account.
+        holder_name (str): Name of the account holder — always the account owner (your company).
+        bank_name (None | str): Bank name.
+        bank_code (None | str): Bank code.
+        routing_number (None | str): Branch number (agência).
+        account_number (None | str): Account number.
+        account_type (str): Account type (e.g. `checking`).
+        pix_key (None | str): Pix key of the destination; `null` when it is a bank account.
+        primary (bool): Whether this is the primary payout destination. Archiving it leaves none primary until another
+            is set with `PATCH /v1/wallets/{walletId}/set-primary`.
+        enabled (bool): Whether the bank account can receive payouts (`false` after archiving).
+        created_at (str): When the resource was created (ISO 8601, UTC).
+        updated_at (str): When the resource was last updated (ISO 8601, UTC).
+        merchant (ListWalletsResponse200DataItemMerchant | Unset): The account that owns the resource (the merchant of
+            record).
+        field_links (ListWalletsResponse200DataItemLinks | Unset): Links to related operations, keyed by action (`self`,
+            `create`, `update`, `delete`, `list`…).
     """
 
     id: str
