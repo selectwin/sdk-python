@@ -28,7 +28,8 @@ GROUP_TYPE_NAME = {"webhook": "WebhookEndpointEventType"}
 
 
 def group_type_name(group: str) -> str:
-    return GROUP_TYPE_NAME.get(group, f"{group.capitalize()}EventType")
+    # `fiscal-document` -> `FiscalDocument`: each hyphen-separated part is capitalized (a hyphen is not a valid identifier).
+    return GROUP_TYPE_NAME.get(group, "".join(part.capitalize() for part in group.split("-")) + "EventType")
 
 
 def main() -> None:
