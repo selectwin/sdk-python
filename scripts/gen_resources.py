@@ -6,6 +6,12 @@ classifies the shape (paginated list / create-body / id / id+body / passthrough)
 and emits one sync class + one async class per tag, delegating to the generated
 ``.sync`` / ``.asyncio`` functions with the shared client bound.
 
+Sub-account header: a namespace is built with the client's bound account (or
+``None``). Only an op whose ``sync`` signature takes ``x_selectwin_account`` (the
+spec declares ``X-Selectwin-Account`` on it) gets the account, through
+``resolve_account`` / ``bind_account``; an explicit ``x_selectwin_account`` wins.
+Every other op never sends the header (the server switches tenant on any route).
+
 Run: python scripts/gen_resources.py   (after scripts/sync_core.py)
 """
 
@@ -90,16 +96,26 @@ def classify(params):
     return {"kind": "passthrough", "model": body_model(any_body) if any_body else None}
 
 
-def emit_method(alias, opref, shape, is_async):
+def takes_account(params) -> bool:
+    """Does the op declare the ``X-Selectwin-Account`` header (its ``sync`` takes ``x_selectwin_account``)?"""
+    return any(name == "x_selectwin_account" for name, _ann, _req in params)
+
+
+def emit_method(alias, opref, shape, is_async, account):
     d = "async def" if is_async else "def"
     aw = "await " if is_async else ""
     caller = "acall" if is_async else "call"
     fn = f"{opref}.asyncio" if is_async else f"{opref}.sync"
     Pager = "AsyncPager" if is_async else "SyncPager"
     kind = shape["kind"]
+    # Short methods of an op that declares the header take an optional explicit account (keyword-only, so every
+    # existing positional call is unchanged); kwargs methods read it from kwargs. Explicit wins over the bound one.
+    kw_acct = ", *, x_selectwin_account=None" if account else ""
+    arg_acct = ", x_selectwin_account=resolve_account(x_selectwin_account, self._account)" if account else ""
     if kind == "list":
         # The pager fetch binds the client; call/acall normalises transport errors.
-        lam = f"lambda **p: {caller}({fn}, client=self._c, **p)"
+        spread = "**bind_account(p, self._account)" if account else "**p"
+        lam = f"lambda **p: {caller}({fn}, client=self._c, {spread})"
         return [
             f"    def {alias}(self, **params):",
             f'        """`{opref.split(".")[-1]}` — paginated ({("async" if is_async else "sync")})."""',
@@ -107,25 +123,26 @@ def emit_method(alias, opref, shape, is_async):
         ]
     if kind == "body":
         return [
-            f"    {d} {alias}(self, body):",
-            f"        return {aw}{caller}({fn}, client=self._c, body=as_model(body, {shape['model']}))",
+            f"    {d} {alias}(self, body{kw_acct}):",
+            f"        return {aw}{caller}({fn}, client=self._c, body=as_model(body, {shape['model']}){arg_acct})",
         ]
     if kind == "id":
         return [
-            f"    {d} {alias}(self, id):",
-            f"        return {aw}{caller}({fn}, client=self._c, {shape['id']}=id)",
+            f"    {d} {alias}(self, id{kw_acct}):",
+            f"        return {aw}{caller}({fn}, client=self._c, {shape['id']}=id{arg_acct})",
         ]
     if kind == "id_body":
         return [
-            f"    {d} {alias}(self, id, body):",
-            f"        return {aw}{caller}({fn}, client=self._c, {shape['id']}=id, body=as_model(body, {shape['model']}))",
+            f"    {d} {alias}(self, id, body{kw_acct}):",
+            f"        return {aw}{caller}({fn}, client=self._c, {shape['id']}=id, body=as_model(body, {shape['model']}){arg_acct})",
         ]
     # passthrough
     lines = [f"    {d} {alias}(self, **kwargs):"]
     if shape.get("model"):
         lines.append('        if isinstance(kwargs.get("body"), dict):')
         lines.append(f"            kwargs['body'] = as_model(kwargs['body'], {shape['model']})")
-    lines.append(f"        return {aw}{caller}({fn}, client=self._c, **kwargs)")
+    spread = "**bind_account(kwargs, self._account)" if account else "**kwargs"
+    lines.append(f"        return {aw}{caller}({fn}, client=self._c, {spread})")
     return lines
 
 
@@ -136,6 +153,7 @@ def main() -> None:
     tag_imports = []  # tag names
     sync_classes, async_classes, registry = [], [], []
     total_ops = 0
+    account_ops = 0
 
     for tag in tags:
         tag_dir = API_DIR / tag
@@ -161,19 +179,22 @@ def main() -> None:
                 alias = op  # collision / reserved -> fall back to the raw op name
             used[alias] = op
             shape = classify(params)
+            account = takes_account(params)
+            account_ops += account
             if shape.get("model"):
                 model_imports.add(shape["model"])
             opref = f"_op_{tag}__{op}"
             op_imports[opref] = (tag, op)
-            sync_methods += emit_method(alias, opref, shape, is_async=False) + [""]
-            async_methods += emit_method(alias, opref, shape, is_async=True) + [""]
+            sync_methods += emit_method(alias, opref, shape, is_async=False, account=account) + [""]
+            async_methods += emit_method(alias, opref, shape, is_async=True, account=account) + [""]
 
         cls = pascal(tag)
         header = [
             f"class {cls}Namespace:",
             f"    raw = _tag_{tag}",
-            "    def __init__(self, client):",
+            "    def __init__(self, client, account=None):",
             "        self._c = client",
+            "        self._account = account",
             "    @property",
             "    def client(self):",
             "        return self._c",
@@ -182,8 +203,9 @@ def main() -> None:
         aheader = [
             f"class Async{cls}Namespace:",
             f"    raw = _tag_{tag}",
-            "    def __init__(self, client):",
+            "    def __init__(self, client, account=None):",
             "        self._c = client",
+            "        self._account = account",
             "    @property",
             "    def client(self):",
             "        return self._c",
@@ -205,7 +227,7 @@ def main() -> None:
         "from __future__ import annotations",
         "",
         "from .pagination import SyncPager, AsyncPager",
-        "from ._support import call, acall, as_model",
+        "from ._support import call, acall, as_model, bind_account, resolve_account",
     ]
     for tag in tag_imports:
         lines.append(f"from ._core.api import {tag} as _tag_{tag}")
@@ -231,8 +253,8 @@ def main() -> None:
 
     OUT.write_text("\n".join(lines), encoding="utf-8")
     print(
-        f"wrote {OUT.relative_to(REPO)} — {len(registry)} resources, {total_ops} ops, "
-        f"{len(model_imports)} body models"
+        f"wrote {OUT.relative_to(REPO)} — {len(registry)} resources, {total_ops} ops "
+        f"({account_ops} take X-Selectwin-Account), {len(model_imports)} body models"
     )
 
 

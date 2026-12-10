@@ -89,6 +89,30 @@ if event.type == "transaction.approved":
 `WEBHOOK_EVENT_TYPES` (the authoritative catalog) and `is_webhook_event_type()` are
 exported for validation; `WebhookEventType` is a `typing.Literal` of every event type.
 
+### Acting as a sub-account (marketplace)
+
+A marketplace platform acts as one of its sub-accounts with its own key and a client bound to the
+sub-account, which sends the `X-Selectwin-Account: bus_…` header:
+
+```python
+sw = Selectwin(api_key=os.environ["SELECTWIN_API_KEY"])  # the platform's key
+
+sub = sw.with_account("bus_…")           # a new client; same connection pool
+tx = sub.transactions.retrieve("tra_…")  # as the sub-account
+sub.transactions.create({"amount": 9990, "payment": {"method": "pix", "currency": "BRL"}})
+
+sub = Selectwin(api_key=os.environ["SELECTWIN_API_KEY"], account="bus_…")  # or bound from the start
+
+sw.transactions.retrieve("tra_…", x_selectwin_account="bus_…")  # or per call (an explicit value wins)
+```
+
+The header goes **only on the operations that declare it** in the API spec (transactions, customers,
+subscriptions, checkout, products, finance, …). The operations that do not declare it (`marketplace`,
+`utils`, `simulators`, `pricing`, `tokenization`) never send it, even on a bound client: there the platform
+acts as itself, so `sub.marketplace.list_sub_accounts()` still lists the platform's sub-accounts.
+`with_account` raises `ValueError` unless the id is `bus_` followed by letters and digits. The bound client
+shares the parent's connection pool, so closing either one closes both.
+
 ## What the SDK adds over the raw generated client
 
 The package is a **generated core** (openapi-python-client, from the OpenAPI v2.0.0

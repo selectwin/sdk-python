@@ -7,7 +7,7 @@ Regenerate after scripts/sync_core.py with scripts/gen_resources.py.
 from __future__ import annotations
 
 from .pagination import SyncPager, AsyncPager
-from ._support import call, acall, as_model
+from ._support import call, acall, as_model, bind_account, resolve_account
 from ._core.api import addresses as _tag_addresses
 from ._core.api import cards as _tag_cards
 from ._core.api import checkout as _tag_checkout
@@ -264,199 +264,206 @@ from ._core.models import (
 
 class AddressesNamespace:
     raw = _tag_addresses
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
 
-    def create_address(self, body):
-        return call(_op_addresses__create_address.sync, client=self._c, body=as_model(body, CreateAddressBody))
+    def create_address(self, body, *, x_selectwin_account=None):
+        return call(_op_addresses__create_address.sync, client=self._c, body=as_model(body, CreateAddressBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def delete_address(self, id):
-        return call(_op_addresses__delete_address.sync, client=self._c, address_id=id)
+    def delete_address(self, id, *, x_selectwin_account=None):
+        return call(_op_addresses__delete_address.sync, client=self._c, address_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def retrieve_address(self, id):
-        return call(_op_addresses__get_address.sync, client=self._c, address_id=id)
+    def retrieve_address(self, id, *, x_selectwin_account=None):
+        return call(_op_addresses__get_address.sync, client=self._c, address_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def list(self, **params):
         """`_op_addresses__list_addresses` — paginated (sync)."""
-        return SyncPager(lambda **p: call(_op_addresses__list_addresses.sync, client=self._c, **p), params)
+        return SyncPager(lambda **p: call(_op_addresses__list_addresses.sync, client=self._c, **bind_account(p, self._account)), params)
 
-    def update_address(self, id, body):
-        return call(_op_addresses__update_address.sync, client=self._c, address_id=id, body=as_model(body, UpdateAddressBody))
+    def update_address(self, id, body, *, x_selectwin_account=None):
+        return call(_op_addresses__update_address.sync, client=self._c, address_id=id, body=as_model(body, UpdateAddressBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def update_address_patch(self, id, body):
-        return call(_op_addresses__update_address_patch.sync, client=self._c, address_id=id, body=as_model(body, UpdateAddressPatchBody))
+    def update_address_patch(self, id, body, *, x_selectwin_account=None):
+        return call(_op_addresses__update_address_patch.sync, client=self._c, address_id=id, body=as_model(body, UpdateAddressPatchBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
 
 class CardsNamespace:
     raw = _tag_cards
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
 
-    def create(self, body):
-        return call(_op_cards__create_card.sync, client=self._c, body=as_model(body, CreateCardBody))
+    def create(self, body, *, x_selectwin_account=None):
+        return call(_op_cards__create_card.sync, client=self._c, body=as_model(body, CreateCardBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def delete(self, id):
-        return call(_op_cards__delete_card.sync, client=self._c, card_id=id)
+    def delete(self, id, *, x_selectwin_account=None):
+        return call(_op_cards__delete_card.sync, client=self._c, card_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def retrieve(self, id):
-        return call(_op_cards__get_card.sync, client=self._c, card_id=id)
+    def retrieve(self, id, *, x_selectwin_account=None):
+        return call(_op_cards__get_card.sync, client=self._c, card_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def list(self, **params):
         """`_op_cards__list_cards` — paginated (sync)."""
-        return SyncPager(lambda **p: call(_op_cards__list_cards.sync, client=self._c, **p), params)
+        return SyncPager(lambda **p: call(_op_cards__list_cards.sync, client=self._c, **bind_account(p, self._account)), params)
 
 
 class CheckoutNamespace:
     raw = _tag_checkout
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
 
-    def create_payment_link(self, body):
-        return call(_op_checkout__create_checkout_payment_link.sync, client=self._c, body=as_model(body, CreateCheckoutPaymentLinkBody))
+    def create_payment_link(self, body, *, x_selectwin_account=None):
+        return call(_op_checkout__create_checkout_payment_link.sync, client=self._c, body=as_model(body, CreateCheckoutPaymentLinkBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def create_session(self, body):
-        return call(_op_checkout__create_checkout_session.sync, client=self._c, body=as_model(body, CreateCheckoutSessionBody))
+    def create_session(self, body, *, x_selectwin_account=None):
+        return call(_op_checkout__create_checkout_session.sync, client=self._c, body=as_model(body, CreateCheckoutSessionBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def create_telemetry_token(self, id):
-        return call(_op_checkout__create_checkout_telemetry_token.sync, client=self._c, session_id=id)
+    def create_telemetry_token(self, id, *, x_selectwin_account=None):
+        return call(_op_checkout__create_checkout_telemetry_token.sync, client=self._c, session_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def delete_payment_link(self, id):
-        return call(_op_checkout__delete_checkout_payment_link.sync, client=self._c, payment_link_id=id)
+    def delete_payment_link(self, id, *, x_selectwin_account=None):
+        return call(_op_checkout__delete_checkout_payment_link.sync, client=self._c, payment_link_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def delete_session(self, id):
-        return call(_op_checkout__delete_checkout_session.sync, client=self._c, session_id=id)
+    def delete_session(self, id, *, x_selectwin_account=None):
+        return call(_op_checkout__delete_checkout_session.sync, client=self._c, session_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def retrieve_payment_link(self, id):
-        return call(_op_checkout__get_checkout_payment_link.sync, client=self._c, payment_link_id=id)
+    def retrieve_payment_link(self, id, *, x_selectwin_account=None):
+        return call(_op_checkout__get_checkout_payment_link.sync, client=self._c, payment_link_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def retrieve_session(self, id):
-        return call(_op_checkout__get_checkout_session.sync, client=self._c, session_id=id)
+    def retrieve_session(self, id, *, x_selectwin_account=None):
+        return call(_op_checkout__get_checkout_session.sync, client=self._c, session_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def retrieve_session_behavior(self, id):
-        return call(_op_checkout__get_checkout_session_behavior.sync, client=self._c, session_id=id)
+    def retrieve_session_behavior(self, id, *, x_selectwin_account=None):
+        return call(_op_checkout__get_checkout_session_behavior.sync, client=self._c, session_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def list_payment_links(self, **params):
         """`_op_checkout__list_checkout_payment_links` — paginated (sync)."""
-        return SyncPager(lambda **p: call(_op_checkout__list_checkout_payment_links.sync, client=self._c, **p), params)
+        return SyncPager(lambda **p: call(_op_checkout__list_checkout_payment_links.sync, client=self._c, **bind_account(p, self._account)), params)
 
-    def list_session_events(self, id):
-        return call(_op_checkout__list_checkout_session_events.sync, client=self._c, session_id=id)
+    def list_session_events(self, id, *, x_selectwin_account=None):
+        return call(_op_checkout__list_checkout_session_events.sync, client=self._c, session_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def list_sessions(self, **params):
         """`_op_checkout__list_checkout_sessions` — paginated (sync)."""
-        return SyncPager(lambda **p: call(_op_checkout__list_checkout_sessions.sync, client=self._c, **p), params)
+        return SyncPager(lambda **p: call(_op_checkout__list_checkout_sessions.sync, client=self._c, **bind_account(p, self._account)), params)
 
-    def submit_payment(self, id, body):
-        return call(_op_checkout__submit_checkout_payment.sync, client=self._c, session_id=id, body=as_model(body, SubmitCheckoutPaymentBody))
+    def submit_payment(self, id, body, *, x_selectwin_account=None):
+        return call(_op_checkout__submit_checkout_payment.sync, client=self._c, session_id=id, body=as_model(body, SubmitCheckoutPaymentBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def test_payment_link(self, id):
-        return call(_op_checkout__test_checkout_payment_link.sync, client=self._c, payment_link_id=id)
+    def test_payment_link(self, id, *, x_selectwin_account=None):
+        return call(_op_checkout__test_checkout_payment_link.sync, client=self._c, payment_link_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def update_payment_link(self, id, body):
-        return call(_op_checkout__update_checkout_payment_link.sync, client=self._c, payment_link_id=id, body=as_model(body, UpdateCheckoutPaymentLinkBody))
+    def update_payment_link(self, id, body, *, x_selectwin_account=None):
+        return call(_op_checkout__update_checkout_payment_link.sync, client=self._c, payment_link_id=id, body=as_model(body, UpdateCheckoutPaymentLinkBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def update_payment_link_patch(self, id, body):
-        return call(_op_checkout__update_checkout_payment_link_patch.sync, client=self._c, payment_link_id=id, body=as_model(body, UpdateCheckoutPaymentLinkPatchBody))
+    def update_payment_link_patch(self, id, body, *, x_selectwin_account=None):
+        return call(_op_checkout__update_checkout_payment_link_patch.sync, client=self._c, payment_link_id=id, body=as_model(body, UpdateCheckoutPaymentLinkPatchBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def update_session(self, id, body):
-        return call(_op_checkout__update_checkout_session.sync, client=self._c, session_id=id, body=as_model(body, UpdateCheckoutSessionBody))
+    def update_session(self, id, body, *, x_selectwin_account=None):
+        return call(_op_checkout__update_checkout_session.sync, client=self._c, session_id=id, body=as_model(body, UpdateCheckoutSessionBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
 
 class CouponsNamespace:
     raw = _tag_coupons
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
 
-    def create(self, body):
-        return call(_op_coupons__create_coupon.sync, client=self._c, body=as_model(body, CreateCouponBody))
+    def create(self, body, *, x_selectwin_account=None):
+        return call(_op_coupons__create_coupon.sync, client=self._c, body=as_model(body, CreateCouponBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def delete(self, id):
-        return call(_op_coupons__delete_coupon.sync, client=self._c, coupon_id=id)
+    def delete(self, id, *, x_selectwin_account=None):
+        return call(_op_coupons__delete_coupon.sync, client=self._c, coupon_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def retrieve(self, id):
-        return call(_op_coupons__get_coupon.sync, client=self._c, coupon_id=id)
+    def retrieve(self, id, *, x_selectwin_account=None):
+        return call(_op_coupons__get_coupon.sync, client=self._c, coupon_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def list(self, **params):
         """`_op_coupons__list_coupons` — paginated (sync)."""
-        return SyncPager(lambda **p: call(_op_coupons__list_coupons.sync, client=self._c, **p), params)
+        return SyncPager(lambda **p: call(_op_coupons__list_coupons.sync, client=self._c, **bind_account(p, self._account)), params)
 
-    def patch(self, id, body):
-        return call(_op_coupons__patch_coupon.sync, client=self._c, coupon_id=id, body=as_model(body, PatchCouponBody))
+    def patch(self, id, body, *, x_selectwin_account=None):
+        return call(_op_coupons__patch_coupon.sync, client=self._c, coupon_id=id, body=as_model(body, PatchCouponBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def update(self, id, body):
-        return call(_op_coupons__update_coupon.sync, client=self._c, coupon_id=id, body=as_model(body, UpdateCouponBody))
+    def update(self, id, body, *, x_selectwin_account=None):
+        return call(_op_coupons__update_coupon.sync, client=self._c, coupon_id=id, body=as_model(body, UpdateCouponBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def validate(self, body):
-        return call(_op_coupons__validate_coupon.sync, client=self._c, body=as_model(body, ValidateCouponBody))
+    def validate(self, body, *, x_selectwin_account=None):
+        return call(_op_coupons__validate_coupon.sync, client=self._c, body=as_model(body, ValidateCouponBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
 
 class CustomersNamespace:
     raw = _tag_customers
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
 
-    def create(self, body):
-        return call(_op_customers__create_customer.sync, client=self._c, body=as_model(body, CreateCustomerBody))
+    def create(self, body, *, x_selectwin_account=None):
+        return call(_op_customers__create_customer.sync, client=self._c, body=as_model(body, CreateCustomerBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def delete(self, id):
-        return call(_op_customers__delete_customer.sync, client=self._c, customer_id=id)
+    def delete(self, id, *, x_selectwin_account=None):
+        return call(_op_customers__delete_customer.sync, client=self._c, customer_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def retrieve(self, id):
-        return call(_op_customers__get_customer.sync, client=self._c, customer_id=id)
+    def retrieve(self, id, *, x_selectwin_account=None):
+        return call(_op_customers__get_customer.sync, client=self._c, customer_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def list(self, **params):
         """`_op_customers__list_customers` — paginated (sync)."""
-        return SyncPager(lambda **p: call(_op_customers__list_customers.sync, client=self._c, **p), params)
+        return SyncPager(lambda **p: call(_op_customers__list_customers.sync, client=self._c, **bind_account(p, self._account)), params)
 
-    def update(self, id, body):
-        return call(_op_customers__update_customer.sync, client=self._c, customer_id=id, body=as_model(body, UpdateCustomerBody))
+    def update(self, id, body, *, x_selectwin_account=None):
+        return call(_op_customers__update_customer.sync, client=self._c, customer_id=id, body=as_model(body, UpdateCustomerBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def update_put(self, id, body):
-        return call(_op_customers__update_customer_put.sync, client=self._c, customer_id=id, body=as_model(body, UpdateCustomerPutBody))
+    def update_put(self, id, body, *, x_selectwin_account=None):
+        return call(_op_customers__update_customer_put.sync, client=self._c, customer_id=id, body=as_model(body, UpdateCustomerPutBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
 
 class FinanceNamespace:
     raw = _tag_finance
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
 
     def create_debt_settlement(self, **kwargs):
-        return call(_op_finance__create_debt_settlement.sync, client=self._c, **kwargs)
+        return call(_op_finance__create_debt_settlement.sync, client=self._c, **bind_account(kwargs, self._account))
 
     def retrieve_balance(self, **kwargs):
-        return call(_op_finance__get_balance.sync, client=self._c, **kwargs)
+        return call(_op_finance__get_balance.sync, client=self._c, **bind_account(kwargs, self._account))
 
     def list_balance_history(self, **params):
         """`_op_finance__list_balance_history` — paginated (sync)."""
-        return SyncPager(lambda **p: call(_op_finance__list_balance_history.sync, client=self._c, **p), params)
+        return SyncPager(lambda **p: call(_op_finance__list_balance_history.sync, client=self._c, **bind_account(p, self._account)), params)
 
     def list_debt_settlements(self, **params):
         """`_op_finance__list_debt_settlements` — paginated (sync)."""
-        return SyncPager(lambda **p: call(_op_finance__list_debt_settlements.sync, client=self._c, **p), params)
+        return SyncPager(lambda **p: call(_op_finance__list_debt_settlements.sync, client=self._c, **bind_account(p, self._account)), params)
 
 
 class MarketplaceNamespace:
     raw = _tag_marketplace
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
@@ -580,8 +587,9 @@ class MarketplaceNamespace:
 
 class PricingNamespace:
     raw = _tag_pricing
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
@@ -592,96 +600,100 @@ class PricingNamespace:
 
 class ProductsNamespace:
     raw = _tag_products
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
 
-    def create(self, body):
-        return call(_op_products__create_product.sync, client=self._c, body=as_model(body, CreateProductBody))
+    def create(self, body, *, x_selectwin_account=None):
+        return call(_op_products__create_product.sync, client=self._c, body=as_model(body, CreateProductBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def delete(self, id):
-        return call(_op_products__delete_product.sync, client=self._c, product_id=id)
+    def delete(self, id, *, x_selectwin_account=None):
+        return call(_op_products__delete_product.sync, client=self._c, product_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def retrieve(self, id):
-        return call(_op_products__get_product.sync, client=self._c, product_id=id)
+    def retrieve(self, id, *, x_selectwin_account=None):
+        return call(_op_products__get_product.sync, client=self._c, product_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def list(self, **params):
         """`_op_products__list_products` — paginated (sync)."""
-        return SyncPager(lambda **p: call(_op_products__list_products.sync, client=self._c, **p), params)
+        return SyncPager(lambda **p: call(_op_products__list_products.sync, client=self._c, **bind_account(p, self._account)), params)
 
-    def update(self, id, body):
-        return call(_op_products__update_product.sync, client=self._c, product_id=id, body=as_model(body, UpdateProductBody))
+    def update(self, id, body, *, x_selectwin_account=None):
+        return call(_op_products__update_product.sync, client=self._c, product_id=id, body=as_model(body, UpdateProductBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def update_put(self, id, body):
-        return call(_op_products__update_product_put.sync, client=self._c, product_id=id, body=as_model(body, UpdateProductPutBody))
+    def update_put(self, id, body, *, x_selectwin_account=None):
+        return call(_op_products__update_product_put.sync, client=self._c, product_id=id, body=as_model(body, UpdateProductPutBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
 
 class ProductsVariantsNamespace:
     raw = _tag_products_variants
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
 
-    def create(self, id, body):
-        return call(_op_products_variants__create_product_variant.sync, client=self._c, product_id=id, body=as_model(body, CreateProductVariantBody))
+    def create(self, id, body, *, x_selectwin_account=None):
+        return call(_op_products_variants__create_product_variant.sync, client=self._c, product_id=id, body=as_model(body, CreateProductVariantBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def delete(self, **kwargs):
-        return call(_op_products_variants__delete_product_variant.sync, client=self._c, **kwargs)
+        return call(_op_products_variants__delete_product_variant.sync, client=self._c, **bind_account(kwargs, self._account))
 
-    def delete_variant(self, id):
-        return call(_op_products_variants__delete_variant.sync, client=self._c, variant_id=id)
+    def delete_variant(self, id, *, x_selectwin_account=None):
+        return call(_op_products_variants__delete_variant.sync, client=self._c, variant_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def retrieve(self, **kwargs):
-        return call(_op_products_variants__get_product_variant.sync, client=self._c, **kwargs)
+        return call(_op_products_variants__get_product_variant.sync, client=self._c, **bind_account(kwargs, self._account))
 
-    def get_variant(self, id):
-        return call(_op_products_variants__get_variant.sync, client=self._c, variant_id=id)
+    def get_variant(self, id, *, x_selectwin_account=None):
+        return call(_op_products_variants__get_variant.sync, client=self._c, variant_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def list_all(self, **params):
         """`_op_products_variants__list_all_variants` — paginated (sync)."""
-        return SyncPager(lambda **p: call(_op_products_variants__list_all_variants.sync, client=self._c, **p), params)
+        return SyncPager(lambda **p: call(_op_products_variants__list_all_variants.sync, client=self._c, **bind_account(p, self._account)), params)
 
-    def list(self, id):
-        return call(_op_products_variants__list_product_variants.sync, client=self._c, product_id=id)
+    def list(self, id, *, x_selectwin_account=None):
+        return call(_op_products_variants__list_product_variants.sync, client=self._c, product_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def update(self, **kwargs):
         if isinstance(kwargs.get("body"), dict):
             kwargs['body'] = as_model(kwargs['body'], UpdateProductVariantBody)
-        return call(_op_products_variants__update_product_variant.sync, client=self._c, **kwargs)
+        return call(_op_products_variants__update_product_variant.sync, client=self._c, **bind_account(kwargs, self._account))
 
     def update_put(self, **kwargs):
         if isinstance(kwargs.get("body"), dict):
             kwargs['body'] = as_model(kwargs['body'], UpdateProductVariantPutBody)
-        return call(_op_products_variants__update_product_variant_put.sync, client=self._c, **kwargs)
+        return call(_op_products_variants__update_product_variant_put.sync, client=self._c, **bind_account(kwargs, self._account))
 
 
 class ReceivablesNamespace:
     raw = _tag_receivables
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
 
-    def retrieve(self, id):
-        return call(_op_receivables__get_receivable.sync, client=self._c, receivable_id=id)
+    def retrieve(self, id, *, x_selectwin_account=None):
+        return call(_op_receivables__get_receivable.sync, client=self._c, receivable_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def list(self, **params):
         """`_op_receivables__list_receivables` — paginated (sync)."""
-        return SyncPager(lambda **p: call(_op_receivables__list_receivables.sync, client=self._c, **p), params)
+        return SyncPager(lambda **p: call(_op_receivables__list_receivables.sync, client=self._c, **bind_account(p, self._account)), params)
 
     def receivables_schedule(self, **kwargs):
-        return call(_op_receivables__receivables_schedule.sync, client=self._c, **kwargs)
+        return call(_op_receivables__receivables_schedule.sync, client=self._c, **bind_account(kwargs, self._account))
 
 
 class SimulatorsNamespace:
     raw = _tag_simulators
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
@@ -698,112 +710,114 @@ class SimulatorsNamespace:
 
 class SubscriptionsNamespace:
     raw = _tag_subscriptions
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
 
-    def add_item(self, id, body):
-        return call(_op_subscriptions__add_subscription_item.sync, client=self._c, subscription_id=id, body=as_model(body, AddSubscriptionItemBody))
+    def add_item(self, id, body, *, x_selectwin_account=None):
+        return call(_op_subscriptions__add_subscription_item.sync, client=self._c, subscription_id=id, body=as_model(body, AddSubscriptionItemBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def add_split(self, id, body):
-        return call(_op_subscriptions__add_subscription_split.sync, client=self._c, subscription_id=id, body=as_model(body, AddSubscriptionSplitBody))
+    def add_split(self, id, body, *, x_selectwin_account=None):
+        return call(_op_subscriptions__add_subscription_split.sync, client=self._c, subscription_id=id, body=as_model(body, AddSubscriptionSplitBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def add_threshold(self, id, body):
-        return call(_op_subscriptions__add_subscription_threshold.sync, client=self._c, subscription_id=id, body=as_model(body, AddSubscriptionThresholdBody))
+    def add_threshold(self, id, body, *, x_selectwin_account=None):
+        return call(_op_subscriptions__add_subscription_threshold.sync, client=self._c, subscription_id=id, body=as_model(body, AddSubscriptionThresholdBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def cancel(self, id, body):
-        return call(_op_subscriptions__cancel_subscription.sync, client=self._c, subscription_id=id, body=as_model(body, CancelSubscriptionBody))
+    def cancel(self, id, body, *, x_selectwin_account=None):
+        return call(_op_subscriptions__cancel_subscription.sync, client=self._c, subscription_id=id, body=as_model(body, CancelSubscriptionBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def create(self, body):
-        return call(_op_subscriptions__create_subscription.sync, client=self._c, body=as_model(body, CreateSubscriptionBody))
+    def create(self, body, *, x_selectwin_account=None):
+        return call(_op_subscriptions__create_subscription.sync, client=self._c, body=as_model(body, CreateSubscriptionBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def retrieve(self, id):
-        return call(_op_subscriptions__get_subscription.sync, client=self._c, subscription_id=id)
+    def retrieve(self, id, *, x_selectwin_account=None):
+        return call(_op_subscriptions__get_subscription.sync, client=self._c, subscription_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def retrieve_cycle(self, **kwargs):
-        return call(_op_subscriptions__get_subscription_cycle.sync, client=self._c, **kwargs)
+        return call(_op_subscriptions__get_subscription_cycle.sync, client=self._c, **bind_account(kwargs, self._account))
 
     def retrieve_cycle_usage(self, **kwargs):
-        return call(_op_subscriptions__get_subscription_cycle_usage.sync, client=self._c, **kwargs)
+        return call(_op_subscriptions__get_subscription_cycle_usage.sync, client=self._c, **bind_account(kwargs, self._account))
 
     def retrieve_item(self, **kwargs):
-        return call(_op_subscriptions__get_subscription_item.sync, client=self._c, **kwargs)
+        return call(_op_subscriptions__get_subscription_item.sync, client=self._c, **bind_account(kwargs, self._account))
 
     def retrieve_split(self, **kwargs):
-        return call(_op_subscriptions__get_subscription_split.sync, client=self._c, **kwargs)
+        return call(_op_subscriptions__get_subscription_split.sync, client=self._c, **bind_account(kwargs, self._account))
 
-    def list_cycles(self, id):
-        return call(_op_subscriptions__list_subscription_cycles.sync, client=self._c, subscription_id=id)
+    def list_cycles(self, id, *, x_selectwin_account=None):
+        return call(_op_subscriptions__list_subscription_cycles.sync, client=self._c, subscription_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def list_items(self, id):
-        return call(_op_subscriptions__list_subscription_items.sync, client=self._c, subscription_id=id)
+    def list_items(self, id, *, x_selectwin_account=None):
+        return call(_op_subscriptions__list_subscription_items.sync, client=self._c, subscription_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def list_splits(self, id):
-        return call(_op_subscriptions__list_subscription_splits.sync, client=self._c, subscription_id=id)
+    def list_splits(self, id, *, x_selectwin_account=None):
+        return call(_op_subscriptions__list_subscription_splits.sync, client=self._c, subscription_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def list_thresholds(self, id):
-        return call(_op_subscriptions__list_subscription_thresholds.sync, client=self._c, subscription_id=id)
+    def list_thresholds(self, id, *, x_selectwin_account=None):
+        return call(_op_subscriptions__list_subscription_thresholds.sync, client=self._c, subscription_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def list_usage(self, id):
-        return call(_op_subscriptions__list_subscription_usage.sync, client=self._c, subscription_id=id)
+    def list_usage(self, id, *, x_selectwin_account=None):
+        return call(_op_subscriptions__list_subscription_usage.sync, client=self._c, subscription_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def list(self, **params):
         """`_op_subscriptions__list_subscriptions` — paginated (sync)."""
-        return SyncPager(lambda **p: call(_op_subscriptions__list_subscriptions.sync, client=self._c, **p), params)
+        return SyncPager(lambda **p: call(_op_subscriptions__list_subscriptions.sync, client=self._c, **bind_account(p, self._account)), params)
 
-    def pause(self, id):
-        return call(_op_subscriptions__pause_subscription.sync, client=self._c, subscription_id=id)
+    def pause(self, id, *, x_selectwin_account=None):
+        return call(_op_subscriptions__pause_subscription.sync, client=self._c, subscription_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def record_usage(self, **kwargs):
         if isinstance(kwargs.get("body"), dict):
             kwargs['body'] = as_model(kwargs['body'], RecordSubscriptionUsageBody)
-        return call(_op_subscriptions__record_subscription_usage.sync, client=self._c, **kwargs)
+        return call(_op_subscriptions__record_subscription_usage.sync, client=self._c, **bind_account(kwargs, self._account))
 
     def remove_item(self, **kwargs):
-        return call(_op_subscriptions__remove_subscription_item.sync, client=self._c, **kwargs)
+        return call(_op_subscriptions__remove_subscription_item.sync, client=self._c, **bind_account(kwargs, self._account))
 
     def remove_split(self, **kwargs):
-        return call(_op_subscriptions__remove_subscription_split.sync, client=self._c, **kwargs)
+        return call(_op_subscriptions__remove_subscription_split.sync, client=self._c, **bind_account(kwargs, self._account))
 
     def remove_threshold(self, **kwargs):
-        return call(_op_subscriptions__remove_subscription_threshold.sync, client=self._c, **kwargs)
+        return call(_op_subscriptions__remove_subscription_threshold.sync, client=self._c, **bind_account(kwargs, self._account))
 
-    def renew_cycle(self, id):
-        return call(_op_subscriptions__renew_subscription_cycle.sync, client=self._c, subscription_id=id)
+    def renew_cycle(self, id, *, x_selectwin_account=None):
+        return call(_op_subscriptions__renew_subscription_cycle.sync, client=self._c, subscription_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def request_card_update(self, id):
-        return call(_op_subscriptions__request_subscription_card_update.sync, client=self._c, subscription_id=id)
+    def request_card_update(self, id, *, x_selectwin_account=None):
+        return call(_op_subscriptions__request_subscription_card_update.sync, client=self._c, subscription_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def resume(self, id):
-        return call(_op_subscriptions__resume_subscription.sync, client=self._c, subscription_id=id)
+    def resume(self, id, *, x_selectwin_account=None):
+        return call(_op_subscriptions__resume_subscription.sync, client=self._c, subscription_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def update_item(self, **kwargs):
         if isinstance(kwargs.get("body"), dict):
             kwargs['body'] = as_model(kwargs['body'], UpdateSubscriptionItemBody)
-        return call(_op_subscriptions__update_subscription_item.sync, client=self._c, **kwargs)
+        return call(_op_subscriptions__update_subscription_item.sync, client=self._c, **bind_account(kwargs, self._account))
 
     def update_item_put(self, **kwargs):
         if isinstance(kwargs.get("body"), dict):
             kwargs['body'] = as_model(kwargs['body'], UpdateSubscriptionItemPutBody)
-        return call(_op_subscriptions__update_subscription_item_put.sync, client=self._c, **kwargs)
+        return call(_op_subscriptions__update_subscription_item_put.sync, client=self._c, **bind_account(kwargs, self._account))
 
     def update_split(self, **kwargs):
         if isinstance(kwargs.get("body"), dict):
             kwargs['body'] = as_model(kwargs['body'], UpdateSubscriptionSplitBody)
-        return call(_op_subscriptions__update_subscription_split.sync, client=self._c, **kwargs)
+        return call(_op_subscriptions__update_subscription_split.sync, client=self._c, **bind_account(kwargs, self._account))
 
     def update_split_put(self, **kwargs):
         if isinstance(kwargs.get("body"), dict):
             kwargs['body'] = as_model(kwargs['body'], UpdateSubscriptionSplitPutBody)
-        return call(_op_subscriptions__update_subscription_split_put.sync, client=self._c, **kwargs)
+        return call(_op_subscriptions__update_subscription_split_put.sync, client=self._c, **bind_account(kwargs, self._account))
 
 
 class TokenizationNamespace:
     raw = _tag_tokenization
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
@@ -819,55 +833,57 @@ class TokenizationNamespace:
 
 class TransactionsNamespace:
     raw = _tag_transactions
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
 
-    def add_dispute_evidence(self, id, body):
-        return call(_op_transactions__add_dispute_evidence.sync, client=self._c, dispute_id=id, body=as_model(body, AddDisputeEvidenceBody))
+    def add_dispute_evidence(self, id, body, *, x_selectwin_account=None):
+        return call(_op_transactions__add_dispute_evidence.sync, client=self._c, dispute_id=id, body=as_model(body, AddDisputeEvidenceBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def cancel(self, id, body):
-        return call(_op_transactions__cancel_transaction.sync, client=self._c, transaction_id=id, body=as_model(body, CancelTransactionBody))
+    def cancel(self, id, body, *, x_selectwin_account=None):
+        return call(_op_transactions__cancel_transaction.sync, client=self._c, transaction_id=id, body=as_model(body, CancelTransactionBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def capture(self, id, body):
-        return call(_op_transactions__capture_transaction.sync, client=self._c, transaction_id=id, body=as_model(body, CaptureTransactionBody))
+    def capture(self, id, body, *, x_selectwin_account=None):
+        return call(_op_transactions__capture_transaction.sync, client=self._c, transaction_id=id, body=as_model(body, CaptureTransactionBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def create(self, body):
-        return call(_op_transactions__create_transaction.sync, client=self._c, body=as_model(body, CreateTransactionBody))
+    def create(self, body, *, x_selectwin_account=None):
+        return call(_op_transactions__create_transaction.sync, client=self._c, body=as_model(body, CreateTransactionBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def retrieve_dispute(self, id):
-        return call(_op_transactions__get_dispute.sync, client=self._c, dispute_id=id)
+    def retrieve_dispute(self, id, *, x_selectwin_account=None):
+        return call(_op_transactions__get_dispute.sync, client=self._c, dispute_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def retrieve(self, id):
-        return call(_op_transactions__get_transaction.sync, client=self._c, transaction_id=id)
+    def retrieve(self, id, *, x_selectwin_account=None):
+        return call(_op_transactions__get_transaction.sync, client=self._c, transaction_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def list_disputes(self, **params):
         """`_op_transactions__list_disputes` — paginated (sync)."""
-        return SyncPager(lambda **p: call(_op_transactions__list_disputes.sync, client=self._c, **p), params)
+        return SyncPager(lambda **p: call(_op_transactions__list_disputes.sync, client=self._c, **bind_account(p, self._account)), params)
 
-    def list_refunds(self, id):
-        return call(_op_transactions__list_transaction_refunds.sync, client=self._c, transaction_id=id)
+    def list_refunds(self, id, *, x_selectwin_account=None):
+        return call(_op_transactions__list_transaction_refunds.sync, client=self._c, transaction_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def list(self, **params):
         """`_op_transactions__list_transactions` — paginated (sync)."""
-        return SyncPager(lambda **p: call(_op_transactions__list_transactions.sync, client=self._c, **p), params)
+        return SyncPager(lambda **p: call(_op_transactions__list_transactions.sync, client=self._c, **bind_account(p, self._account)), params)
 
-    def refund(self, id, body):
-        return call(_op_transactions__refund_transaction.sync, client=self._c, transaction_id=id, body=as_model(body, RefundTransactionBody))
+    def refund(self, id, body, *, x_selectwin_account=None):
+        return call(_op_transactions__refund_transaction.sync, client=self._c, transaction_id=id, body=as_model(body, RefundTransactionBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def search(self, body):
-        return call(_op_transactions__search_transactions.sync, client=self._c, body=as_model(body, SearchTransactionsBody))
+    def search(self, body, *, x_selectwin_account=None):
+        return call(_op_transactions__search_transactions.sync, client=self._c, body=as_model(body, SearchTransactionsBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def submit_dispute(self, id, body):
-        return call(_op_transactions__submit_transaction_dispute.sync, client=self._c, transaction_id=id, body=as_model(body, SubmitTransactionDisputeBody))
+    def submit_dispute(self, id, body, *, x_selectwin_account=None):
+        return call(_op_transactions__submit_transaction_dispute.sync, client=self._c, transaction_id=id, body=as_model(body, SubmitTransactionDisputeBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
 
 class UtilsNamespace:
     raw = _tag_utils
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
@@ -908,292 +924,302 @@ class UtilsNamespace:
 
 class WalletsNamespace:
     raw = _tag_wallets
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
 
-    def create(self, body):
-        return call(_op_wallets__create_wallet.sync, client=self._c, body=as_model(body, CreateWalletBody))
+    def create(self, body, *, x_selectwin_account=None):
+        return call(_op_wallets__create_wallet.sync, client=self._c, body=as_model(body, CreateWalletBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def delete(self, id):
-        return call(_op_wallets__delete_wallet.sync, client=self._c, wallet_id=id)
+    def delete(self, id, *, x_selectwin_account=None):
+        return call(_op_wallets__delete_wallet.sync, client=self._c, wallet_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def retrieve(self, id):
-        return call(_op_wallets__get_wallet.sync, client=self._c, wallet_id=id)
+    def retrieve(self, id, *, x_selectwin_account=None):
+        return call(_op_wallets__get_wallet.sync, client=self._c, wallet_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def list(self, **params):
         """`_op_wallets__list_wallets` — paginated (sync)."""
-        return SyncPager(lambda **p: call(_op_wallets__list_wallets.sync, client=self._c, **p), params)
+        return SyncPager(lambda **p: call(_op_wallets__list_wallets.sync, client=self._c, **bind_account(p, self._account)), params)
 
 
 class WebhooksNamespace:
     raw = _tag_webhooks
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
 
-    def create_endpoint(self, body):
-        return call(_op_webhooks__create_webhook_endpoint.sync, client=self._c, body=as_model(body, CreateWebhookEndpointBody))
+    def create_endpoint(self, body, *, x_selectwin_account=None):
+        return call(_op_webhooks__create_webhook_endpoint.sync, client=self._c, body=as_model(body, CreateWebhookEndpointBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def delete_endpoint(self, **kwargs):
-        return call(_op_webhooks__delete_webhook_endpoint.sync, client=self._c, **kwargs)
+        return call(_op_webhooks__delete_webhook_endpoint.sync, client=self._c, **bind_account(kwargs, self._account))
 
     def retrieve_endpoint(self, **kwargs):
-        return call(_op_webhooks__get_webhook_endpoint.sync, client=self._c, **kwargs)
+        return call(_op_webhooks__get_webhook_endpoint.sync, client=self._c, **bind_account(kwargs, self._account))
 
-    def retrieve_event(self, id):
-        return call(_op_webhooks__get_webhook_event.sync, client=self._c, event_id=id)
+    def retrieve_event(self, id, *, x_selectwin_account=None):
+        return call(_op_webhooks__get_webhook_event.sync, client=self._c, event_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def list_dispatches(self, **params):
         """`_op_webhooks__list_webhook_dispatches` — paginated (sync)."""
-        return SyncPager(lambda **p: call(_op_webhooks__list_webhook_dispatches.sync, client=self._c, **p), params)
+        return SyncPager(lambda **p: call(_op_webhooks__list_webhook_dispatches.sync, client=self._c, **bind_account(p, self._account)), params)
 
     def list_endpoints(self, **params):
         """`_op_webhooks__list_webhook_endpoints` — paginated (sync)."""
-        return SyncPager(lambda **p: call(_op_webhooks__list_webhook_endpoints.sync, client=self._c, **p), params)
+        return SyncPager(lambda **p: call(_op_webhooks__list_webhook_endpoints.sync, client=self._c, **bind_account(p, self._account)), params)
 
     def list_events(self, **params):
         """`_op_webhooks__list_webhook_events` — paginated (sync)."""
-        return SyncPager(lambda **p: call(_op_webhooks__list_webhook_events.sync, client=self._c, **p), params)
+        return SyncPager(lambda **p: call(_op_webhooks__list_webhook_events.sync, client=self._c, **bind_account(p, self._account)), params)
 
     def redispatch(self, **kwargs):
-        return call(_op_webhooks__redispatch_webhook.sync, client=self._c, **kwargs)
+        return call(_op_webhooks__redispatch_webhook.sync, client=self._c, **bind_account(kwargs, self._account))
 
-    def resend_event(self, id):
-        return call(_op_webhooks__resend_webhook_event.sync, client=self._c, event_id=id)
+    def resend_event(self, id, *, x_selectwin_account=None):
+        return call(_op_webhooks__resend_webhook_event.sync, client=self._c, event_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def rotate_secret(self, **kwargs):
-        return call(_op_webhooks__rotate_webhook_secret.sync, client=self._c, **kwargs)
+        return call(_op_webhooks__rotate_webhook_secret.sync, client=self._c, **bind_account(kwargs, self._account))
 
     def test_endpoint(self, **kwargs):
         if isinstance(kwargs.get("body"), dict):
             kwargs['body'] = as_model(kwargs['body'], TestWebhookEndpointBody)
-        return call(_op_webhooks__test_webhook_endpoint.sync, client=self._c, **kwargs)
+        return call(_op_webhooks__test_webhook_endpoint.sync, client=self._c, **bind_account(kwargs, self._account))
 
     def update_endpoint(self, **kwargs):
         if isinstance(kwargs.get("body"), dict):
             kwargs['body'] = as_model(kwargs['body'], UpdateWebhookEndpointBody)
-        return call(_op_webhooks__update_webhook_endpoint.sync, client=self._c, **kwargs)
+        return call(_op_webhooks__update_webhook_endpoint.sync, client=self._c, **bind_account(kwargs, self._account))
 
 
 class WithdrawalsNamespace:
     raw = _tag_withdrawals
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
 
-    def create(self, body):
-        return call(_op_withdrawals__create_withdrawal.sync, client=self._c, body=as_model(body, CreateWithdrawalBody))
+    def create(self, body, *, x_selectwin_account=None):
+        return call(_op_withdrawals__create_withdrawal.sync, client=self._c, body=as_model(body, CreateWithdrawalBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    def retrieve(self, id):
-        return call(_op_withdrawals__get_withdrawal.sync, client=self._c, withdrawal_id=id)
+    def retrieve(self, id, *, x_selectwin_account=None):
+        return call(_op_withdrawals__get_withdrawal.sync, client=self._c, withdrawal_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def list(self, **params):
         """`_op_withdrawals__list_withdrawals` — paginated (sync)."""
-        return SyncPager(lambda **p: call(_op_withdrawals__list_withdrawals.sync, client=self._c, **p), params)
+        return SyncPager(lambda **p: call(_op_withdrawals__list_withdrawals.sync, client=self._c, **bind_account(p, self._account)), params)
 
 
 class AsyncAddressesNamespace:
     raw = _tag_addresses
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
 
-    async def create_address(self, body):
-        return await acall(_op_addresses__create_address.asyncio, client=self._c, body=as_model(body, CreateAddressBody))
+    async def create_address(self, body, *, x_selectwin_account=None):
+        return await acall(_op_addresses__create_address.asyncio, client=self._c, body=as_model(body, CreateAddressBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def delete_address(self, id):
-        return await acall(_op_addresses__delete_address.asyncio, client=self._c, address_id=id)
+    async def delete_address(self, id, *, x_selectwin_account=None):
+        return await acall(_op_addresses__delete_address.asyncio, client=self._c, address_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def retrieve_address(self, id):
-        return await acall(_op_addresses__get_address.asyncio, client=self._c, address_id=id)
+    async def retrieve_address(self, id, *, x_selectwin_account=None):
+        return await acall(_op_addresses__get_address.asyncio, client=self._c, address_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def list(self, **params):
         """`_op_addresses__list_addresses` — paginated (async)."""
-        return AsyncPager(lambda **p: acall(_op_addresses__list_addresses.asyncio, client=self._c, **p), params)
+        return AsyncPager(lambda **p: acall(_op_addresses__list_addresses.asyncio, client=self._c, **bind_account(p, self._account)), params)
 
-    async def update_address(self, id, body):
-        return await acall(_op_addresses__update_address.asyncio, client=self._c, address_id=id, body=as_model(body, UpdateAddressBody))
+    async def update_address(self, id, body, *, x_selectwin_account=None):
+        return await acall(_op_addresses__update_address.asyncio, client=self._c, address_id=id, body=as_model(body, UpdateAddressBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def update_address_patch(self, id, body):
-        return await acall(_op_addresses__update_address_patch.asyncio, client=self._c, address_id=id, body=as_model(body, UpdateAddressPatchBody))
+    async def update_address_patch(self, id, body, *, x_selectwin_account=None):
+        return await acall(_op_addresses__update_address_patch.asyncio, client=self._c, address_id=id, body=as_model(body, UpdateAddressPatchBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
 
 class AsyncCardsNamespace:
     raw = _tag_cards
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
 
-    async def create(self, body):
-        return await acall(_op_cards__create_card.asyncio, client=self._c, body=as_model(body, CreateCardBody))
+    async def create(self, body, *, x_selectwin_account=None):
+        return await acall(_op_cards__create_card.asyncio, client=self._c, body=as_model(body, CreateCardBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def delete(self, id):
-        return await acall(_op_cards__delete_card.asyncio, client=self._c, card_id=id)
+    async def delete(self, id, *, x_selectwin_account=None):
+        return await acall(_op_cards__delete_card.asyncio, client=self._c, card_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def retrieve(self, id):
-        return await acall(_op_cards__get_card.asyncio, client=self._c, card_id=id)
+    async def retrieve(self, id, *, x_selectwin_account=None):
+        return await acall(_op_cards__get_card.asyncio, client=self._c, card_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def list(self, **params):
         """`_op_cards__list_cards` — paginated (async)."""
-        return AsyncPager(lambda **p: acall(_op_cards__list_cards.asyncio, client=self._c, **p), params)
+        return AsyncPager(lambda **p: acall(_op_cards__list_cards.asyncio, client=self._c, **bind_account(p, self._account)), params)
 
 
 class AsyncCheckoutNamespace:
     raw = _tag_checkout
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
 
-    async def create_payment_link(self, body):
-        return await acall(_op_checkout__create_checkout_payment_link.asyncio, client=self._c, body=as_model(body, CreateCheckoutPaymentLinkBody))
+    async def create_payment_link(self, body, *, x_selectwin_account=None):
+        return await acall(_op_checkout__create_checkout_payment_link.asyncio, client=self._c, body=as_model(body, CreateCheckoutPaymentLinkBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def create_session(self, body):
-        return await acall(_op_checkout__create_checkout_session.asyncio, client=self._c, body=as_model(body, CreateCheckoutSessionBody))
+    async def create_session(self, body, *, x_selectwin_account=None):
+        return await acall(_op_checkout__create_checkout_session.asyncio, client=self._c, body=as_model(body, CreateCheckoutSessionBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def create_telemetry_token(self, id):
-        return await acall(_op_checkout__create_checkout_telemetry_token.asyncio, client=self._c, session_id=id)
+    async def create_telemetry_token(self, id, *, x_selectwin_account=None):
+        return await acall(_op_checkout__create_checkout_telemetry_token.asyncio, client=self._c, session_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def delete_payment_link(self, id):
-        return await acall(_op_checkout__delete_checkout_payment_link.asyncio, client=self._c, payment_link_id=id)
+    async def delete_payment_link(self, id, *, x_selectwin_account=None):
+        return await acall(_op_checkout__delete_checkout_payment_link.asyncio, client=self._c, payment_link_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def delete_session(self, id):
-        return await acall(_op_checkout__delete_checkout_session.asyncio, client=self._c, session_id=id)
+    async def delete_session(self, id, *, x_selectwin_account=None):
+        return await acall(_op_checkout__delete_checkout_session.asyncio, client=self._c, session_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def retrieve_payment_link(self, id):
-        return await acall(_op_checkout__get_checkout_payment_link.asyncio, client=self._c, payment_link_id=id)
+    async def retrieve_payment_link(self, id, *, x_selectwin_account=None):
+        return await acall(_op_checkout__get_checkout_payment_link.asyncio, client=self._c, payment_link_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def retrieve_session(self, id):
-        return await acall(_op_checkout__get_checkout_session.asyncio, client=self._c, session_id=id)
+    async def retrieve_session(self, id, *, x_selectwin_account=None):
+        return await acall(_op_checkout__get_checkout_session.asyncio, client=self._c, session_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def retrieve_session_behavior(self, id):
-        return await acall(_op_checkout__get_checkout_session_behavior.asyncio, client=self._c, session_id=id)
+    async def retrieve_session_behavior(self, id, *, x_selectwin_account=None):
+        return await acall(_op_checkout__get_checkout_session_behavior.asyncio, client=self._c, session_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def list_payment_links(self, **params):
         """`_op_checkout__list_checkout_payment_links` — paginated (async)."""
-        return AsyncPager(lambda **p: acall(_op_checkout__list_checkout_payment_links.asyncio, client=self._c, **p), params)
+        return AsyncPager(lambda **p: acall(_op_checkout__list_checkout_payment_links.asyncio, client=self._c, **bind_account(p, self._account)), params)
 
-    async def list_session_events(self, id):
-        return await acall(_op_checkout__list_checkout_session_events.asyncio, client=self._c, session_id=id)
+    async def list_session_events(self, id, *, x_selectwin_account=None):
+        return await acall(_op_checkout__list_checkout_session_events.asyncio, client=self._c, session_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def list_sessions(self, **params):
         """`_op_checkout__list_checkout_sessions` — paginated (async)."""
-        return AsyncPager(lambda **p: acall(_op_checkout__list_checkout_sessions.asyncio, client=self._c, **p), params)
+        return AsyncPager(lambda **p: acall(_op_checkout__list_checkout_sessions.asyncio, client=self._c, **bind_account(p, self._account)), params)
 
-    async def submit_payment(self, id, body):
-        return await acall(_op_checkout__submit_checkout_payment.asyncio, client=self._c, session_id=id, body=as_model(body, SubmitCheckoutPaymentBody))
+    async def submit_payment(self, id, body, *, x_selectwin_account=None):
+        return await acall(_op_checkout__submit_checkout_payment.asyncio, client=self._c, session_id=id, body=as_model(body, SubmitCheckoutPaymentBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def test_payment_link(self, id):
-        return await acall(_op_checkout__test_checkout_payment_link.asyncio, client=self._c, payment_link_id=id)
+    async def test_payment_link(self, id, *, x_selectwin_account=None):
+        return await acall(_op_checkout__test_checkout_payment_link.asyncio, client=self._c, payment_link_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def update_payment_link(self, id, body):
-        return await acall(_op_checkout__update_checkout_payment_link.asyncio, client=self._c, payment_link_id=id, body=as_model(body, UpdateCheckoutPaymentLinkBody))
+    async def update_payment_link(self, id, body, *, x_selectwin_account=None):
+        return await acall(_op_checkout__update_checkout_payment_link.asyncio, client=self._c, payment_link_id=id, body=as_model(body, UpdateCheckoutPaymentLinkBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def update_payment_link_patch(self, id, body):
-        return await acall(_op_checkout__update_checkout_payment_link_patch.asyncio, client=self._c, payment_link_id=id, body=as_model(body, UpdateCheckoutPaymentLinkPatchBody))
+    async def update_payment_link_patch(self, id, body, *, x_selectwin_account=None):
+        return await acall(_op_checkout__update_checkout_payment_link_patch.asyncio, client=self._c, payment_link_id=id, body=as_model(body, UpdateCheckoutPaymentLinkPatchBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def update_session(self, id, body):
-        return await acall(_op_checkout__update_checkout_session.asyncio, client=self._c, session_id=id, body=as_model(body, UpdateCheckoutSessionBody))
+    async def update_session(self, id, body, *, x_selectwin_account=None):
+        return await acall(_op_checkout__update_checkout_session.asyncio, client=self._c, session_id=id, body=as_model(body, UpdateCheckoutSessionBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
 
 class AsyncCouponsNamespace:
     raw = _tag_coupons
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
 
-    async def create(self, body):
-        return await acall(_op_coupons__create_coupon.asyncio, client=self._c, body=as_model(body, CreateCouponBody))
+    async def create(self, body, *, x_selectwin_account=None):
+        return await acall(_op_coupons__create_coupon.asyncio, client=self._c, body=as_model(body, CreateCouponBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def delete(self, id):
-        return await acall(_op_coupons__delete_coupon.asyncio, client=self._c, coupon_id=id)
+    async def delete(self, id, *, x_selectwin_account=None):
+        return await acall(_op_coupons__delete_coupon.asyncio, client=self._c, coupon_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def retrieve(self, id):
-        return await acall(_op_coupons__get_coupon.asyncio, client=self._c, coupon_id=id)
+    async def retrieve(self, id, *, x_selectwin_account=None):
+        return await acall(_op_coupons__get_coupon.asyncio, client=self._c, coupon_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def list(self, **params):
         """`_op_coupons__list_coupons` — paginated (async)."""
-        return AsyncPager(lambda **p: acall(_op_coupons__list_coupons.asyncio, client=self._c, **p), params)
+        return AsyncPager(lambda **p: acall(_op_coupons__list_coupons.asyncio, client=self._c, **bind_account(p, self._account)), params)
 
-    async def patch(self, id, body):
-        return await acall(_op_coupons__patch_coupon.asyncio, client=self._c, coupon_id=id, body=as_model(body, PatchCouponBody))
+    async def patch(self, id, body, *, x_selectwin_account=None):
+        return await acall(_op_coupons__patch_coupon.asyncio, client=self._c, coupon_id=id, body=as_model(body, PatchCouponBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def update(self, id, body):
-        return await acall(_op_coupons__update_coupon.asyncio, client=self._c, coupon_id=id, body=as_model(body, UpdateCouponBody))
+    async def update(self, id, body, *, x_selectwin_account=None):
+        return await acall(_op_coupons__update_coupon.asyncio, client=self._c, coupon_id=id, body=as_model(body, UpdateCouponBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def validate(self, body):
-        return await acall(_op_coupons__validate_coupon.asyncio, client=self._c, body=as_model(body, ValidateCouponBody))
+    async def validate(self, body, *, x_selectwin_account=None):
+        return await acall(_op_coupons__validate_coupon.asyncio, client=self._c, body=as_model(body, ValidateCouponBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
 
 class AsyncCustomersNamespace:
     raw = _tag_customers
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
 
-    async def create(self, body):
-        return await acall(_op_customers__create_customer.asyncio, client=self._c, body=as_model(body, CreateCustomerBody))
+    async def create(self, body, *, x_selectwin_account=None):
+        return await acall(_op_customers__create_customer.asyncio, client=self._c, body=as_model(body, CreateCustomerBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def delete(self, id):
-        return await acall(_op_customers__delete_customer.asyncio, client=self._c, customer_id=id)
+    async def delete(self, id, *, x_selectwin_account=None):
+        return await acall(_op_customers__delete_customer.asyncio, client=self._c, customer_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def retrieve(self, id):
-        return await acall(_op_customers__get_customer.asyncio, client=self._c, customer_id=id)
+    async def retrieve(self, id, *, x_selectwin_account=None):
+        return await acall(_op_customers__get_customer.asyncio, client=self._c, customer_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def list(self, **params):
         """`_op_customers__list_customers` — paginated (async)."""
-        return AsyncPager(lambda **p: acall(_op_customers__list_customers.asyncio, client=self._c, **p), params)
+        return AsyncPager(lambda **p: acall(_op_customers__list_customers.asyncio, client=self._c, **bind_account(p, self._account)), params)
 
-    async def update(self, id, body):
-        return await acall(_op_customers__update_customer.asyncio, client=self._c, customer_id=id, body=as_model(body, UpdateCustomerBody))
+    async def update(self, id, body, *, x_selectwin_account=None):
+        return await acall(_op_customers__update_customer.asyncio, client=self._c, customer_id=id, body=as_model(body, UpdateCustomerBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def update_put(self, id, body):
-        return await acall(_op_customers__update_customer_put.asyncio, client=self._c, customer_id=id, body=as_model(body, UpdateCustomerPutBody))
+    async def update_put(self, id, body, *, x_selectwin_account=None):
+        return await acall(_op_customers__update_customer_put.asyncio, client=self._c, customer_id=id, body=as_model(body, UpdateCustomerPutBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
 
 class AsyncFinanceNamespace:
     raw = _tag_finance
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
 
     async def create_debt_settlement(self, **kwargs):
-        return await acall(_op_finance__create_debt_settlement.asyncio, client=self._c, **kwargs)
+        return await acall(_op_finance__create_debt_settlement.asyncio, client=self._c, **bind_account(kwargs, self._account))
 
     async def retrieve_balance(self, **kwargs):
-        return await acall(_op_finance__get_balance.asyncio, client=self._c, **kwargs)
+        return await acall(_op_finance__get_balance.asyncio, client=self._c, **bind_account(kwargs, self._account))
 
     def list_balance_history(self, **params):
         """`_op_finance__list_balance_history` — paginated (async)."""
-        return AsyncPager(lambda **p: acall(_op_finance__list_balance_history.asyncio, client=self._c, **p), params)
+        return AsyncPager(lambda **p: acall(_op_finance__list_balance_history.asyncio, client=self._c, **bind_account(p, self._account)), params)
 
     def list_debt_settlements(self, **params):
         """`_op_finance__list_debt_settlements` — paginated (async)."""
-        return AsyncPager(lambda **p: acall(_op_finance__list_debt_settlements.asyncio, client=self._c, **p), params)
+        return AsyncPager(lambda **p: acall(_op_finance__list_debt_settlements.asyncio, client=self._c, **bind_account(p, self._account)), params)
 
 
 class AsyncMarketplaceNamespace:
     raw = _tag_marketplace
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
@@ -1317,8 +1343,9 @@ class AsyncMarketplaceNamespace:
 
 class AsyncPricingNamespace:
     raw = _tag_pricing
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
@@ -1329,96 +1356,100 @@ class AsyncPricingNamespace:
 
 class AsyncProductsNamespace:
     raw = _tag_products
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
 
-    async def create(self, body):
-        return await acall(_op_products__create_product.asyncio, client=self._c, body=as_model(body, CreateProductBody))
+    async def create(self, body, *, x_selectwin_account=None):
+        return await acall(_op_products__create_product.asyncio, client=self._c, body=as_model(body, CreateProductBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def delete(self, id):
-        return await acall(_op_products__delete_product.asyncio, client=self._c, product_id=id)
+    async def delete(self, id, *, x_selectwin_account=None):
+        return await acall(_op_products__delete_product.asyncio, client=self._c, product_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def retrieve(self, id):
-        return await acall(_op_products__get_product.asyncio, client=self._c, product_id=id)
+    async def retrieve(self, id, *, x_selectwin_account=None):
+        return await acall(_op_products__get_product.asyncio, client=self._c, product_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def list(self, **params):
         """`_op_products__list_products` — paginated (async)."""
-        return AsyncPager(lambda **p: acall(_op_products__list_products.asyncio, client=self._c, **p), params)
+        return AsyncPager(lambda **p: acall(_op_products__list_products.asyncio, client=self._c, **bind_account(p, self._account)), params)
 
-    async def update(self, id, body):
-        return await acall(_op_products__update_product.asyncio, client=self._c, product_id=id, body=as_model(body, UpdateProductBody))
+    async def update(self, id, body, *, x_selectwin_account=None):
+        return await acall(_op_products__update_product.asyncio, client=self._c, product_id=id, body=as_model(body, UpdateProductBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def update_put(self, id, body):
-        return await acall(_op_products__update_product_put.asyncio, client=self._c, product_id=id, body=as_model(body, UpdateProductPutBody))
+    async def update_put(self, id, body, *, x_selectwin_account=None):
+        return await acall(_op_products__update_product_put.asyncio, client=self._c, product_id=id, body=as_model(body, UpdateProductPutBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
 
 class AsyncProductsVariantsNamespace:
     raw = _tag_products_variants
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
 
-    async def create(self, id, body):
-        return await acall(_op_products_variants__create_product_variant.asyncio, client=self._c, product_id=id, body=as_model(body, CreateProductVariantBody))
+    async def create(self, id, body, *, x_selectwin_account=None):
+        return await acall(_op_products_variants__create_product_variant.asyncio, client=self._c, product_id=id, body=as_model(body, CreateProductVariantBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     async def delete(self, **kwargs):
-        return await acall(_op_products_variants__delete_product_variant.asyncio, client=self._c, **kwargs)
+        return await acall(_op_products_variants__delete_product_variant.asyncio, client=self._c, **bind_account(kwargs, self._account))
 
-    async def delete_variant(self, id):
-        return await acall(_op_products_variants__delete_variant.asyncio, client=self._c, variant_id=id)
+    async def delete_variant(self, id, *, x_selectwin_account=None):
+        return await acall(_op_products_variants__delete_variant.asyncio, client=self._c, variant_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     async def retrieve(self, **kwargs):
-        return await acall(_op_products_variants__get_product_variant.asyncio, client=self._c, **kwargs)
+        return await acall(_op_products_variants__get_product_variant.asyncio, client=self._c, **bind_account(kwargs, self._account))
 
-    async def get_variant(self, id):
-        return await acall(_op_products_variants__get_variant.asyncio, client=self._c, variant_id=id)
+    async def get_variant(self, id, *, x_selectwin_account=None):
+        return await acall(_op_products_variants__get_variant.asyncio, client=self._c, variant_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def list_all(self, **params):
         """`_op_products_variants__list_all_variants` — paginated (async)."""
-        return AsyncPager(lambda **p: acall(_op_products_variants__list_all_variants.asyncio, client=self._c, **p), params)
+        return AsyncPager(lambda **p: acall(_op_products_variants__list_all_variants.asyncio, client=self._c, **bind_account(p, self._account)), params)
 
-    async def list(self, id):
-        return await acall(_op_products_variants__list_product_variants.asyncio, client=self._c, product_id=id)
+    async def list(self, id, *, x_selectwin_account=None):
+        return await acall(_op_products_variants__list_product_variants.asyncio, client=self._c, product_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     async def update(self, **kwargs):
         if isinstance(kwargs.get("body"), dict):
             kwargs['body'] = as_model(kwargs['body'], UpdateProductVariantBody)
-        return await acall(_op_products_variants__update_product_variant.asyncio, client=self._c, **kwargs)
+        return await acall(_op_products_variants__update_product_variant.asyncio, client=self._c, **bind_account(kwargs, self._account))
 
     async def update_put(self, **kwargs):
         if isinstance(kwargs.get("body"), dict):
             kwargs['body'] = as_model(kwargs['body'], UpdateProductVariantPutBody)
-        return await acall(_op_products_variants__update_product_variant_put.asyncio, client=self._c, **kwargs)
+        return await acall(_op_products_variants__update_product_variant_put.asyncio, client=self._c, **bind_account(kwargs, self._account))
 
 
 class AsyncReceivablesNamespace:
     raw = _tag_receivables
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
 
-    async def retrieve(self, id):
-        return await acall(_op_receivables__get_receivable.asyncio, client=self._c, receivable_id=id)
+    async def retrieve(self, id, *, x_selectwin_account=None):
+        return await acall(_op_receivables__get_receivable.asyncio, client=self._c, receivable_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def list(self, **params):
         """`_op_receivables__list_receivables` — paginated (async)."""
-        return AsyncPager(lambda **p: acall(_op_receivables__list_receivables.asyncio, client=self._c, **p), params)
+        return AsyncPager(lambda **p: acall(_op_receivables__list_receivables.asyncio, client=self._c, **bind_account(p, self._account)), params)
 
     async def receivables_schedule(self, **kwargs):
-        return await acall(_op_receivables__receivables_schedule.asyncio, client=self._c, **kwargs)
+        return await acall(_op_receivables__receivables_schedule.asyncio, client=self._c, **bind_account(kwargs, self._account))
 
 
 class AsyncSimulatorsNamespace:
     raw = _tag_simulators
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
@@ -1435,112 +1466,114 @@ class AsyncSimulatorsNamespace:
 
 class AsyncSubscriptionsNamespace:
     raw = _tag_subscriptions
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
 
-    async def add_item(self, id, body):
-        return await acall(_op_subscriptions__add_subscription_item.asyncio, client=self._c, subscription_id=id, body=as_model(body, AddSubscriptionItemBody))
+    async def add_item(self, id, body, *, x_selectwin_account=None):
+        return await acall(_op_subscriptions__add_subscription_item.asyncio, client=self._c, subscription_id=id, body=as_model(body, AddSubscriptionItemBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def add_split(self, id, body):
-        return await acall(_op_subscriptions__add_subscription_split.asyncio, client=self._c, subscription_id=id, body=as_model(body, AddSubscriptionSplitBody))
+    async def add_split(self, id, body, *, x_selectwin_account=None):
+        return await acall(_op_subscriptions__add_subscription_split.asyncio, client=self._c, subscription_id=id, body=as_model(body, AddSubscriptionSplitBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def add_threshold(self, id, body):
-        return await acall(_op_subscriptions__add_subscription_threshold.asyncio, client=self._c, subscription_id=id, body=as_model(body, AddSubscriptionThresholdBody))
+    async def add_threshold(self, id, body, *, x_selectwin_account=None):
+        return await acall(_op_subscriptions__add_subscription_threshold.asyncio, client=self._c, subscription_id=id, body=as_model(body, AddSubscriptionThresholdBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def cancel(self, id, body):
-        return await acall(_op_subscriptions__cancel_subscription.asyncio, client=self._c, subscription_id=id, body=as_model(body, CancelSubscriptionBody))
+    async def cancel(self, id, body, *, x_selectwin_account=None):
+        return await acall(_op_subscriptions__cancel_subscription.asyncio, client=self._c, subscription_id=id, body=as_model(body, CancelSubscriptionBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def create(self, body):
-        return await acall(_op_subscriptions__create_subscription.asyncio, client=self._c, body=as_model(body, CreateSubscriptionBody))
+    async def create(self, body, *, x_selectwin_account=None):
+        return await acall(_op_subscriptions__create_subscription.asyncio, client=self._c, body=as_model(body, CreateSubscriptionBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def retrieve(self, id):
-        return await acall(_op_subscriptions__get_subscription.asyncio, client=self._c, subscription_id=id)
+    async def retrieve(self, id, *, x_selectwin_account=None):
+        return await acall(_op_subscriptions__get_subscription.asyncio, client=self._c, subscription_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     async def retrieve_cycle(self, **kwargs):
-        return await acall(_op_subscriptions__get_subscription_cycle.asyncio, client=self._c, **kwargs)
+        return await acall(_op_subscriptions__get_subscription_cycle.asyncio, client=self._c, **bind_account(kwargs, self._account))
 
     async def retrieve_cycle_usage(self, **kwargs):
-        return await acall(_op_subscriptions__get_subscription_cycle_usage.asyncio, client=self._c, **kwargs)
+        return await acall(_op_subscriptions__get_subscription_cycle_usage.asyncio, client=self._c, **bind_account(kwargs, self._account))
 
     async def retrieve_item(self, **kwargs):
-        return await acall(_op_subscriptions__get_subscription_item.asyncio, client=self._c, **kwargs)
+        return await acall(_op_subscriptions__get_subscription_item.asyncio, client=self._c, **bind_account(kwargs, self._account))
 
     async def retrieve_split(self, **kwargs):
-        return await acall(_op_subscriptions__get_subscription_split.asyncio, client=self._c, **kwargs)
+        return await acall(_op_subscriptions__get_subscription_split.asyncio, client=self._c, **bind_account(kwargs, self._account))
 
-    async def list_cycles(self, id):
-        return await acall(_op_subscriptions__list_subscription_cycles.asyncio, client=self._c, subscription_id=id)
+    async def list_cycles(self, id, *, x_selectwin_account=None):
+        return await acall(_op_subscriptions__list_subscription_cycles.asyncio, client=self._c, subscription_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def list_items(self, id):
-        return await acall(_op_subscriptions__list_subscription_items.asyncio, client=self._c, subscription_id=id)
+    async def list_items(self, id, *, x_selectwin_account=None):
+        return await acall(_op_subscriptions__list_subscription_items.asyncio, client=self._c, subscription_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def list_splits(self, id):
-        return await acall(_op_subscriptions__list_subscription_splits.asyncio, client=self._c, subscription_id=id)
+    async def list_splits(self, id, *, x_selectwin_account=None):
+        return await acall(_op_subscriptions__list_subscription_splits.asyncio, client=self._c, subscription_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def list_thresholds(self, id):
-        return await acall(_op_subscriptions__list_subscription_thresholds.asyncio, client=self._c, subscription_id=id)
+    async def list_thresholds(self, id, *, x_selectwin_account=None):
+        return await acall(_op_subscriptions__list_subscription_thresholds.asyncio, client=self._c, subscription_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def list_usage(self, id):
-        return await acall(_op_subscriptions__list_subscription_usage.asyncio, client=self._c, subscription_id=id)
+    async def list_usage(self, id, *, x_selectwin_account=None):
+        return await acall(_op_subscriptions__list_subscription_usage.asyncio, client=self._c, subscription_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def list(self, **params):
         """`_op_subscriptions__list_subscriptions` — paginated (async)."""
-        return AsyncPager(lambda **p: acall(_op_subscriptions__list_subscriptions.asyncio, client=self._c, **p), params)
+        return AsyncPager(lambda **p: acall(_op_subscriptions__list_subscriptions.asyncio, client=self._c, **bind_account(p, self._account)), params)
 
-    async def pause(self, id):
-        return await acall(_op_subscriptions__pause_subscription.asyncio, client=self._c, subscription_id=id)
+    async def pause(self, id, *, x_selectwin_account=None):
+        return await acall(_op_subscriptions__pause_subscription.asyncio, client=self._c, subscription_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     async def record_usage(self, **kwargs):
         if isinstance(kwargs.get("body"), dict):
             kwargs['body'] = as_model(kwargs['body'], RecordSubscriptionUsageBody)
-        return await acall(_op_subscriptions__record_subscription_usage.asyncio, client=self._c, **kwargs)
+        return await acall(_op_subscriptions__record_subscription_usage.asyncio, client=self._c, **bind_account(kwargs, self._account))
 
     async def remove_item(self, **kwargs):
-        return await acall(_op_subscriptions__remove_subscription_item.asyncio, client=self._c, **kwargs)
+        return await acall(_op_subscriptions__remove_subscription_item.asyncio, client=self._c, **bind_account(kwargs, self._account))
 
     async def remove_split(self, **kwargs):
-        return await acall(_op_subscriptions__remove_subscription_split.asyncio, client=self._c, **kwargs)
+        return await acall(_op_subscriptions__remove_subscription_split.asyncio, client=self._c, **bind_account(kwargs, self._account))
 
     async def remove_threshold(self, **kwargs):
-        return await acall(_op_subscriptions__remove_subscription_threshold.asyncio, client=self._c, **kwargs)
+        return await acall(_op_subscriptions__remove_subscription_threshold.asyncio, client=self._c, **bind_account(kwargs, self._account))
 
-    async def renew_cycle(self, id):
-        return await acall(_op_subscriptions__renew_subscription_cycle.asyncio, client=self._c, subscription_id=id)
+    async def renew_cycle(self, id, *, x_selectwin_account=None):
+        return await acall(_op_subscriptions__renew_subscription_cycle.asyncio, client=self._c, subscription_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def request_card_update(self, id):
-        return await acall(_op_subscriptions__request_subscription_card_update.asyncio, client=self._c, subscription_id=id)
+    async def request_card_update(self, id, *, x_selectwin_account=None):
+        return await acall(_op_subscriptions__request_subscription_card_update.asyncio, client=self._c, subscription_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def resume(self, id):
-        return await acall(_op_subscriptions__resume_subscription.asyncio, client=self._c, subscription_id=id)
+    async def resume(self, id, *, x_selectwin_account=None):
+        return await acall(_op_subscriptions__resume_subscription.asyncio, client=self._c, subscription_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     async def update_item(self, **kwargs):
         if isinstance(kwargs.get("body"), dict):
             kwargs['body'] = as_model(kwargs['body'], UpdateSubscriptionItemBody)
-        return await acall(_op_subscriptions__update_subscription_item.asyncio, client=self._c, **kwargs)
+        return await acall(_op_subscriptions__update_subscription_item.asyncio, client=self._c, **bind_account(kwargs, self._account))
 
     async def update_item_put(self, **kwargs):
         if isinstance(kwargs.get("body"), dict):
             kwargs['body'] = as_model(kwargs['body'], UpdateSubscriptionItemPutBody)
-        return await acall(_op_subscriptions__update_subscription_item_put.asyncio, client=self._c, **kwargs)
+        return await acall(_op_subscriptions__update_subscription_item_put.asyncio, client=self._c, **bind_account(kwargs, self._account))
 
     async def update_split(self, **kwargs):
         if isinstance(kwargs.get("body"), dict):
             kwargs['body'] = as_model(kwargs['body'], UpdateSubscriptionSplitBody)
-        return await acall(_op_subscriptions__update_subscription_split.asyncio, client=self._c, **kwargs)
+        return await acall(_op_subscriptions__update_subscription_split.asyncio, client=self._c, **bind_account(kwargs, self._account))
 
     async def update_split_put(self, **kwargs):
         if isinstance(kwargs.get("body"), dict):
             kwargs['body'] = as_model(kwargs['body'], UpdateSubscriptionSplitPutBody)
-        return await acall(_op_subscriptions__update_subscription_split_put.asyncio, client=self._c, **kwargs)
+        return await acall(_op_subscriptions__update_subscription_split_put.asyncio, client=self._c, **bind_account(kwargs, self._account))
 
 
 class AsyncTokenizationNamespace:
     raw = _tag_tokenization
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
@@ -1556,55 +1589,57 @@ class AsyncTokenizationNamespace:
 
 class AsyncTransactionsNamespace:
     raw = _tag_transactions
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
 
-    async def add_dispute_evidence(self, id, body):
-        return await acall(_op_transactions__add_dispute_evidence.asyncio, client=self._c, dispute_id=id, body=as_model(body, AddDisputeEvidenceBody))
+    async def add_dispute_evidence(self, id, body, *, x_selectwin_account=None):
+        return await acall(_op_transactions__add_dispute_evidence.asyncio, client=self._c, dispute_id=id, body=as_model(body, AddDisputeEvidenceBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def cancel(self, id, body):
-        return await acall(_op_transactions__cancel_transaction.asyncio, client=self._c, transaction_id=id, body=as_model(body, CancelTransactionBody))
+    async def cancel(self, id, body, *, x_selectwin_account=None):
+        return await acall(_op_transactions__cancel_transaction.asyncio, client=self._c, transaction_id=id, body=as_model(body, CancelTransactionBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def capture(self, id, body):
-        return await acall(_op_transactions__capture_transaction.asyncio, client=self._c, transaction_id=id, body=as_model(body, CaptureTransactionBody))
+    async def capture(self, id, body, *, x_selectwin_account=None):
+        return await acall(_op_transactions__capture_transaction.asyncio, client=self._c, transaction_id=id, body=as_model(body, CaptureTransactionBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def create(self, body):
-        return await acall(_op_transactions__create_transaction.asyncio, client=self._c, body=as_model(body, CreateTransactionBody))
+    async def create(self, body, *, x_selectwin_account=None):
+        return await acall(_op_transactions__create_transaction.asyncio, client=self._c, body=as_model(body, CreateTransactionBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def retrieve_dispute(self, id):
-        return await acall(_op_transactions__get_dispute.asyncio, client=self._c, dispute_id=id)
+    async def retrieve_dispute(self, id, *, x_selectwin_account=None):
+        return await acall(_op_transactions__get_dispute.asyncio, client=self._c, dispute_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def retrieve(self, id):
-        return await acall(_op_transactions__get_transaction.asyncio, client=self._c, transaction_id=id)
+    async def retrieve(self, id, *, x_selectwin_account=None):
+        return await acall(_op_transactions__get_transaction.asyncio, client=self._c, transaction_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def list_disputes(self, **params):
         """`_op_transactions__list_disputes` — paginated (async)."""
-        return AsyncPager(lambda **p: acall(_op_transactions__list_disputes.asyncio, client=self._c, **p), params)
+        return AsyncPager(lambda **p: acall(_op_transactions__list_disputes.asyncio, client=self._c, **bind_account(p, self._account)), params)
 
-    async def list_refunds(self, id):
-        return await acall(_op_transactions__list_transaction_refunds.asyncio, client=self._c, transaction_id=id)
+    async def list_refunds(self, id, *, x_selectwin_account=None):
+        return await acall(_op_transactions__list_transaction_refunds.asyncio, client=self._c, transaction_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def list(self, **params):
         """`_op_transactions__list_transactions` — paginated (async)."""
-        return AsyncPager(lambda **p: acall(_op_transactions__list_transactions.asyncio, client=self._c, **p), params)
+        return AsyncPager(lambda **p: acall(_op_transactions__list_transactions.asyncio, client=self._c, **bind_account(p, self._account)), params)
 
-    async def refund(self, id, body):
-        return await acall(_op_transactions__refund_transaction.asyncio, client=self._c, transaction_id=id, body=as_model(body, RefundTransactionBody))
+    async def refund(self, id, body, *, x_selectwin_account=None):
+        return await acall(_op_transactions__refund_transaction.asyncio, client=self._c, transaction_id=id, body=as_model(body, RefundTransactionBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def search(self, body):
-        return await acall(_op_transactions__search_transactions.asyncio, client=self._c, body=as_model(body, SearchTransactionsBody))
+    async def search(self, body, *, x_selectwin_account=None):
+        return await acall(_op_transactions__search_transactions.asyncio, client=self._c, body=as_model(body, SearchTransactionsBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def submit_dispute(self, id, body):
-        return await acall(_op_transactions__submit_transaction_dispute.asyncio, client=self._c, transaction_id=id, body=as_model(body, SubmitTransactionDisputeBody))
+    async def submit_dispute(self, id, body, *, x_selectwin_account=None):
+        return await acall(_op_transactions__submit_transaction_dispute.asyncio, client=self._c, transaction_id=id, body=as_model(body, SubmitTransactionDisputeBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
 
 class AsyncUtilsNamespace:
     raw = _tag_utils
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
@@ -1645,95 +1680,98 @@ class AsyncUtilsNamespace:
 
 class AsyncWalletsNamespace:
     raw = _tag_wallets
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
 
-    async def create(self, body):
-        return await acall(_op_wallets__create_wallet.asyncio, client=self._c, body=as_model(body, CreateWalletBody))
+    async def create(self, body, *, x_selectwin_account=None):
+        return await acall(_op_wallets__create_wallet.asyncio, client=self._c, body=as_model(body, CreateWalletBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def delete(self, id):
-        return await acall(_op_wallets__delete_wallet.asyncio, client=self._c, wallet_id=id)
+    async def delete(self, id, *, x_selectwin_account=None):
+        return await acall(_op_wallets__delete_wallet.asyncio, client=self._c, wallet_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def retrieve(self, id):
-        return await acall(_op_wallets__get_wallet.asyncio, client=self._c, wallet_id=id)
+    async def retrieve(self, id, *, x_selectwin_account=None):
+        return await acall(_op_wallets__get_wallet.asyncio, client=self._c, wallet_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def list(self, **params):
         """`_op_wallets__list_wallets` — paginated (async)."""
-        return AsyncPager(lambda **p: acall(_op_wallets__list_wallets.asyncio, client=self._c, **p), params)
+        return AsyncPager(lambda **p: acall(_op_wallets__list_wallets.asyncio, client=self._c, **bind_account(p, self._account)), params)
 
 
 class AsyncWebhooksNamespace:
     raw = _tag_webhooks
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
 
-    async def create_endpoint(self, body):
-        return await acall(_op_webhooks__create_webhook_endpoint.asyncio, client=self._c, body=as_model(body, CreateWebhookEndpointBody))
+    async def create_endpoint(self, body, *, x_selectwin_account=None):
+        return await acall(_op_webhooks__create_webhook_endpoint.asyncio, client=self._c, body=as_model(body, CreateWebhookEndpointBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     async def delete_endpoint(self, **kwargs):
-        return await acall(_op_webhooks__delete_webhook_endpoint.asyncio, client=self._c, **kwargs)
+        return await acall(_op_webhooks__delete_webhook_endpoint.asyncio, client=self._c, **bind_account(kwargs, self._account))
 
     async def retrieve_endpoint(self, **kwargs):
-        return await acall(_op_webhooks__get_webhook_endpoint.asyncio, client=self._c, **kwargs)
+        return await acall(_op_webhooks__get_webhook_endpoint.asyncio, client=self._c, **bind_account(kwargs, self._account))
 
-    async def retrieve_event(self, id):
-        return await acall(_op_webhooks__get_webhook_event.asyncio, client=self._c, event_id=id)
+    async def retrieve_event(self, id, *, x_selectwin_account=None):
+        return await acall(_op_webhooks__get_webhook_event.asyncio, client=self._c, event_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def list_dispatches(self, **params):
         """`_op_webhooks__list_webhook_dispatches` — paginated (async)."""
-        return AsyncPager(lambda **p: acall(_op_webhooks__list_webhook_dispatches.asyncio, client=self._c, **p), params)
+        return AsyncPager(lambda **p: acall(_op_webhooks__list_webhook_dispatches.asyncio, client=self._c, **bind_account(p, self._account)), params)
 
     def list_endpoints(self, **params):
         """`_op_webhooks__list_webhook_endpoints` — paginated (async)."""
-        return AsyncPager(lambda **p: acall(_op_webhooks__list_webhook_endpoints.asyncio, client=self._c, **p), params)
+        return AsyncPager(lambda **p: acall(_op_webhooks__list_webhook_endpoints.asyncio, client=self._c, **bind_account(p, self._account)), params)
 
     def list_events(self, **params):
         """`_op_webhooks__list_webhook_events` — paginated (async)."""
-        return AsyncPager(lambda **p: acall(_op_webhooks__list_webhook_events.asyncio, client=self._c, **p), params)
+        return AsyncPager(lambda **p: acall(_op_webhooks__list_webhook_events.asyncio, client=self._c, **bind_account(p, self._account)), params)
 
     async def redispatch(self, **kwargs):
-        return await acall(_op_webhooks__redispatch_webhook.asyncio, client=self._c, **kwargs)
+        return await acall(_op_webhooks__redispatch_webhook.asyncio, client=self._c, **bind_account(kwargs, self._account))
 
-    async def resend_event(self, id):
-        return await acall(_op_webhooks__resend_webhook_event.asyncio, client=self._c, event_id=id)
+    async def resend_event(self, id, *, x_selectwin_account=None):
+        return await acall(_op_webhooks__resend_webhook_event.asyncio, client=self._c, event_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     async def rotate_secret(self, **kwargs):
-        return await acall(_op_webhooks__rotate_webhook_secret.asyncio, client=self._c, **kwargs)
+        return await acall(_op_webhooks__rotate_webhook_secret.asyncio, client=self._c, **bind_account(kwargs, self._account))
 
     async def test_endpoint(self, **kwargs):
         if isinstance(kwargs.get("body"), dict):
             kwargs['body'] = as_model(kwargs['body'], TestWebhookEndpointBody)
-        return await acall(_op_webhooks__test_webhook_endpoint.asyncio, client=self._c, **kwargs)
+        return await acall(_op_webhooks__test_webhook_endpoint.asyncio, client=self._c, **bind_account(kwargs, self._account))
 
     async def update_endpoint(self, **kwargs):
         if isinstance(kwargs.get("body"), dict):
             kwargs['body'] = as_model(kwargs['body'], UpdateWebhookEndpointBody)
-        return await acall(_op_webhooks__update_webhook_endpoint.asyncio, client=self._c, **kwargs)
+        return await acall(_op_webhooks__update_webhook_endpoint.asyncio, client=self._c, **bind_account(kwargs, self._account))
 
 
 class AsyncWithdrawalsNamespace:
     raw = _tag_withdrawals
-    def __init__(self, client):
+    def __init__(self, client, account=None):
         self._c = client
+        self._account = account
     @property
     def client(self):
         return self._c
 
-    async def create(self, body):
-        return await acall(_op_withdrawals__create_withdrawal.asyncio, client=self._c, body=as_model(body, CreateWithdrawalBody))
+    async def create(self, body, *, x_selectwin_account=None):
+        return await acall(_op_withdrawals__create_withdrawal.asyncio, client=self._c, body=as_model(body, CreateWithdrawalBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
-    async def retrieve(self, id):
-        return await acall(_op_withdrawals__get_withdrawal.asyncio, client=self._c, withdrawal_id=id)
+    async def retrieve(self, id, *, x_selectwin_account=None):
+        return await acall(_op_withdrawals__get_withdrawal.asyncio, client=self._c, withdrawal_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def list(self, **params):
         """`_op_withdrawals__list_withdrawals` — paginated (async)."""
-        return AsyncPager(lambda **p: acall(_op_withdrawals__list_withdrawals.asyncio, client=self._c, **p), params)
+        return AsyncPager(lambda **p: acall(_op_withdrawals__list_withdrawals.asyncio, client=self._c, **bind_account(p, self._account)), params)
 
 
 #: (attribute, sync namespace class, async namespace class) for each resource.
