@@ -11,6 +11,7 @@ from ._support import call, acall, as_model, bind_account, resolve_account
 from ._core.api import addresses as _tag_addresses
 from ._core.api import cards as _tag_cards
 from ._core.api import checkout as _tag_checkout
+from ._core.api import companies as _tag_companies
 from ._core.api import coupons as _tag_coupons
 from ._core.api import customers as _tag_customers
 from ._core.api import finance as _tag_finance
@@ -53,6 +54,7 @@ from ._core.api.checkout import test_checkout_payment_link as _op_checkout__test
 from ._core.api.checkout import update_checkout_payment_link as _op_checkout__update_checkout_payment_link
 from ._core.api.checkout import update_checkout_payment_link_patch as _op_checkout__update_checkout_payment_link_patch
 from ._core.api.checkout import update_checkout_session as _op_checkout__update_checkout_session
+from ._core.api.companies import get_company_fees as _op_companies__get_company_fees
 from ._core.api.coupons import create_coupon as _op_coupons__create_coupon
 from ._core.api.coupons import delete_coupon as _op_coupons__delete_coupon
 from ._core.api.coupons import get_coupon as _op_coupons__get_coupon
@@ -372,6 +374,19 @@ class CheckoutNamespace:
 
     def update_session(self, id, body, *, x_selectwin_account=None):
         return call(_op_checkout__update_checkout_session.sync, client=self._c, session_id=id, body=as_model(body, UpdateCheckoutSessionBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
+
+
+class CompaniesNamespace:
+    raw = _tag_companies
+    def __init__(self, client, account=None):
+        self._c = client
+        self._account = account
+    @property
+    def client(self):
+        return self._c
+
+    def retrieve_fees(self, **kwargs):
+        return call(_op_companies__get_company_fees.sync, client=self._c, **bind_account(kwargs, self._account))
 
 
 class CouponsNamespace:
@@ -1130,6 +1145,19 @@ class AsyncCheckoutNamespace:
         return await acall(_op_checkout__update_checkout_session.asyncio, client=self._c, session_id=id, body=as_model(body, UpdateCheckoutSessionBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
 
+class AsyncCompaniesNamespace:
+    raw = _tag_companies
+    def __init__(self, client, account=None):
+        self._c = client
+        self._account = account
+    @property
+    def client(self):
+        return self._c
+
+    async def retrieve_fees(self, **kwargs):
+        return await acall(_op_companies__get_company_fees.asyncio, client=self._c, **bind_account(kwargs, self._account))
+
+
 class AsyncCouponsNamespace:
     raw = _tag_coupons
     def __init__(self, client, account=None):
@@ -1779,6 +1807,7 @@ NAMESPACES = [
     ('addresses', AddressesNamespace, AsyncAddressesNamespace),
     ('cards', CardsNamespace, AsyncCardsNamespace),
     ('checkout', CheckoutNamespace, AsyncCheckoutNamespace),
+    ('companies', CompaniesNamespace, AsyncCompaniesNamespace),
     ('coupons', CouponsNamespace, AsyncCouponsNamespace),
     ('customers', CustomersNamespace, AsyncCustomersNamespace),
     ('finance', FinanceNamespace, AsyncFinanceNamespace),

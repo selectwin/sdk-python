@@ -5,6 +5,10 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 
+from ..models.list_sub_accounts_response_200_data_item_environment import (
+    ListSubAccountsResponse200DataItemEnvironment,
+)
+
 if TYPE_CHECKING:
     from ..models.list_sub_accounts_response_200_data_item_platform_fee_type_0 import (
         ListSubAccountsResponse200DataItemPlatformFeeType0,
@@ -30,6 +34,9 @@ class ListSubAccountsResponse200DataItem:
         approved_at (None | str): When the registration was approved; `null` when never.
         volume_30_d_cents (int | None): Approved sales of the sub-account in the last 30 days, in cents (production
             only); `null` when it could not be read.
+        environment (ListSubAccountsResponse200DataItemEnvironment): Where the sub-account exists: `live` is a real
+            account; `sandbox` is a test sub-account, created with a sandbox key, that exists only in the sandbox (its
+            registration review is simulated and it never operates in production).
     """
 
     id: str
@@ -41,6 +48,7 @@ class ListSubAccountsResponse200DataItem:
     kyc_submitted_at: None | str
     approved_at: None | str
     volume_30_d_cents: int | None
+    environment: ListSubAccountsResponse200DataItemEnvironment
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.list_sub_accounts_response_200_data_item_platform_fee_type_0 import (
@@ -76,6 +84,8 @@ class ListSubAccountsResponse200DataItem:
         volume_30_d_cents: int | None
         volume_30_d_cents = self.volume_30_d_cents
 
+        environment = self.environment.value
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
@@ -89,6 +99,7 @@ class ListSubAccountsResponse200DataItem:
                 "kycSubmittedAt": kyc_submitted_at,
                 "approvedAt": approved_at,
                 "volume30dCents": volume_30_d_cents,
+                "environment": environment,
             }
         )
 
@@ -161,6 +172,10 @@ class ListSubAccountsResponse200DataItem:
 
         volume_30_d_cents = _parse_volume_30_d_cents(d.pop("volume30dCents"))
 
+        environment = ListSubAccountsResponse200DataItemEnvironment(
+            d.pop("environment")
+        )
+
         list_sub_accounts_response_200_data_item = cls(
             id=id,
             name=name,
@@ -171,6 +186,7 @@ class ListSubAccountsResponse200DataItem:
             kyc_submitted_at=kyc_submitted_at,
             approved_at=approved_at,
             volume_30_d_cents=volume_30_d_cents,
+            environment=environment,
         )
 
         return list_sub_accounts_response_200_data_item

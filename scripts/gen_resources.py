@@ -32,6 +32,9 @@ ATTR_OVERRIDE = {"products_variants": "variants"}
 
 
 def singular(w: str) -> str:
+    # `companies` -> `company` (so `get_company_fees` in the companies tag is `companies.retrieve_fees`); else drop an `s`.
+    if w.endswith("ies"):
+        return w[:-3] + "y"
     return w[:-1] if w.endswith("s") else w
 
 

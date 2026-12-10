@@ -11,7 +11,11 @@ T = TypeVar("T", bound="GetPublicPricingResponse200ProductsItemPlansItemFeatures
 
 @_attrs_define
 class GetPublicPricingResponse200ProductsItemPlansItemFeatures:
-    """Only the keys tier, maxUploadBytes, maxVideoDurationSec, monthlyDispatchQuota."""
+    """Plan features, only these keys: tier, maxUploadBytes, maxVideoDurationSec, monthlyDispatchQuota.
+    `monthlyDispatchQuota` comes only on the SmartOps e-mail app (`zarto`): the e-mails a month at no cost; above it,
+    only the e-mails of a paid sale go out.
+
+    """
 
     additional_properties: dict[str, bool | float | None | str] = _attrs_field(
         init=False, factory=dict

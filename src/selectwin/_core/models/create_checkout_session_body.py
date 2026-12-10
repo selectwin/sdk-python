@@ -87,7 +87,8 @@ class CreateCheckoutSessionBody:
         utm (CreateCheckoutSessionBodyUtm | Unset): Marketing attribution (`source`, `medium`, `campaign`, `content`,
             `term`). Captured once; immutable on update.
         metadata (CreateCheckoutSessionBodyMetadata | Unset): Your key-value metadata.
-        integration_type (str | Unset): Type of the integration the session belongs to (e.g. `woocommerce`).
+        integration_type (str | Unset): Type of the integration the session belongs to: the type slug of the integration
+            that generated it.
         integration_id (str | Unset): Public id of that integration.
         external_transaction_id (str | Unset): Your own order id for this session.
         on_behalf_of (str | Unset): Marketplace: the charge this session settles is made ON this sub-account of yours

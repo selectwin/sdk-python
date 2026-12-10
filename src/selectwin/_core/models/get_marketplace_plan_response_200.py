@@ -38,6 +38,9 @@ class GetMarketplacePlanResponse200:
         debit (GetMarketplacePlanResponse200Debit): The fee of one payment method.
         card_brand_fees (list[GetMarketplacePlanResponse200CardBrandFeesType0Item] | None): The card fee per brand and
             number of installments; `null` when the plan has none.
+        credit_installment_fees (list[float] | None): The credit fee the sub-account pays on every card brand, percent,
+            by number of installments (first item = 1x): for each number, the highest of `cardBrandFees`. `null` when the
+            plan has no card sheet.
         withdrawal_fee (float | None): Flat fee charged to the sub-account on each withdrawal, in cents; `null` when
             none.
         created_at (str): When the resource was created (ISO 8601, UTC).
@@ -50,6 +53,7 @@ class GetMarketplacePlanResponse200:
     credit: GetMarketplacePlanResponse200Credit
     debit: GetMarketplacePlanResponse200Debit
     card_brand_fees: list[GetMarketplacePlanResponse200CardBrandFeesType0Item] | None
+    credit_installment_fees: list[float] | None
     withdrawal_fee: float | None
     created_at: str
 
@@ -77,6 +81,13 @@ class GetMarketplacePlanResponse200:
         else:
             card_brand_fees = self.card_brand_fees
 
+        credit_installment_fees: list[float] | None
+        if isinstance(self.credit_installment_fees, list):
+            credit_installment_fees = self.credit_installment_fees
+
+        else:
+            credit_installment_fees = self.credit_installment_fees
+
         withdrawal_fee: float | None
         withdrawal_fee = self.withdrawal_fee
 
@@ -93,6 +104,7 @@ class GetMarketplacePlanResponse200:
                 "credit": credit,
                 "debit": debit,
                 "cardBrandFees": card_brand_fees,
+                "creditInstallmentFees": credit_installment_fees,
                 "withdrawalFee": withdrawal_fee,
                 "createdAt": created_at,
             }
@@ -164,6 +176,23 @@ class GetMarketplacePlanResponse200:
 
         card_brand_fees = _parse_card_brand_fees(d.pop("cardBrandFees"))
 
+        def _parse_credit_installment_fees(data: object) -> list[float] | None:
+            if data is None:
+                return data
+            try:
+                if not isinstance(data, list):
+                    raise TypeError()
+                credit_installment_fees_type_0 = cast(list[float], data)
+
+                return credit_installment_fees_type_0
+            except (TypeError, ValueError, AttributeError, KeyError):
+                pass
+            return cast(list[float] | None, data)
+
+        credit_installment_fees = _parse_credit_installment_fees(
+            d.pop("creditInstallmentFees")
+        )
+
         def _parse_withdrawal_fee(data: object) -> float | None:
             if data is None:
                 return data
@@ -181,6 +210,7 @@ class GetMarketplacePlanResponse200:
             credit=credit,
             debit=debit,
             card_brand_fees=card_brand_fees,
+            credit_installment_fees=credit_installment_fees,
             withdrawal_fee=withdrawal_fee,
             created_at=created_at,
         )

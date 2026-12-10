@@ -17,8 +17,9 @@ class CreateMarketplacePlanBodyCardBrandFeesItem:
 
     Attributes:
         brand (str): Card brand: `visa`, `mastercard`, `elo`, `american-express`, `hipercard`, `diners-club`…
-        credit (list[float]): Credit fee for this brand, as a percentage of the sale (0–100), by number of installments:
-            the first item is 1x, the second 2x… Past the last item, the last one applies.
+        credit (list[float]): Credit fee, as a percentage of the sale (0–100), by number of installments: the first item
+            is 1x, the second 2x… Past the last item, the last one applies. On credit every brand pays one rate per number
+            of installments: the highest of the sheet.
         debit (float | Unset): Debit fee for this brand, as a percentage of the sale (0–100). Omitted ⇒ the plan’s
             `debit` applies.
     """

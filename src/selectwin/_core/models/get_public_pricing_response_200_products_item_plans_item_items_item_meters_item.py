@@ -21,8 +21,8 @@ T = TypeVar(
 class GetPublicPricingResponse200ProductsItemPlansItemItemsItemMetersItem:
     """
     Attributes:
-        code (str): records (Lince) · storage, bandwidth (Club, in bytes) · dispatches (apps) · sms (SmartOps - SMS) ·
-            domains (custom domain).
+        code (str): records (Lince) · videoMinutes, bandwidth (Club; bandwidth in bytes) · dispatches (apps) · domains
+            (custom domain).
         label (str): Display name of the meter.
         unit (GetPublicPricingResponse200ProductsItemPlansItemItemsItemMetersItemUnit): Unit of the meter: `count` or
             `bytes`.

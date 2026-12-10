@@ -5,6 +5,10 @@ from typing import TYPE_CHECKING, Any, TypeVar, cast
 
 from attrs import define as _attrs_define
 
+from ..models.create_sub_account_response_201_environment import (
+    CreateSubAccountResponse201Environment,
+)
+
 if TYPE_CHECKING:
     from ..models.create_sub_account_response_201_platform_fee_type_0 import (
         CreateSubAccountResponse201PlatformFeeType0,
@@ -30,6 +34,9 @@ class CreateSubAccountResponse201:
         approved_at (None | str): When the registration was approved; `null` when never.
         volume_30_d_cents (int | None): Approved sales of the sub-account in the last 30 days, in cents (production
             only); `null` when it could not be read.
+        environment (CreateSubAccountResponse201Environment): Where the sub-account exists: `live` is a real account;
+            `sandbox` is a test sub-account, created with a sandbox key, that exists only in the sandbox (its registration
+            review is simulated and it never operates in production).
     """
 
     id: str
@@ -41,6 +48,7 @@ class CreateSubAccountResponse201:
     kyc_submitted_at: None | str
     approved_at: None | str
     volume_30_d_cents: int | None
+    environment: CreateSubAccountResponse201Environment
 
     def to_dict(self) -> dict[str, Any]:
         from ..models.create_sub_account_response_201_platform_fee_type_0 import (
@@ -74,6 +82,8 @@ class CreateSubAccountResponse201:
         volume_30_d_cents: int | None
         volume_30_d_cents = self.volume_30_d_cents
 
+        environment = self.environment.value
+
         field_dict: dict[str, Any] = {}
 
         field_dict.update(
@@ -87,6 +97,7 @@ class CreateSubAccountResponse201:
                 "kycSubmittedAt": kyc_submitted_at,
                 "approvedAt": approved_at,
                 "volume30dCents": volume_30_d_cents,
+                "environment": environment,
             }
         )
 
@@ -159,6 +170,8 @@ class CreateSubAccountResponse201:
 
         volume_30_d_cents = _parse_volume_30_d_cents(d.pop("volume30dCents"))
 
+        environment = CreateSubAccountResponse201Environment(d.pop("environment"))
+
         create_sub_account_response_201 = cls(
             id=id,
             name=name,
@@ -169,6 +182,7 @@ class CreateSubAccountResponse201:
             kyc_submitted_at=kyc_submitted_at,
             approved_at=approved_at,
             volume_30_d_cents=volume_30_d_cents,
+            environment=environment,
         )
 
         return create_sub_account_response_201

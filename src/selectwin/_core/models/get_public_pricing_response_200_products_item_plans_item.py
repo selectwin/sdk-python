@@ -37,8 +37,9 @@ class GetPublicPricingResponse200ProductsItemPlansItem:
         trial_days (int): Free trial, in days; `0` when none.
         meters (list[GetPublicPricingResponse200ProductsItemPlansItemMetersItem]): What is counted in the month and the
             allowance of each. Missing meter = no allowance.
-        features (GetPublicPricingResponse200ProductsItemPlansItemFeatures): Only the keys tier, maxUploadBytes,
-            maxVideoDurationSec, monthlyDispatchQuota.
+        features (GetPublicPricingResponse200ProductsItemPlansItemFeatures): Plan features, only these keys: tier,
+            maxUploadBytes, maxVideoDurationSec, monthlyDispatchQuota. `monthlyDispatchQuota` comes only on the SmartOps
+            e-mail app (`zarto`): the e-mails a month at no cost; above it, only the e-mails of a paid sale go out.
         items (list[GetPublicPricingResponse200ProductsItemPlansItemItemsItem]): Bundle: one plan of each product it
             covers. Empty on the other plans.
     """

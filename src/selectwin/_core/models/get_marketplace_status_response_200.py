@@ -18,7 +18,6 @@ class GetMarketplaceStatusResponse200:
     Attributes:
         enabled (bool): Whether the marketplace function is enabled on your account.
         sub_account_count (int): How many sub-accounts you have.
-        sub_account_limit (int): How many sub-accounts you may have.
         is_sub_account (bool): `true` when your account is itself a sub-account of a platform.
         approval_status (GetMarketplaceStatusResponse200ApprovalStatusType0 | None): The compliance approval of your
             platform: creating sub-accounts needs `approved`; `null` while the marketplace was never enabled.
@@ -26,7 +25,6 @@ class GetMarketplaceStatusResponse200:
 
     enabled: bool
     sub_account_count: int
-    sub_account_limit: int
     is_sub_account: bool
     approval_status: GetMarketplaceStatusResponse200ApprovalStatusType0 | None
 
@@ -34,8 +32,6 @@ class GetMarketplaceStatusResponse200:
         enabled = self.enabled
 
         sub_account_count = self.sub_account_count
-
-        sub_account_limit = self.sub_account_limit
 
         is_sub_account = self.is_sub_account
 
@@ -53,7 +49,6 @@ class GetMarketplaceStatusResponse200:
             {
                 "enabled": enabled,
                 "subAccountCount": sub_account_count,
-                "subAccountLimit": sub_account_limit,
                 "isSubAccount": is_sub_account,
                 "approvalStatus": approval_status,
             }
@@ -67,8 +62,6 @@ class GetMarketplaceStatusResponse200:
         enabled = d.pop("enabled")
 
         sub_account_count = d.pop("subAccountCount")
-
-        sub_account_limit = d.pop("subAccountLimit")
 
         is_sub_account = d.pop("isSubAccount")
 
@@ -94,7 +87,6 @@ class GetMarketplaceStatusResponse200:
         get_marketplace_status_response_200 = cls(
             enabled=enabled,
             sub_account_count=sub_account_count,
-            sub_account_limit=sub_account_limit,
             is_sub_account=is_sub_account,
             approval_status=approval_status,
         )

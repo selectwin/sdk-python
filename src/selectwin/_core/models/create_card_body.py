@@ -23,7 +23,8 @@ class CreateCardBody:
         expiration_year (int | Unset): Expiry year, 4 digits — 2 digits are accepted (inline card only).
         numbering (str | Unset): Card number (PAN), digits only — spaces and dashes are stripped. Tokenized on receipt.
         security_code (str | Unset): Card security code (CVV/CVC), 3 or 4 digits.
-        primary (bool | Unset): Make this the primary card of the customer.
+        primary (bool | Unset): Make this the primary card of the customer — the previous one stops being primary.
+            Absent: the card is primary only when the customer has none.
     """
 
     customer_id: str
