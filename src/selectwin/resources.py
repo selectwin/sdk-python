@@ -21,6 +21,7 @@ from ._core.api import products as _tag_products
 from ._core.api import products_variants as _tag_products_variants
 from ._core.api import receivables as _tag_receivables
 from ._core.api import simulators as _tag_simulators
+from ._core.api import split_consents as _tag_split_consents
 from ._core.api import subscriptions as _tag_subscriptions
 from ._core.api import tokenization as _tag_tokenization
 from ._core.api import transactions as _tag_transactions
@@ -127,6 +128,10 @@ from ._core.api.receivables import receivables_schedule as _op_receivables__rece
 from ._core.api.simulators import simulate_installment as _op_simulators__simulate_installment
 from ._core.api.simulators import simulate_installments as _op_simulators__simulate_installments
 from ._core.api.simulators import simulate_payment_methods as _op_simulators__simulate_payment_methods
+from ._core.api.split_consents import grant_split_consent as _op_split_consents__grant_split_consent
+from ._core.api.split_consents import list_split_consents as _op_split_consents__list_split_consents
+from ._core.api.split_consents import request_split_consent as _op_split_consents__request_split_consent
+from ._core.api.split_consents import revoke_split_consent as _op_split_consents__revoke_split_consent
 from ._core.api.subscriptions import add_subscription_item as _op_subscriptions__add_subscription_item
 from ._core.api.subscriptions import add_subscription_split as _op_subscriptions__add_subscription_split
 from ._core.api.subscriptions import add_subscription_threshold as _op_subscriptions__add_subscription_threshold
@@ -149,6 +154,7 @@ from ._core.api.subscriptions import remove_subscription_item as _op_subscriptio
 from ._core.api.subscriptions import remove_subscription_split as _op_subscriptions__remove_subscription_split
 from ._core.api.subscriptions import remove_subscription_threshold as _op_subscriptions__remove_subscription_threshold
 from ._core.api.subscriptions import renew_subscription_cycle as _op_subscriptions__renew_subscription_cycle
+from ._core.api.subscriptions import replace_subscription_card as _op_subscriptions__replace_subscription_card
 from ._core.api.subscriptions import request_subscription_card_update as _op_subscriptions__request_subscription_card_update
 from ._core.api.subscriptions import resume_subscription as _op_subscriptions__resume_subscription
 from ._core.api.subscriptions import update_subscription_item as _op_subscriptions__update_subscription_item
@@ -224,9 +230,12 @@ from ._core.models import (
     CreateWalletBody,
     CreateWebhookEndpointBody,
     CreateWithdrawalBody,
+    GrantSplitConsentBody,
     PatchCouponBody,
     RecordSubscriptionUsageBody,
     RefundTransactionBody,
+    ReplaceSubscriptionCardBody,
+    RequestSplitConsentBody,
     RequestSubAccountClosureBody,
     SearchTransactionsBody,
     SubmitCheckoutPaymentBody,
@@ -723,6 +732,29 @@ class SimulatorsNamespace:
         return call(_op_simulators__simulate_payment_methods.sync, client=self._c, **kwargs)
 
 
+class SplitConsentsNamespace:
+    raw = _tag_split_consents
+    def __init__(self, client, account=None):
+        self._c = client
+        self._account = account
+    @property
+    def client(self):
+        return self._c
+
+    def grant(self, body, *, x_selectwin_account=None):
+        return call(_op_split_consents__grant_split_consent.sync, client=self._c, body=as_model(body, GrantSplitConsentBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
+
+    def list(self, **params):
+        """`_op_split_consents__list_split_consents` — paginated (sync)."""
+        return SyncPager(lambda **p: call(_op_split_consents__list_split_consents.sync, client=self._c, **bind_account(p, self._account)), params)
+
+    def request(self, body, *, x_selectwin_account=None):
+        return call(_op_split_consents__request_split_consent.sync, client=self._c, body=as_model(body, RequestSplitConsentBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
+
+    def revoke(self, id, *, x_selectwin_account=None):
+        return call(_op_split_consents__revoke_split_consent.sync, client=self._c, consent_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
+
+
 class SubscriptionsNamespace:
     raw = _tag_subscriptions
     def __init__(self, client, account=None):
@@ -800,6 +832,9 @@ class SubscriptionsNamespace:
 
     def renew_cycle(self, id, *, x_selectwin_account=None):
         return call(_op_subscriptions__renew_subscription_cycle.sync, client=self._c, subscription_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
+
+    def replace_card(self, id, body, *, x_selectwin_account=None):
+        return call(_op_subscriptions__replace_subscription_card.sync, client=self._c, subscription_id=id, body=as_model(body, ReplaceSubscriptionCardBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     def request_card_update(self, id, *, x_selectwin_account=None):
         return call(_op_subscriptions__request_subscription_card_update.sync, client=self._c, subscription_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
@@ -1492,6 +1527,29 @@ class AsyncSimulatorsNamespace:
         return await acall(_op_simulators__simulate_payment_methods.asyncio, client=self._c, **kwargs)
 
 
+class AsyncSplitConsentsNamespace:
+    raw = _tag_split_consents
+    def __init__(self, client, account=None):
+        self._c = client
+        self._account = account
+    @property
+    def client(self):
+        return self._c
+
+    async def grant(self, body, *, x_selectwin_account=None):
+        return await acall(_op_split_consents__grant_split_consent.asyncio, client=self._c, body=as_model(body, GrantSplitConsentBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
+
+    def list(self, **params):
+        """`_op_split_consents__list_split_consents` — paginated (async)."""
+        return AsyncPager(lambda **p: acall(_op_split_consents__list_split_consents.asyncio, client=self._c, **bind_account(p, self._account)), params)
+
+    async def request(self, body, *, x_selectwin_account=None):
+        return await acall(_op_split_consents__request_split_consent.asyncio, client=self._c, body=as_model(body, RequestSplitConsentBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
+
+    async def revoke(self, id, *, x_selectwin_account=None):
+        return await acall(_op_split_consents__revoke_split_consent.asyncio, client=self._c, consent_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
+
+
 class AsyncSubscriptionsNamespace:
     raw = _tag_subscriptions
     def __init__(self, client, account=None):
@@ -1569,6 +1627,9 @@ class AsyncSubscriptionsNamespace:
 
     async def renew_cycle(self, id, *, x_selectwin_account=None):
         return await acall(_op_subscriptions__renew_subscription_cycle.asyncio, client=self._c, subscription_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
+
+    async def replace_card(self, id, body, *, x_selectwin_account=None):
+        return await acall(_op_subscriptions__replace_subscription_card.asyncio, client=self._c, subscription_id=id, body=as_model(body, ReplaceSubscriptionCardBody), x_selectwin_account=resolve_account(x_selectwin_account, self._account))
 
     async def request_card_update(self, id, *, x_selectwin_account=None):
         return await acall(_op_subscriptions__request_subscription_card_update.asyncio, client=self._c, subscription_id=id, x_selectwin_account=resolve_account(x_selectwin_account, self._account))
@@ -1817,6 +1878,7 @@ NAMESPACES = [
     ('variants', ProductsVariantsNamespace, AsyncProductsVariantsNamespace),
     ('receivables', ReceivablesNamespace, AsyncReceivablesNamespace),
     ('simulators', SimulatorsNamespace, AsyncSimulatorsNamespace),
+    ('split_consents', SplitConsentsNamespace, AsyncSplitConsentsNamespace),
     ('subscriptions', SubscriptionsNamespace, AsyncSubscriptionsNamespace),
     ('tokenization', TokenizationNamespace, AsyncTokenizationNamespace),
     ('transactions', TransactionsNamespace, AsyncTransactionsNamespace),

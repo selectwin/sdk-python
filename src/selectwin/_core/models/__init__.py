@@ -1807,6 +1807,20 @@ from .get_withdrawal_response_200_merchant import GetWithdrawalResponse200Mercha
 from .get_withdrawal_response_200_receiving_bank_account_type_0 import (
     GetWithdrawalResponse200ReceivingBankAccountType0,
 )
+from .grant_split_consent_body import GrantSplitConsentBody
+from .grant_split_consent_response_201 import GrantSplitConsentResponse201
+from .grant_split_consent_response_201_links import GrantSplitConsentResponse201Links
+from .grant_split_consent_response_201_links_additional_property import (
+    GrantSplitConsentResponse201LinksAdditionalProperty,
+)
+from .grant_split_consent_response_201_payer import GrantSplitConsentResponse201Payer
+from .grant_split_consent_response_201_recipient import (
+    GrantSplitConsentResponse201Recipient,
+)
+from .grant_split_consent_response_201_revoked_by_type_0 import (
+    GrantSplitConsentResponse201RevokedByType0,
+)
+from .grant_split_consent_response_201_status import GrantSplitConsentResponse201Status
 from .list_addresses_response_200 import ListAddressesResponse200
 from .list_addresses_response_200_data_item import ListAddressesResponse200DataItem
 from .list_addresses_response_200_data_item_links import (
@@ -2176,6 +2190,41 @@ from .list_receivables_response_200_page import ListReceivablesResponse200Page
 from .list_receivables_response_200_page_offset import (
     ListReceivablesResponse200PageOffset,
 )
+from .list_split_consents_response_200 import ListSplitConsentsResponse200
+from .list_split_consents_response_200_data_item import (
+    ListSplitConsentsResponse200DataItem,
+)
+from .list_split_consents_response_200_data_item_links import (
+    ListSplitConsentsResponse200DataItemLinks,
+)
+from .list_split_consents_response_200_data_item_links_additional_property import (
+    ListSplitConsentsResponse200DataItemLinksAdditionalProperty,
+)
+from .list_split_consents_response_200_data_item_payer import (
+    ListSplitConsentsResponse200DataItemPayer,
+)
+from .list_split_consents_response_200_data_item_recipient import (
+    ListSplitConsentsResponse200DataItemRecipient,
+)
+from .list_split_consents_response_200_data_item_revoked_by_type_0 import (
+    ListSplitConsentsResponse200DataItemRevokedByType0,
+)
+from .list_split_consents_response_200_data_item_status import (
+    ListSplitConsentsResponse200DataItemStatus,
+)
+from .list_split_consents_response_200_links import ListSplitConsentsResponse200Links
+from .list_split_consents_response_200_links_additional_property import (
+    ListSplitConsentsResponse200LinksAdditionalProperty,
+)
+from .list_split_consents_response_200_merchant import (
+    ListSplitConsentsResponse200Merchant,
+)
+from .list_split_consents_response_200_page import ListSplitConsentsResponse200Page
+from .list_split_consents_response_200_page_offset import (
+    ListSplitConsentsResponse200PageOffset,
+)
+from .list_split_consents_side import ListSplitConsentsSide
+from .list_split_consents_status import ListSplitConsentsStatus
 from .list_sub_accounts_plan_id_type_1 import ListSubAccountsPlanIdType1
 from .list_sub_accounts_response_200 import ListSubAccountsResponse200
 from .list_sub_accounts_response_200_data_item import ListSubAccountsResponse200DataItem
@@ -2769,6 +2818,31 @@ from .renew_subscription_cycle_response_201_links_additional_property import (
 from .renew_subscription_cycle_response_201_merchant import (
     RenewSubscriptionCycleResponse201Merchant,
 )
+from .replace_subscription_card_body import ReplaceSubscriptionCardBody
+from .replace_subscription_card_response_200 import ReplaceSubscriptionCardResponse200
+from .replace_subscription_card_response_200_due_payment import (
+    ReplaceSubscriptionCardResponse200DuePayment,
+)
+from .request_split_consent_body import RequestSplitConsentBody
+from .request_split_consent_response_201 import RequestSplitConsentResponse201
+from .request_split_consent_response_201_links import (
+    RequestSplitConsentResponse201Links,
+)
+from .request_split_consent_response_201_links_additional_property import (
+    RequestSplitConsentResponse201LinksAdditionalProperty,
+)
+from .request_split_consent_response_201_payer import (
+    RequestSplitConsentResponse201Payer,
+)
+from .request_split_consent_response_201_recipient import (
+    RequestSplitConsentResponse201Recipient,
+)
+from .request_split_consent_response_201_revoked_by_type_0 import (
+    RequestSplitConsentResponse201RevokedByType0,
+)
+from .request_split_consent_response_201_status import (
+    RequestSplitConsentResponse201Status,
+)
 from .request_sub_account_closure_body import RequestSubAccountClosureBody
 from .request_sub_account_closure_response_200 import (
     RequestSubAccountClosureResponse200,
@@ -2867,6 +2941,10 @@ from .resume_subscription_response_200_splits_type_0_item import (
     ResumeSubscriptionResponse200SplitsType0Item,
 )
 from .resume_subscription_response_200_status import ResumeSubscriptionResponse200Status
+from .revoke_split_consent_response_200 import RevokeSplitConsentResponse200
+from .revoke_split_consent_response_200_status import (
+    RevokeSplitConsentResponse200Status,
+)
 from .revoke_sub_account_kyc_link_response_200 import RevokeSubAccountKycLinkResponse200
 from .rotate_webhook_secret_response_200 import RotateWebhookSecretResponse200
 from .rotate_webhook_secret_response_200_created_by_app_type_0 import (
@@ -4799,6 +4877,14 @@ __all__ = (
     "GetWithdrawalResponse200LinksAdditionalProperty",
     "GetWithdrawalResponse200Merchant",
     "GetWithdrawalResponse200ReceivingBankAccountType0",
+    "GrantSplitConsentBody",
+    "GrantSplitConsentResponse201",
+    "GrantSplitConsentResponse201Links",
+    "GrantSplitConsentResponse201LinksAdditionalProperty",
+    "GrantSplitConsentResponse201Payer",
+    "GrantSplitConsentResponse201Recipient",
+    "GrantSplitConsentResponse201RevokedByType0",
+    "GrantSplitConsentResponse201Status",
     "ListAddressesResponse200",
     "ListAddressesResponse200DataItem",
     "ListAddressesResponse200DataItemLinks",
@@ -4964,6 +5050,21 @@ __all__ = (
     "ListReceivablesResponse200Merchant",
     "ListReceivablesResponse200Page",
     "ListReceivablesResponse200PageOffset",
+    "ListSplitConsentsResponse200",
+    "ListSplitConsentsResponse200DataItem",
+    "ListSplitConsentsResponse200DataItemLinks",
+    "ListSplitConsentsResponse200DataItemLinksAdditionalProperty",
+    "ListSplitConsentsResponse200DataItemPayer",
+    "ListSplitConsentsResponse200DataItemRecipient",
+    "ListSplitConsentsResponse200DataItemRevokedByType0",
+    "ListSplitConsentsResponse200DataItemStatus",
+    "ListSplitConsentsResponse200Links",
+    "ListSplitConsentsResponse200LinksAdditionalProperty",
+    "ListSplitConsentsResponse200Merchant",
+    "ListSplitConsentsResponse200Page",
+    "ListSplitConsentsResponse200PageOffset",
+    "ListSplitConsentsSide",
+    "ListSplitConsentsStatus",
     "ListSubAccountsPlanIdType1",
     "ListSubAccountsResponse200",
     "ListSubAccountsResponse200DataItem",
@@ -5205,6 +5306,17 @@ __all__ = (
     "RenewSubscriptionCycleResponse201Links",
     "RenewSubscriptionCycleResponse201LinksAdditionalProperty",
     "RenewSubscriptionCycleResponse201Merchant",
+    "ReplaceSubscriptionCardBody",
+    "ReplaceSubscriptionCardResponse200",
+    "ReplaceSubscriptionCardResponse200DuePayment",
+    "RequestSplitConsentBody",
+    "RequestSplitConsentResponse201",
+    "RequestSplitConsentResponse201Links",
+    "RequestSplitConsentResponse201LinksAdditionalProperty",
+    "RequestSplitConsentResponse201Payer",
+    "RequestSplitConsentResponse201Recipient",
+    "RequestSplitConsentResponse201RevokedByType0",
+    "RequestSplitConsentResponse201Status",
     "RequestSubAccountClosureBody",
     "RequestSubAccountClosureResponse200",
     "RequestSubAccountClosureResponse200BlockersItem",
@@ -5241,6 +5353,8 @@ __all__ = (
     "ResumeSubscriptionResponse200ShippingType0",
     "ResumeSubscriptionResponse200SplitsType0Item",
     "ResumeSubscriptionResponse200Status",
+    "RevokeSplitConsentResponse200",
+    "RevokeSplitConsentResponse200Status",
     "RevokeSubAccountKycLinkResponse200",
     "RotateWebhookSecretResponse200",
     "RotateWebhookSecretResponse200CreatedByAppType0",
