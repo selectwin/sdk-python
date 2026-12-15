@@ -21,7 +21,7 @@ def _get_kwargs(
 
     _kwargs: dict[str, Any] = {
         "method": "delete",
-        "url": "/v1/repart/consents/{consent_id}".format(
+        "url": "/v1/splits/consents/{consent_id}".format(
             consent_id=quote(str(consent_id), safe=""),
         ),
     }

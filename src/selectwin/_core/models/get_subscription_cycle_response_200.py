@@ -30,7 +30,9 @@ class GetSubscriptionCycleResponse200:
         cycle (int): Cycle number (1 = the first).
         status (str): Cycle status: `scheduled`, `processing`, `paid`, `failed` or `canceled`.
         start_date (str): When the cycle starts.
-        end_date (None | str): When the cycle ends; `null` while open.
+        end_date (None | str): The end of the period this cycle's charge pays for, exclusive (the instant the next
+            period starts): on a `prepaid` subscription the next cycle's due date, on a `postpaid` one this cycle's own due
+            date. `null` until the cycle is paid.
         due_date (str): When the cycle is charged (or due).
         billed_at (None | str): When the cycle was charged; `null` until then.
         updated_at (str): When the resource was last updated (ISO 8601, UTC).

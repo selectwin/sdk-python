@@ -23,7 +23,7 @@ class CreateTransactionBodySplitsItem:
         recipient (str | Unset): Alias of `recipientId`.
         amount_cents (int | Unset): A fixed share, in cents.
         type_ (CreateTransactionBodySplitsItemType | Unset): `percentage` or `flat` (with `value`).
-        value (float | Unset): The percentage (0–100) or the flat amount in reais, per `type`.
+        value (float | Unset): The percentage (0–100) or the flat amount in cents, per `type`.
     """
 
     recipient_id: str | Unset = UNSET

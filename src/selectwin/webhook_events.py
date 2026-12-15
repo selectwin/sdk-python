@@ -58,9 +58,6 @@ WEBHOOK_EVENT_TYPES: Tuple[str, ...] = (
     'receivable.scheduled',
     'wallet.created',
     'wallet.deleted',
-    'wallet.disabled',
-    'wallet.enabled',
-    'wallet.pending',
     'seller.analyzing',
     'seller.approved',
     'seller.blocked',
@@ -153,9 +150,6 @@ WebhookEventType = Literal[
     'receivable.scheduled',
     'wallet.created',
     'wallet.deleted',
-    'wallet.disabled',
-    'wallet.enabled',
-    'wallet.pending',
     'seller.analyzing',
     'seller.approved',
     'seller.blocked',
@@ -268,9 +262,6 @@ ReceivableEventType = Literal[
 WalletEventType = Literal[
     'wallet.created',
     'wallet.deleted',
-    'wallet.disabled',
-    'wallet.enabled',
-    'wallet.pending',
 ]
 
 #: `seller.*` event types.
